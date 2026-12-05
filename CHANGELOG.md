@@ -6,6 +6,10 @@
 
 # CHANGELOG
 
+**Version 8.4.5** - November 2026
+
+- KNXUltimate engine push to 6.4.4.
+
 **Version 8.4.4** - November 2026
 
 - README: the images (logos of partners and communities, Made in Italy, KNX partner mark) now show on npm and on the Node-RED Flow Library too.
