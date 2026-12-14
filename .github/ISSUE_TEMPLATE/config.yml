@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and feature requests
+    url: https://github.com/Supergiovane/node-red-contrib-knx-ultimate/discussions
+    about: Ask a question or propose a new feature in the Discussions.
+  - name: Documentation
+    url: https://www.maxsupervibe.com/docs/knx-ultimate/
+    about: Guides and help for every node.

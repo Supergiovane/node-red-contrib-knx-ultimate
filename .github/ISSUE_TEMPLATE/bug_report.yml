@@ -1,0 +1,66 @@
+name: Bug report
+description: Signal a bug in KNX Ultimate
+assignees:
+  - Supergiovane
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hello, and thanks for taking the time to report a problem. Please start your description with a greeting: reports without at least a "Hello" get no answer.
+        Many reports are about bugs that a newer release has already fixed: please update KNX Ultimate from the Node-RED palette manager first, and check the [CHANGELOG](https://github.com/Supergiovane/node-red-contrib-knx-ultimate/blob/main/CHANGELOG.md) and the [documentation](https://www.maxsupervibe.com/docs/knx-ultimate/).
+  - type: checkboxes
+    id: latest-version
+    attributes:
+      label: Latest version
+      options:
+        - label: I have reproduced the problem with the latest version of KNX Ultimate published on npm (update it from the palette manager).
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: KNX Ultimate version
+      description: Shown in the Node-RED palette manager.
+      placeholder: e.g. 8.4.5
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node
+      description: The node that has the problem.
+      placeholder: e.g. KNX Device, KNX Hue Light, Gateway config
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node-RED and Node.js versions, and where Node-RED runs (Raspberry Pi, Docker, Home Assistant add-on, Homematic, ...). Add the KNX/IP interface or router (brand and model) and the connection type (tunnelling, routing, KNX Secure).
+      placeholder: e.g. Node-RED 4.1, Node 22, Docker on a NAS, Weinzierl 731 in tunnelling
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear description of the problem, starting with a greeting.
+      placeholder: Hello, ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The steps that trigger the problem. You can paste an exported flow (remove passwords and keys).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: The Node-RED log (set the gateway log level to debug), and screenshots if they help. Remove passwords and keys.
