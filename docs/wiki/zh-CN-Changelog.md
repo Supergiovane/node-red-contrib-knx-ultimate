@@ -14,6 +14,6 @@ translation_key: "Changelog"
 - 按需安装这些独立软件包。HUE Ultimate 和 Matter Ultimate 直接使用普通 Node-RED 消息，也可以与 KNX Ultimate 配合：选择现有 KNX 网关即可启用原生集成。
 - 已经在使用第 7 版？请先转换旧节点并 Deploy，再安装第 8 版。
 
-[从第 7 版升级]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
+[升级到第 8 版]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
 
 [CHANGELOG.md](https://github.com/Supergiovane/node-red-contrib-knx-ultimate/blob/main/CHANGELOG.md)

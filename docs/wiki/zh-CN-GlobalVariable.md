@@ -8,7 +8,7 @@ translation_key: "GlobalVariable"
 
 > 第 8 版请使用 **KNX Utility** 并选择 **Global Context**。以下设置说明适用于该功能，旧的独立节点已不再包含。
 >
-> [KNX Utility]({{ '/wiki/zh-CN-KNX-Utility' | relative_url }}) · [从第 7 版升级]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/zh-CN-KNX-Utility' | relative_url }}) · [升级到第 8 版]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
 
 
 # KNX 全局变量

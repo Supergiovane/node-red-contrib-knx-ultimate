@@ -2,26 +2,28 @@
 
 Version 8 contains the current KNX nodes and gateway. HUE and Matter are provided by `node-red-contrib-hue-ultimate` and `node-red-contrib-matter-ultimate`; the old dedicated KNX utility nodes are replaced by KNX Utility.
 
-> ▶️ [Watch the KNX Ultimate 7 → 8 migration video](https://youtu.be/fpNNi1jZZSc) *(Italian)*
+## Which versions this applies to
 
-## Recommended path from version 7
+The migration works from any earlier version, however old. Every node type published by earlier versions is recognised by version 8, so install version 8 directly: there is no intermediate version to install. Version 8 requires Node.js 20.18.1 or later and Node-RED 3.1.1 or later.
 
-Install KNX Ultimate 7.1.4 first, open any KNX Ultimate node and press **Upgrade to v8**. The guided operation backs up the flows, installs the required HUE/Matter packages, converts compatible nodes, performs and verifies a full Deploy, and installs version 8. Restart the Node-RED service when requested.
+Before starting, back up the entire Node-RED user directory, including `knxultimatestorage`, and replace or remove any legacy KNX AI node (see below).
 
-This is the preferred route because the legacy nodes remain operational until the converted flow has been safely deployed.
+## How to upgrade
 
-## Direct upgrade from an older version 7
-
-Every version 8 also includes a recovery bridge for users who reach it without passing through 7.1.4:
+Every version 8 includes a migration bridge that converts the old nodes in the editor:
 
 1. Install version 8 and restart the Node-RED service.
 2. Open the Node-RED editor. A migration prompt appears when legacy nodes or configuration nodes are found, including nodes displayed as unknown.
 3. Start the guided migration. It downloads a JSON backup, installs HUE Ultimate and/or Matter Ultimate when needed, converts supported nodes in place, performs a full Deploy and reads the saved flows back for verification.
 4. Reload the editor when prompted so converted configuration nodes are re-indexed from the saved flow before any further editing.
 
+Version 8 registers hidden, inert compatibility runtimes for removed types so that their presence does not stop every unrelated flow from starting. Those legacy nodes are paused until the migration converts them; this is expected. Start the migration as soon as the editor offers it and do not manually Deploy unknown nodes first.
+
+## What is preserved
+
 IDs, wires, groups and configuration references are preserved. Existing Node-RED credentials remain associated with the same configuration-node IDs, and Matter storage under `knxultimatestorage` is not deleted.
 
-Version 8 registers hidden, inert compatibility runtimes for removed types so that their presence does not stop every unrelated flow from starting. Those legacy nodes do not perform their old automation while they are awaiting conversion. Complete the migration immediately after the restart and do not manually Deploy unknown nodes first.
+Step-by-step guide in six languages: [Upgrade to version 8](https://www.maxsupervibe.com/docs/knx-ultimate/migration-8/).
 
 ## Legacy KNX AI nodes
 

@@ -37,8 +37,8 @@ Home Assistant Translator has one input and one output and does not require a KN
 
 Changing the function in the editor previews its settings. **Cancel** keeps the previously saved configuration. Use the links in the table for the function-specific settings and examples; those pages remain available as the dedicated-node reference.
 
-## Upgrade from version 7
+## Upgrade to version 8
 
-Convert the old separate nodes while **KNX Ultimate 7** is installed, then Deploy before upgrading. The conversion keeps IDs, settings and wires and provides a flow backup and Undo. Version 8 does not load the removed node types.
+The old separate nodes are converted by the guided migration when you upgrade to version 8. The conversion keeps IDs, settings and wires and downloads a flow backup before changing anything.
 
-[Upgrade from version 7]({{ '/wiki/Migration-8' | relative_url }})
+[Upgrade to version 8]({{ '/wiki/Migration-8' | relative_url }})

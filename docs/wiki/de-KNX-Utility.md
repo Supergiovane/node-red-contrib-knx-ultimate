@@ -37,8 +37,8 @@ Home Assistant Translator hat einen Eingang und einen Ausgang und benötigt kein
 
 Ein Funktionswechsel im Editor zeigt zunächst eine Vorschau der Einstellungen. **Abbrechen** erhält die zuvor gespeicherte Konfiguration. Die Tabellenlinks führen zu Einstellungen und Beispielen der jeweiligen Funktion; die bisherigen Seiten bleiben als Referenz der Einzelknoten verfügbar.
 
-## Upgrade von Version 7
+## Upgrade auf Version 8
 
-Konvertiere die alten separaten Knoten noch mit **KNX Ultimate 7** und führe Deploy vor dem Upgrade aus. Die Konvertierung erhält IDs, Einstellungen und Verbindungen und bietet Flow-Sicherung und Rückgängig. Version 8 lädt die entfernten Knotentypen nicht.
+Die alten separaten Knoten konvertiert die geführte Migration beim Upgrade auf Version 8. Die Konvertierung erhält IDs, Einstellungen und Verbindungen und lädt vor jeder Änderung eine Flow-Sicherung herunter.
 
-[Upgrade von Version 7]({{ '/wiki/de-Migration-8' | relative_url }})
+[Upgrade auf Version 8]({{ '/wiki/de-Migration-8' | relative_url }})

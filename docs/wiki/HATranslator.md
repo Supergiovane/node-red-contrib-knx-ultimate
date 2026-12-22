@@ -8,7 +8,7 @@ translation_key: "HATranslator"
 
 > In version 8, use **KNX Utility** and select **Home Assistant Translator**. The settings below describe this function. The old separate node is no longer included.
 >
-> [KNX Utility]({{ '/wiki/KNX-Utility' | relative_url }}) · [Upgrade from version 7]({{ '/wiki/Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/KNX-Utility' | relative_url }}) · [Upgrade to version 8]({{ '/wiki/Migration-8' | relative_url }})
 
 
 Home Assistant Translator has one input and one output and does not require a KNX gateway. Choose the message property to translate (for example `payload` or `data.new_state.state`) and edit the `source:true` / `source:false` mappings, such as `open:true` and `closed:false`. It sends the translated boolean in `msg.payload`; connect its output to KNX Device when a bus write is needed.

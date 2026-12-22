@@ -1,34 +1,70 @@
 ---
 layout: wiki
-title: "从第 7 版升级"
+title: "升级到第 8 版"
 lang: zh-CN
 permalink: /wiki/zh-CN-Migration-8
 translation_key: "Migration-8"
 ---
 
-# 从第 7 版升级
+# 升级到第 8 版
 
-第 8 版移除了旧 HUE、Matter 和 AI 节点及其配置节点，也移除了独立的 KNX Utility 功能节点。请在 KNX Ultimate 7 仍然安装时完成迁移。
+以下步骤适用于 KNX Ultimate 的任何旧版本，无论多旧。直接安装第 8 版即可，无需安装任何中间版本。
 
-> ▶️ [观看 KNX Ultimate 7 → 8 迁移视频指南](https://youtu.be/fpNNi1jZZSc) *（意大利语）*
+第 8 版不再包含旧的 HUE、Matter 和 AI 节点，也不再包含独立的 KNX Utility 功能节点（Staircase、Logger、WatchDog 等）。引导式迁移会自动转换它们：Utility 节点变为 **KNX Utility**，HUE 和 Matter 节点转入独立软件包 `node-red-contrib-hue-ultimate` 和 `node-red-contrib-matter-ultimate`。
 
-1. 备份整个 Node-RED 用户目录，包括流程、凭据、设置和 `knxultimatestorage`。仅导出流程 JSON 无法备份 Matter 配对。
+## 开始之前
 
-2. 在 KNX Ultimate 7 中使用 **Migrate KNX** 或 KNX Utility 的转换按钮处理旧工具节点。检查所有流程和子流程，然后 Deploy。
+- 备份整个 Node-RED 用户目录：流程、凭据、设置和 `knxultimatestorage`。仅导出流程 JSON 不会保存 Matter 配对。
+- 第 8 版需要 Node.js 20.18.1 或更高版本，以及 Node-RED 3.1.1 或更高版本。
+- 替换或删除所有 `knxUltimateAI` 和 `knxUltimateAIHomeAssistant` 节点。AI 节点无法自动转换，其后继是独立软件包 [Cerebrum Ultimate](https://github.com/Supergiovane/node-red-contrib-cerebrum-ultimate#readme)。只要这些节点仍然存在，迁移会在修改任何内容之前停止。
 
-3. 安装 `node-red-contrib-hue-ultimate` 和/或 `node-red-contrib-matter-ultimate`，重启 Node-RED 并确认迁移提示。HUE 同时支持旧独立节点和旧多功能 Controller 的转换。
+## 如何升级
 
-4. 检查转换结果并 Deploy。工具会保留 ID 和配置引用。继续使用原用户目录，不要删除 `knxultimatestorage/matter`，其中保存着 Matter 配对身份和 fabric。
+以下截图记录了一个 Node-RED 安装从 6.3.32 版升级到 8.4.5 版的过程。升级前，流程包含一个 KNX Device 节点、旧的 Utility 节点（Staircase、WatchDog、Logger）和一个旧的 HUE 节点：
 
-5. 升级前替换或移除 `knxUltimateAI` 和 `knxUltimateAIHomeAssistant`。Cerebrum Ultimate 是独立 AI 软件包，不提供 AI 自动转换。也要删除未使用的旧配置节点。
+![使用 KNX Ultimate 6 创建的流程：KNX Device、Staircase、Hue 灯、WatchDog 和 Logger 节点](/node-red-contrib-knx-ultimate/assets/migration-8/01-v6-flow.png)
 
-6. 确认设备正常工作后，安装 KNX Ultimate 8 并重启 Node-RED。使用 KNX 的 HUE 和 Matter 节点继续使用现有网关。
+1. 通过 Palette Manager 或 npm 安装 KNX Ultimate 8，然后重启 Node-RED。
 
-## 安装被阻止时
+   ![Palette Manager 显示 node-red-contrib-knx-ultimate 6.3.32 及升级到 8.4.5 的按钮](/node-red-contrib-knx-ultimate/assets/migration-8/02-palette-update.png)
 
-第 8 版安装时会检查已保存流程中的旧 HUE 和 Matter 节点，包括配置节点、已禁用流程和子流程。仅安装新软件包不够，必须先转换并 Deploy。检查无法覆盖所有自定义存储和编辑器中未保存的修改，因此仍需完成迁移步骤。
+   ![Node-RED 要求确认主版本升级](/node-red-contrib-knx-ultimate/assets/migration-8/03-update-confirm.png)
 
-如果过早升级，请重新安装 KNX Ultimate 7 并重启 Node-RED，然后迁移。必要时恢复完整备份。不要删除未知节点或重置 Matter 配对。
+   ![Palette Manager 确认已升级到 8.4.5，并提示重启 Node-RED](/node-red-contrib-knx-ultimate/assets/migration-8/04-updated-restart.png)
+
+2. 打开 Node-RED 编辑器。发现旧节点（包括显示为未知的节点）时，会出现迁移提示。
+
+   ![重启后编辑器显示 KNX Ultimate 8 migration required；旧节点显示为未知节点](/node-red-contrib-knx-ultimate/assets/migration-8/05-migration-required.png)
+
+3. 启动引导式迁移。它会下载流程备份，按需安装 HUE Ultimate 和/或 Matter Ultimate，转换节点，执行完整 Deploy 并检查保存结果。
+
+   ![带有 Back up and complete migration 按钮的确认对话框](/node-red-contrib-knx-ultimate/assets/migration-8/06-confirm-migration.png)
+
+   ![KNX Ultimate 8 migration completed，带有 Reload editor 按钮](/node-red-contrib-knx-ultimate/assets/migration-8/07-migration-completed.png)
+
+4. 按提示重新加载编辑器。
+
+   重新加载后，流程使用新节点，并保留名称和连线：
+
+   ![迁移后的同一流程：KNX Utility 节点和一个 HUE Ultimate 节点，保留原有名称和连线](/node-red-contrib-knx-ultimate/assets/migration-8/08-converted-flow.png)
+
+在启动迁移之前，旧节点仍留在流程中，但处于暂停状态；其余流程照常运行。这是正常现象：编辑器一提示就启动迁移，不要先手动 Deploy 未知节点。
+
+## 保留的内容
+
+节点 ID、连线、分组以及对配置节点的引用均保持不变。凭据仍与原来的配置节点关联。KNX 网关保持不变，HUE 和 Matter 节点通过它实现 KNX 集成。请保留同一个 Node-RED 用户目录，不要删除 `knxultimatestorage/matter`：其中保存着 Matter 配对身份和 fabric。
+
+## 迁移无法启动时
+
+迁移在发现以下情况时，会在修改任何内容之前停止：
+
+- `knxUltimateAI` 或 `knxUltimateAIHomeAssistant` 节点；
+- 已锁定的流程；
+- 不属于 KNX Ultimate 的未知节点；
+- 没有编辑流程或执行 Deploy 权限的用户；
+- Node-RED 中禁用了 Palette Manager 安装。
+
+根据提示中的原因处理后，重新启动迁移。不要重新安装旧版本，也不要删除未知节点：它们保存着迁移所需的设置。
 
 ## 文档
 

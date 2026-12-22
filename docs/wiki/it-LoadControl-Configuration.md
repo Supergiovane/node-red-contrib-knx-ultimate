@@ -8,7 +8,7 @@ translation_key: "LoadControl-Configuration"
 
 > Nella versione 8 usa **KNX Utility** e seleziona **Load Control**. Le impostazioni qui sotto descrivono questa funzione. Il vecchio nodo separato non è più incluso.
 >
-> [KNX Utility]({{ '/wiki/it-KNX-Utility' | relative_url }}) · [Passare dalla versione 7]({{ '/wiki/it-Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/it-KNX-Utility' | relative_url }}) · [Aggiornare alla versione 8]({{ '/wiki/it-Migration-8' | relative_url }})
 
 
 # Nodo di controllo del carico KNX

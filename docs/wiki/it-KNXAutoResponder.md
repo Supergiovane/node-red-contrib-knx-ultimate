@@ -8,7 +8,7 @@ translation_key: "KNXAutoResponder"
 
 > Nella versione 8 usa **KNX Utility** e seleziona **AutoResponder**. Le impostazioni qui sotto descrivono questa funzione. Il vecchio nodo separato non è più incluso.
 >
-> [KNX Utility]({{ '/wiki/it-KNX-Utility' | relative_url }}) · [Passare dalla versione 7]({{ '/wiki/it-Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/it-KNX-Utility' | relative_url }}) · [Aggiornare alla versione 8]({{ '/wiki/it-Migration-8' | relative_url }})
 
 > 💾 Il momento in cui i valori memorizzati vengono scritti su disco dipende dal **File Cache Control** del gateway KNX. Con **Disattiva scrittura** restano solo in memoria e vengono persi ad ogni riavvio di Node-RED. Vedi [Configurazione del gateway]({{ '/wiki/it-Gateway-configuration' | relative_url }}).
 

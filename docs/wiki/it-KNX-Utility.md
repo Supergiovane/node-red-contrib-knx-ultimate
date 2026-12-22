@@ -37,8 +37,8 @@ Home Assistant Translator ha un ingresso e un’uscita e non richiede un gateway
 
 Cambiare funzione nell’editor mostra le relative impostazioni in anteprima. **Annulla** mantiene la configurazione salvata in precedenza. I collegamenti nella tabella aprono impostazioni ed esempi della singola funzione; le pagine di riferimento descrivono queste funzioni di KNX Utility.
 
-## Passare dalla versione 7
+## Aggiornare alla versione 8
 
-Converti i vecchi nodi separati con **KNX Ultimate 7** ancora installato e fai Deploy prima di aggiornare. La conversione conserva ID, impostazioni e collegamenti e offre backup dei flow e Annulla. La versione 8 non carica i tipi di nodo rimossi.
+I vecchi nodi separati vengono convertiti dalla migrazione guidata quando passi alla versione 8. La conversione conserva ID, impostazioni e collegamenti e scarica un backup dei flow prima di modificare qualsiasi cosa.
 
-[Passare dalla versione 7]({{ '/wiki/it-Migration-8' | relative_url }})
+[Aggiornare alla versione 8]({{ '/wiki/it-Migration-8' | relative_url }})

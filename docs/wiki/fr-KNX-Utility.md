@@ -37,8 +37,8 @@ Home Assistant Translator dispose d’une entrée et d’une sortie et ne néces
 
 Changer de fonction dans l’éditeur affiche un aperçu de ses paramètres. **Annuler** conserve la configuration précédemment enregistrée. Les liens du tableau ouvrent les paramètres et exemples propres à chaque fonction ; les pages de référence décrivent ces fonctions de KNX Utility.
 
-## Passer de la version 7 à la 8
+## Passer à la version 8
 
-Convertissez les anciens nœuds séparés avec **KNX Ultimate 7** encore installé, puis faites Deploy avant la mise à niveau. La conversion conserve ID, réglages et connexions et fournit une sauvegarde des flows et Annuler. La version 8 ne charge pas les types retirés.
+Les anciens nœuds séparés sont convertis par la migration guidée lors du passage à la version 8. La conversion conserve ID, réglages et connexions et télécharge une sauvegarde des flows avant toute modification.
 
-[Passer de la version 7 à la 8]({{ '/wiki/fr-Migration-8' | relative_url }})
+[Passer à la version 8]({{ '/wiki/fr-Migration-8' | relative_url }})

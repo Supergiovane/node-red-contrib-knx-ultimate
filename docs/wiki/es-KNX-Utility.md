@@ -37,8 +37,8 @@ Home Assistant Translator tiene una entrada y una salida y no necesita una pasar
 
 Cambiar la función en el editor muestra una vista previa de sus ajustes. **Cancelar** conserva la configuración guardada. Los enlaces de la tabla abren los ajustes y ejemplos de cada función; las páginas anteriores siguen disponibles como referencia de los nodos dedicados.
 
-## Actualizar desde la versión 7
+## Actualizar a la versión 8
 
-Convierte los nodos separados con **KNX Ultimate 7** todavía instalado y haz Deploy antes de actualizar. La conversión conserva ID, ajustes y conexiones y ofrece copia de los flujos y Deshacer. La versión 8 no carga los tipos eliminados.
+La migración guiada convierte los antiguos nodos separados al actualizar a la versión 8. La conversión conserva ID, ajustes y conexiones y descarga una copia de los flujos antes de cambiar nada.
 
-[Actualizar desde la versión 7]({{ '/wiki/es-Migration-8' | relative_url }})
+[Actualizar a la versión 8]({{ '/wiki/es-Migration-8' | relative_url }})

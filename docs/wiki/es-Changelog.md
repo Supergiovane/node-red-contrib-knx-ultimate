@@ -14,6 +14,6 @@ translation_key: "Changelog"
 - Instala estos paquetes separados cuando los necesites. HUE Ultimate y Matter Ultimate trabajan con mensajes normales de Node-RED. También puedes usarlos con KNX Ultimate: selecciona el gateway KNX existente para activar la integración nativa.
 - ¿Ya usas la versión 7? Convierte los nodos antiguos y haz Deploy antes de instalar la versión 8.
 
-[Actualizar desde la versión 7]({{ '/wiki/es-Migration-8' | relative_url }})
+[Actualizar a la versión 8]({{ '/wiki/es-Migration-8' | relative_url }})
 
 [CHANGELOG.md](https://github.com/Supergiovane/node-red-contrib-knx-ultimate/blob/main/CHANGELOG.md)

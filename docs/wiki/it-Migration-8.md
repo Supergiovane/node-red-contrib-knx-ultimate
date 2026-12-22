@@ -1,34 +1,70 @@
 ---
 layout: wiki
-title: "Passare dalla versione 7"
+title: "Aggiornare alla versione 8"
 lang: it
 permalink: /wiki/it-Migration-8
 translation_key: "Migration-8"
 ---
 
-# Passare dalla versione 7
+# Aggiornare alla versione 8
 
-La versione 8 rimuove i vecchi nodi HUE, Matter e AI, i relativi nodi di configurazione e i nodi Utility separati. Completa la migrazione mentre KNX Ultimate 7 è ancora installato.
+Questi passaggi valgono per qualsiasi versione precedente di KNX Ultimate, anche molto vecchia. Installa direttamente la versione 8: non ci sono versioni intermedie da installare.
 
-> ▶️ [Guarda il video sulla migrazione da KNX Ultimate 7 a 8](https://youtu.be/fpNNi1jZZSc)
+La versione 8 non contiene più i vecchi nodi HUE, Matter e AI né i nodi Utility separati (Staircase, Logger, WatchDog e gli altri). Una migrazione guidata li converte al posto tuo: i nodi Utility diventano **KNX Utility**, i nodi HUE e Matter passano ai package separati `node-red-contrib-hue-ultimate` e `node-red-contrib-matter-ultimate`.
 
-1. Fai un backup dell’intera cartella utente di Node-RED: flow, credenziali, impostazioni e `knxultimatestorage`. Il solo JSON dei flow non salva gli abbinamenti Matter.
+## Prima di iniziare
 
-2. Con KNX Ultimate 7, usa **Migra KNX** o il pulsante di conversione di KNX Utility per trasformare i vecchi nodi Utility. Controlla tutti i flow e subflow, poi fai Deploy.
+- Fai un backup dell’intera cartella utente di Node-RED: flow, credenziali, impostazioni e `knxultimatestorage`. Il solo JSON dei flow non salva gli abbinamenti Matter.
+- La versione 8 richiede Node.js 20.18.1 o successivo e Node-RED 3.1.1 o successivo.
+- Sostituisci o rimuovi i nodi `knxUltimateAI` e `knxUltimateAIHomeAssistant`. I nodi AI non si convertono in automatico: il loro successore è il package separato [Cerebrum Ultimate](https://github.com/Supergiovane/node-red-contrib-cerebrum-ultimate#readme). Finché sono presenti, la migrazione si ferma prima di modificare qualsiasi cosa.
 
-3. Installa `node-red-contrib-hue-ultimate` e/o `node-red-contrib-matter-ultimate` e riavvia Node-RED. Accetta il messaggio di migrazione. HUE converte sia i vecchi nodi singoli sia il vecchio Controller multimodale.
+## Come aggiornare
 
-4. Controlla i flow convertiti e fai Deploy. Gli strumenti conservano ID e riferimenti alle configurazioni. Mantieni la stessa cartella utente e non eliminare `knxultimatestorage/matter`: contiene identità di abbinamento e fabric Matter.
+Gli screenshot seguono un’installazione di Node-RED aggiornata dalla versione 6.3.32 alla 8.4.5. Prima dell’aggiornamento il flow contiene un nodo KNX Device, vecchi nodi Utility (Staircase, WatchDog, Logger) e un vecchio nodo HUE:
 
-5. Sostituisci o rimuovi `knxUltimateAI` e `knxUltimateAIHomeAssistant` prima dell’aggiornamento. Cerebrum Ultimate è il package AI separato; non c’è conversione automatica dei nodi AI. Elimina anche le vecchie configurazioni inutilizzate.
+![Flow creato con KNX Ultimate 6: nodi KNX Device, Staircase, lampada Hue, WatchDog e Logger](/node-red-contrib-knx-ultimate/assets/migration-8/01-v6-flow.png)
 
-6. Verifica che i dispositivi funzionino, poi installa KNX Ultimate 8 e riavvia Node-RED. I nodi HUE e Matter che usano KNX mantengono il gateway esistente.
+1. Installa KNX Ultimate 8 dal Palette Manager o con npm, poi riavvia Node-RED.
 
-## Se l’installazione viene bloccata
+   ![Palette Manager con node-red-contrib-knx-ultimate 6.3.32 e il pulsante per aggiornare alla 8.4.5](/node-red-contrib-knx-ultimate/assets/migration-8/02-palette-update.png)
 
-L’installazione della versione 8 controlla i flow salvati e cerca vecchi nodi HUE e Matter, comprese configurazioni, schede disabilitate e subflow. Non basta installare i nuovi package: devi convertire e fare Deploy. Il controllo non copre ogni sistema di salvataggio personalizzato né le modifiche non salvate nell’editor: segui comunque i passaggi della migrazione.
+   ![Node-RED chiede di confermare l’aggiornamento di versione principale](/node-red-contrib-knx-ultimate/assets/migration-8/03-update-confirm.png)
 
-Se hai aggiornato troppo presto, reinstalla KNX Ultimate 7 e riavvia Node-RED prima di migrare. Se necessario, ripristina il backup completo; non eliminare i nodi sconosciuti e non resettare gli abbinamenti Matter.
+   ![Il Palette Manager conferma l’aggiornamento alla 8.4.5 e chiede di riavviare Node-RED](/node-red-contrib-knx-ultimate/assets/migration-8/04-updated-restart.png)
+
+2. Apri l’editor di Node-RED. Se ci sono vecchi nodi, compresi quelli mostrati come sconosciuti, compare un messaggio di migrazione.
+
+   ![Dopo il riavvio l’editor mostra KNX Ultimate 8 migration required; i vecchi nodi appaiono come sconosciuti](/node-red-contrib-knx-ultimate/assets/migration-8/05-migration-required.png)
+
+3. Avvia la migrazione guidata. Scarica un backup dei flow, installa HUE Ultimate e/o Matter Ultimate se servono, converte i nodi, fa un Deploy completo e verifica il risultato salvato.
+
+   ![Finestra di conferma con il pulsante Back up and complete migration](/node-red-contrib-knx-ultimate/assets/migration-8/06-confirm-migration.png)
+
+   ![KNX Ultimate 8 migration completed, con il pulsante Reload editor](/node-red-contrib-knx-ultimate/assets/migration-8/07-migration-completed.png)
+
+4. Ricarica l’editor quando richiesto.
+
+   Dopo il ricaricamento il flow usa i nuovi nodi e conserva nomi e collegamenti:
+
+   ![Lo stesso flow dopo la migrazione: nodi KNX Utility e un nodo HUE Ultimate, con i nomi e i collegamenti originali](/node-red-contrib-knx-ultimate/assets/migration-8/08-converted-flow.png)
+
+Finché non avvii la migrazione, i vecchi nodi restano nel flow ma sono fermi; il resto dei flow continua a funzionare. È normale: avvia la migrazione appena l’editor te la propone e non fare prima un Deploy manuale dei nodi sconosciuti.
+
+## Cosa viene conservato
+
+ID dei nodi, collegamenti, gruppi e riferimenti ai nodi di configurazione non cambiano. Le credenziali restano associate agli stessi nodi di configurazione. Il gateway KNX resta quello di prima, e i nodi HUE e Matter lo usano per l’integrazione KNX. Mantieni la stessa cartella utente di Node-RED e non eliminare `knxultimatestorage/matter`: contiene identità di abbinamento e fabric Matter.
+
+## Se la migrazione non parte
+
+La migrazione si ferma prima di modificare qualsiasi cosa quando trova:
+
+- nodi `knxUltimateAI` o `knxUltimateAIHomeAssistant`;
+- un flow bloccato;
+- nodi sconosciuti che non appartengono a KNX Ultimate;
+- un utente senza permesso di modificare i flow o fare Deploy;
+- l’installazione dal Palette Manager disattivata in Node-RED.
+
+Risolvi la causa indicata nel messaggio e avvia di nuovo la migrazione. Non reinstallare una versione precedente e non eliminare i nodi sconosciuti: contengono le impostazioni che servono alla migrazione.
 
 ## Documentazione
 

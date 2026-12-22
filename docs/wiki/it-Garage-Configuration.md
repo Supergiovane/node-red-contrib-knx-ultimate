@@ -8,7 +8,7 @@ translation_key: "Garage-Configuration"
 
 > Nella versione 8 usa **KNX Utility** e seleziona **Garage**. Le impostazioni qui sotto descrivono questa funzione. Il vecchio nodo separato non è più incluso.
 >
-> [KNX Utility]({{ '/wiki/it-KNX-Utility' | relative_url }}) · [Passare dalla versione 7]({{ '/wiki/it-Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/it-KNX-Utility' | relative_url }}) · [Aggiornare alla versione 8]({{ '/wiki/it-Migration-8' | relative_url }})
 
 
 ---

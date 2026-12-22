@@ -8,7 +8,7 @@ translation_key: "SceneController-Configuration"
 
 > En la versión 8 usa **KNX Utility** y selecciona **Scene Controller**. Los ajustes siguientes describen esa función. El antiguo nodo separado ya no está incluido.
 >
-> [KNX Utility]({{ '/wiki/es-KNX-Utility' | relative_url }}) · [Actualizar desde la versión 7]({{ '/wiki/es-Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/es-KNX-Utility' | relative_url }}) · [Actualizar a la versión 8]({{ '/wiki/es-Migration-8' | relative_url }})
 
 > 💾 El momento en que las escenas guardadas se escriben en el disco depende del **control de caché de archivos** de la pasarela KNX. Con **Desactivar escritura** permanecen solo en memoria y se pierden en cada reinicio de Node-RED. Consulta [Configuración de la pasarela]({{ '/wiki/es-Gateway-configuration' | relative_url }}).
 

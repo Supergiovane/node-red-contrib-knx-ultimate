@@ -10,7 +10,7 @@ translation_key: "Getting-Started"
 
 Für eine neue Installation folge diesen Schritten. Wenn deine Flows bereits KNX Ultimate 7 nutzen, lies zuerst die Upgrade-Anleitung.
 
-> [Upgrade von Version 7]({{ '/wiki/de-Migration-8' | relative_url }})
+> [Upgrade auf Version 8]({{ '/wiki/de-Migration-8' | relative_url }})
 
 Erfordert Node.js ab 20.18.1 und Node-RED ab 3.1.1.
 

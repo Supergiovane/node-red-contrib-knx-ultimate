@@ -19,7 +19,7 @@
           "external": false
         },
         {
-          "label": "Upgrade from version 7",
+          "label": "Upgrade to version 8",
           "url": "/wiki/Migration-8",
           "external": false
         },
@@ -191,7 +191,7 @@
           "external": false
         },
         {
-          "label": "Passare dalla versione 7",
+          "label": "Aggiornare alla versione 8",
           "url": "/wiki/it-Migration-8",
           "external": false
         },
@@ -363,7 +363,7 @@
           "external": false
         },
         {
-          "label": "Upgrade von Version 7",
+          "label": "Upgrade auf Version 8",
           "url": "/wiki/de-Migration-8",
           "external": false
         },
@@ -535,7 +535,7 @@
           "external": false
         },
         {
-          "label": "Passer de la version 7 à la 8",
+          "label": "Passer à la version 8",
           "url": "/wiki/fr-Migration-8",
           "external": false
         },
@@ -707,7 +707,7 @@
           "external": false
         },
         {
-          "label": "Actualizar desde la versión 7",
+          "label": "Actualizar a la versión 8",
           "url": "/wiki/es-Migration-8",
           "external": false
         },
@@ -879,7 +879,7 @@
           "external": false
         },
         {
-          "label": "从第 7 版升级",
+          "label": "升级到第 8 版",
           "url": "/wiki/zh-CN-Migration-8",
           "external": false
         },

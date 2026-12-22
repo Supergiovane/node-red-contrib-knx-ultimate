@@ -60,19 +60,9 @@ KNX Ultimate provides KNX/IP and KNX Secure communication, ETS project import, r
 
 ---
 
-## 🚨 IMPORTANT — UPGRADING FROM VERSION 7.1.4 🚨
+## IMPORTANT — UPGRADING FROM VERSION 7 OR EARLIER
 
-> ### Preferred: migrate before installing version 8
->
-> Install version 7.1.4 first, then use **Upgrade to v8** from any KNX Ultimate node.
->
-> ### The migration is fully automated with the push of a button
->
-> If version 8 was installed directly from an older v7, restart Node-RED and open the editor: the built-in recovery bridge offers the same protected backup, package installation, conversion and Deploy. Legacy KNX AI nodes still require manual replacement or removal.
->
-> ▶️ **[Watch the KNX Ultimate 7 → 8 migration video](https://youtu.be/fpNNi1jZZSc)** _(Italian)_
->
-> **Follow the [upgrade steps](https://www.maxsupervibe.com/docs/knx-ultimate/migration-8/) to keep your flows working.**
+> **Follow the [upgrade advice](https://www.maxsupervibe.com/docs/knx-ultimate/migration-8/) to keep your flows working.**
 
 ### Native seamless integrations
 

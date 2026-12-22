@@ -12,6 +12,6 @@ translation_key: Cerebrum-Ultimate
 
 KNX Ultimate 8 不再包含旧的 `knxUltimateAI` 和 `knxUltimateAIHomeAssistant` 节点。升级前请替换它们。目前没有自动转换功能：请保留备份并单独配置 Cerebrum Ultimate。
 
-[从第 7 版升级]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
+[升级到第 8 版]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
 
 [Cerebrum Ultimate — GitHub](https://github.com/Supergiovane/node-red-contrib-cerebrum-ultimate#readme)

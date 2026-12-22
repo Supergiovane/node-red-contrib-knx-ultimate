@@ -8,7 +8,7 @@ translation_key: "Logger-Configuration"
 
 > Dans la version 8, utilisez **KNX Utility** et choisissez **Logger**. Les réglages ci-dessous décrivent cette fonction. L’ancien nœud séparé n’est plus inclus.
 >
-> [KNX Utility]({{ '/wiki/fr-KNX-Utility' | relative_url }}) · [Passer de la version 7 à la 8]({{ '/wiki/fr-Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/fr-KNX-Utility' | relative_url }}) · [Passer à la version 8]({{ '/wiki/fr-Migration-8' | relative_url }})
 
 > 💾 Le moment où les données du fichier XML de **Envoyer le payload et enregistrer dans un fichier** sont écrits sur le disque dépend du **contrôle du cache fichiers** de la passerelle KNX. Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED. Voir [Configuration de la passerelle]({{ '/wiki/fr-Gateway-configuration' | relative_url }}).
 

@@ -8,7 +8,7 @@ translation_key: "Logger-Configuration"
 
 > Nutze in Version 8 **KNX Utility** und wähle **Logger**. Die folgenden Einstellungen beschreiben diese Funktion. Der alte separate Knoten ist nicht mehr enthalten.
 >
-> [KNX Utility]({{ '/wiki/de-KNX-Utility' | relative_url }}) · [Upgrade von Version 7]({{ '/wiki/de-Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/de-KNX-Utility' | relative_url }}) · [Upgrade auf Version 8]({{ '/wiki/de-Migration-8' | relative_url }})
 
 > 💾 Wann die Daten der XML-Datei von **Payload senden und in Datei speichern** auf den Datenträger geschrieben werden, bestimmt die **Datei-Cache-Steuerung** des KNX-Gateways. Mit **Schreiben deaktivieren** bleiben sie nur im Speicher und gehen bei jedem Neustart von Node-RED verloren. Siehe [Gateway-Konfiguration]({{ '/wiki/de-Gateway-configuration' | relative_url }}).
 

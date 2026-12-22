@@ -10,7 +10,7 @@ translation_key: "Getting-Started"
 
 新安装请按以下步骤操作。如果流程已经使用 KNX Ultimate 7，请先完成升级指南。
 
-> [从第 7 版升级]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
+> [升级到第 8 版]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
 
 需要 Node.js 20.18.1 或更高版本，以及 Node-RED 3.1.1 或更高版本。
 

@@ -8,7 +8,7 @@ translation_key: "GlobalVariable"
 
 > In version 8, use **KNX Utility** and select **Global Context**. The settings below describe this function. The old separate node is no longer included.
 >
-> [KNX Utility]({{ '/wiki/KNX-Utility' | relative_url }}) · [Upgrade from version 7]({{ '/wiki/Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/KNX-Utility' | relative_url }}) · [Upgrade to version 8]({{ '/wiki/Migration-8' | relative_url }})
 
 
 # KNX GLOBAL VARIABLE

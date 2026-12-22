@@ -8,7 +8,7 @@ translation_key: "WatchDog-Configuration"
 
 > En la versión 8 usa **KNX Utility** y selecciona **WatchDog**. Los ajustes siguientes describen esa función. El antiguo nodo separado ya no está incluido.
 >
-> [KNX Utility]({{ '/wiki/es-KNX-Utility' | relative_url }}) · [Actualizar desde la versión 7]({{ '/wiki/es-Migration-8' | relative_url }})
+> [KNX Utility]({{ '/wiki/es-KNX-Utility' | relative_url }}) · [Actualizar a la versión 8]({{ '/wiki/es-Migration-8' | relative_url }})
 
 
 Verifica la conexión a la puerta de enlace o a un dispositivo KNX específico 
