@@ -60,7 +60,7 @@ KNX Ultimate provides KNX/IP and KNX Secure communication, ETS project import, r
 
 ---
 
-## IMPORTANT — UPGRADING FROM VERSION 7 OR EARLIER
+## IMPORTANT: UPGRADING FROM VERSION 7 OR EARLIER
 
 > **Follow the [upgrade advice](https://www.maxsupervibe.com/docs/knx-ultimate/migration-8/) to keep your flows working.**
 
