@@ -8,6 +8,10 @@ translation_key: "Migration-8"
 
 # Actualizar a la versión 8
 
+[![Ver el vídeo: actualizar KNX Ultimate a la versión 8](/node-red-contrib-knx-ultimate/assets/migration-8/video-en.jpg)](https://youtu.be/2oX9L9FF5Xc)
+
+**▶ [Mira el vídeo en YouTube (en inglés): actualizar a la versión 8 en pocos minutos](https://youtu.be/2oX9L9FF5Xc)**
+
 Estos pasos sirven para cualquier versión anterior de KNX Ultimate, por antigua que sea. Instala directamente la versión 8: no hay versiones intermedias que instalar.
 
 La versión 8 ya no incluye los antiguos nodos HUE, Matter e IA ni los nodos Utility separados (Staircase, Logger, WatchDog y los demás). Una migración guiada los convierte por ti: los nodos Utility pasan a ser **KNX Utility** y los nodos HUE y Matter pasan a los paquetes separados `node-red-contrib-hue-ultimate` y `node-red-contrib-matter-ultimate`.

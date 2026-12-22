@@ -8,6 +8,10 @@ translation_key: "Migration-8"
 
 # 升级到第 8 版
 
+[![观看视频：将 KNX Ultimate 升级到第 8 版](/node-red-contrib-knx-ultimate/assets/migration-8/video-en.jpg)](https://youtu.be/2oX9L9FF5Xc)
+
+**▶ [在 YouTube 上观看视频（英语）：几分钟完成升级到第 8 版](https://youtu.be/2oX9L9FF5Xc)**
+
 以下步骤适用于 KNX Ultimate 的任何旧版本，无论多旧。直接安装第 8 版即可，无需安装任何中间版本。
 
 第 8 版不再包含旧的 HUE、Matter 和 AI 节点，也不再包含独立的 KNX Utility 功能节点（Staircase、Logger、WatchDog 等）。引导式迁移会自动转换它们：Utility 节点变为 **KNX Utility**，HUE 和 Matter 节点转入独立软件包 `node-red-contrib-hue-ultimate` 和 `node-red-contrib-matter-ultimate`。
