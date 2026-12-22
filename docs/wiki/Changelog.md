@@ -12,7 +12,7 @@ translation_key: "Changelog"
 
 - Connect Node-RED to your KNX installation. Version 8 includes six KNX nodes and one shared gateway configuration.
 - Install these separate packages when you need them. HUE Ultimate and Matter Ultimate work with normal Node-RED messages. You can also use them with KNX Ultimate: select the existing KNX gateway to enable native KNX integration.
-- Already using version 7? Migrate your old nodes and Deploy before installing version 8.
+- Coming from an earlier version? Install version 8 directly: the editor converts the old nodes for you.
 
 [Upgrade to version 8]({{ '/wiki/Migration-8' | relative_url }})
 

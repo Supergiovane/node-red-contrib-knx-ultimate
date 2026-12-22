@@ -12,7 +12,7 @@ translation_key: "Changelog"
 
 - 将 Node-RED 连接到你的 KNX 系统。第 8 版包含六种 KNX 节点和一个共享网关配置。
 - 按需安装这些独立软件包。HUE Ultimate 和 Matter Ultimate 直接使用普通 Node-RED 消息，也可以与 KNX Ultimate 配合：选择现有 KNX 网关即可启用原生集成。
-- 已经在使用第 7 版？请先转换旧节点并 Deploy，再安装第 8 版。
+- 从更早的版本升级？直接安装第 8 版：编辑器会为你转换旧节点。
 
 [升级到第 8 版]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
 

@@ -6,6 +6,11 @@
 
 # CHANGELOG
 
+**Version 8.4.6** - December 2026
+
+- Docs: the [upgrade guide](https://www.maxsupervibe.com/docs/knx-ultimate/migration-8/) now works from any earlier version, however old: install version 8 directly and follow the migration in the editor, step by step with screenshots.
+- Docs: the upgrade guide starts with a video tutorial on YouTube, in Italian, English and German (the other languages link the English video).
+
 **Version 8.4.5** - November 2026
 
 - KNXUltimate engine push to 6.4.4.
