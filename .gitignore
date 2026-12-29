@@ -65,3 +65,6 @@ test/*
 !scripts/check-legacy-flows.js
 !scripts/prepare-docs.js
 !test/legacyInstallGuard.test.js
+
+# Numbered copies of the KNX Viewer build files ("app 2.js"), left by file sync
+nodes/plugins/knxUltimateViewer-vue/**/* [0-9].*
