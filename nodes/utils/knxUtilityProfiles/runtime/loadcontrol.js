@@ -146,10 +146,10 @@ module.exports = function (RED) {
     }
 
     // 03/02/2022 perform a read on all GA in the list
-    node.initialReadAllDevicesInRules = () => {
+    node.initialReadAllDevicesInRules = (initialRead = false) => {
       if (node.serverKNX) {
         // Read status of the Total Power GA
-        if (node.topic !== undefined && node.topic !== null && node.topic !== '') node.serverKNX.sendKNXTelegramToKNXEngine({ grpaddr: node.topic, payload: '', dpt: '', outputtype: 'read', nodecallerid: node.id })
+        if (node.topic !== undefined && node.topic !== null && node.topic !== '') node.serverKNX.sendKNXTelegramToKNXEngine({ grpaddr: node.topic, payload: '', dpt: '', outputtype: 'read', ...(initialRead && { initialRead }), nodecallerid: node.id })
 
         for (let i = 0; i < node.deviceList.length; i++) {
           const grpaddr = node.deviceList[i].monitorGA
@@ -158,7 +158,7 @@ module.exports = function (RED) {
               // Check if it's a group address
               // const ret = Address.KNXAddress.createFromString(grpaddr, Address.KNXAddress.TYPE_GROUP)
               // node.setLocalStatus({ fill: "grey", shape: "dot", text: "Read Power from BUS" });
-              node.serverKNX.sendKNXTelegramToKNXEngine({ grpaddr, payload: '', dpt: '', outputtype: 'read', nodecallerid: node.id })
+              node.serverKNX.sendKNXTelegramToKNXEngine({ grpaddr, payload: '', dpt: '', outputtype: 'read', ...(initialRead && { initialRead }), nodecallerid: node.id })
             } catch (error) {
               node.setLocalStatus({ fill: 'grey', shape: 'dot', text: 'Not a KNX GA ' + error.message })
             }

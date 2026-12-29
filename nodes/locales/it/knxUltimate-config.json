@@ -108,6 +108,7 @@
             "select_error": "Error (Default)",
             "tiphost": "Scrivi EMULATE al posto dell'indirizzo IP, per simulare un gateway (il gateway non si connette al BUS KNX)",
             "delaybetweentelegrams": "Pausa tra l'invio di un telegramma ed un altro (in millisecondi)",
+            "initialReadDelay": "Pausa tra le richieste di lettura all'avvio (in millisecondi)",
             "delaybetweentelegramsfurtherdelayREAD": "e moltiplica ritardo solo tra telegrammi -read- di",
             "exposeAsVariable": "Esponi come variabile globale",
             "exposeAsVariableNO": "No",

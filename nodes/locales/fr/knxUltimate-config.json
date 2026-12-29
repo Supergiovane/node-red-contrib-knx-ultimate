@@ -108,6 +108,7 @@
       "select_error": "Erreur (par défaut)",
       "tiphost": "Écrivez imiter au lieu de l'adresse IP, pour simuler une passerelle (la passerelle ne se connectera pas au bus KNX)",
       "delaybetweentelegrams": "Retard entre chaque télégramme (en millisecondes)",
+      "initialReadDelay": "Délai entre les demandes de lecture au démarrage (en millisecondes)",
       "delaybetweentelegramsfurtherdelayREAD": "et multiplier davantage uniquement entre les télégrammes de lecture"
     },
     "help": {

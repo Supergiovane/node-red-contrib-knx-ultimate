@@ -26,6 +26,7 @@ const payloadRounder = require('./utils/payloadManipulation')
 const utils = require('./utils/utils')
 const dispatchWatchDogNodeError = require('./utils/watchDogErrorDispatcher')
 const { createFileStorage } = require('./utils/fileStorage')
+const { createInitialReadPacer, parseInitialReadDelay } = require('./utils/initialReadPacer')
 
 // Versions logged once at startup (node package + KNXUltimate engine)
 let NODE_VERSION = 'unknown'
@@ -570,6 +571,12 @@ module.exports = (RED) => {
     node.delaybetweentelegrams = (config.delaybetweentelegrams === undefined || config.delaybetweentelegrams === null || config.delaybetweentelegrams === '') ? 25 : Number(config.delaybetweentelegrams)
     if (node.delaybetweentelegrams < 25) node.delaybetweentelegrams = 25 // Protection avoiding handleKNXQueue hangs
     if (node.delaybetweentelegrams > 100) node.delaybetweentelegrams = 100 // Protection avoiding handleKNXQueue hangs
+    node.initialReadPacer = createInitialReadPacer({
+      delay: parseInitialReadDelay(config.initialReadDelay),
+      send: (telegram) => node.sendKNXTelegramToKNXEngine(telegram),
+      isConnected: () => node.linkStatus === 'connected'
+    })
+    node.discardedTelegramWarned = false // One warning per disconnection
 
     // 05/12/2021 Set the protocol (this is undefined if coming from ild versions
     if (node.hostProtocol === 'Auto') {
@@ -1001,6 +1008,7 @@ module.exports = (RED) => {
                         payload: '',
                         dpt: '',
                         outputtype: 'read',
+                        initialRead: true,
                         nodecallerid: _oClient.id
                       })
                       readHistory.push(_oClient.topic)
@@ -1023,9 +1031,9 @@ module.exports = (RED) => {
 
             // 04/04/2020 selected READ FROM BUS 1
             if (_oClient.hasOwnProperty('isalertnode') && _oClient.isalertnode) {
-              _oClient.initialReadAllDevicesInRules()
+              _oClient.initialReadAllDevicesInRules(true)
             } else if (_oClient.hasOwnProperty('isLoadControlNode') && _oClient.isLoadControlNode) {
-              _oClient.initialReadAllDevicesInRules()
+              _oClient.initialReadAllDevicesInRules(true)
             } else if (_oClient.listenallga === true) {
               const acceptedGAs = getUniversalNodeAcceptedGAs(_oClient)
               if (acceptedGAs === null) {
@@ -1037,6 +1045,7 @@ module.exports = (RED) => {
                       payload: '',
                       dpt: '',
                       outputtype: 'read',
+                      initialRead: true,
                       nodecallerid: element.id
                     })
                     readHistory.push(element.ga)
@@ -1052,6 +1061,7 @@ module.exports = (RED) => {
                       payload: '',
                       dpt: '',
                       outputtype: 'read',
+                      initialRead: true,
                       nodecallerid: _oClient.id
                     })
                     readHistory.push(ga)
@@ -1066,6 +1076,7 @@ module.exports = (RED) => {
                   payload: '',
                   dpt: '',
                   outputtype: 'read',
+                  initialRead: true,
                   nodecallerid: _oClient.id
                 })
                 readHistory.push(_oClient.topic)
@@ -1352,6 +1363,8 @@ module.exports = (RED) => {
         })
         node.knxConnection.on(knx.KNXClientEvents.connected, (info) => {
           node.linkStatus = 'connected'
+          node.discardedTelegramWarned = false
+          node.initialReadPacer.clear()
           node.fileStorage.handleGatewayEvent()
 
           // Track serial driver for forced close on redeploy
@@ -1950,7 +1963,20 @@ module.exports = (RED) => {
 
     // oKNXMessage is { grpaddr, payload,dpt,outputtype (write or response),nodecallerid (node caller)}. 06/03/2020 "Read" request does have the lower priority in the queue, so firstly, i search for "read" telegrams and i move it on the top of the queue pile.
     node.sendKNXTelegramToKNXEngine = (_oKNXMessage) => {
-      if (node.knxConnection === null || node.linkStatus !== 'connected') return
+      if (node.knxConnection === null || node.linkStatus !== 'connected') {
+        if (!node.discardedTelegramWarned && node.loglevel !== 'disable') {
+          node.discardedTelegramWarned = true
+          node.warn('KNX gateway not connected: telegram to ' + _oKNXMessage.grpaddr + ' (' + _oKNXMessage.outputtype + ') discarded. Further telegrams are discarded without notice until the gateway is connected.')
+        }
+        return
+      }
+
+      // The reads at startup go through their own queue, so they don't hold back the commands.
+      if (_oKNXMessage.initialRead === true) {
+        const { initialRead, ...telegram } = _oKNXMessage
+        node.initialReadPacer.add(telegram)
+        return
+      }
 
       // 26/12/2021 The KNXEngine is busy waiting for telegram's ACK. Strange.
       if (!node.knxConnection.clearToSend) {
@@ -2689,6 +2715,7 @@ module.exports = (RED) => {
         clearTimeout(node.timerDoInitialRead) // 17/02/2020 Stop the initial read timer
         node.timerDoInitialRead = null
       }
+      node.initialReadPacer.clear()
 
       const previousStatus = node.linkStatus
       node.linkStatus = 'disconnected' // 29/08/2019 signal disconnection

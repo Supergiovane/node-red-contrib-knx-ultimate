@@ -167,7 +167,7 @@ module.exports = function (RED) {
     }
 
     // 24/04/2021 perform a read on all GA in the rule list. Called both from node.on("input") and knxUltimate-config
-    node.initialReadAllDevicesInRules = () => {
+    node.initialReadAllDevicesInRules = (initialRead = false) => {
       if (node.serverKNX) {
         node.setLocalStatus({ fill: 'grey', shape: 'ring', text: 'Reasy', payload: '', GA: '', dpt: '', devicename: '' })
 
@@ -185,7 +185,7 @@ module.exports = function (RED) {
               node.setLocalStatus({ fill: 'blue', shape: 'dot', text: 'Read', payload: '', GA: grpaddr, dpt: '', devicename: rule.devicename })
             }, 500)
             readStatusTimers.add(statusTimer)
-            node.serverKNX.sendKNXTelegramToKNXEngine({ grpaddr, payload: '', dpt: '', outputtype: 'read', nodecallerid: node.id })
+            node.serverKNX.sendKNXTelegramToKNXEngine({ grpaddr, payload: '', dpt: '', outputtype: 'read', ...(initialRead && { initialRead }), nodecallerid: node.id })
           } catch (error) {
             node.setLocalStatus({ fill: 'grey', shape: 'dot', text: 'Not a KNX GA ' + error.message, payload: '', GA: grpaddr, dpt: '', devicename: rule.devicename })
           }

@@ -100,6 +100,7 @@
             "select_error": "错误 (默认值)",
             "tiphost": "写 EMULATE 而不是 IP 地址，模拟网关（网关不会连接到 KNX BUS）",
             "delaybetweentelegrams": "数据发送间隔时间 (毫秒)",
+            "initialReadDelay": "启动时读取请求之间的间隔 (毫秒)",
             "delaybetweentelegramsfurtherdelayREAD" : "并且仅在读取电报之间进一步增加延迟"      
         },
         "help": {

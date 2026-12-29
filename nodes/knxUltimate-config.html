@@ -36,6 +36,7 @@
             fileCacheIntervalUnit: { value: "m" },
             name: { value: "KNX Gateway" },
             delaybetweentelegrams: { value: 25, required: false, validate: RED.validators.number() },
+            initialReadDelay: { value: 100, required: false, validate: RED.validators.number(true) },
             ignoreTelegramsWithRepeatedFlag: { value: false, required: false },
             keyringFileXML: { value: "" },
             knxSecureSelected: { value: false },
@@ -1435,6 +1436,14 @@
                     <span data-i18n="knxUltimate-config.advanced.delaybetweentelegrams"></span>
                 </label>
                 <input type="number" id="node-config-input-delaybetweentelegrams" style="width:20%">
+            </div>
+
+            <div class="form-row">
+                <label for="node-config-input-initialReadDelay">
+                    <i class="fa fa-hourglass-start"></i>
+                    <span data-i18n="knxUltimate-config.advanced.initialReadDelay"></span>
+                </label>
+                <input type="number" min="0" max="5000" id="node-config-input-initialReadDelay" placeholder="100" style="width:20%">
             </div>
 
 	            <div class="form-row">

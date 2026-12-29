@@ -100,6 +100,7 @@
             "select_error": "Fehler (Standard)",
             "tiphost": "Schreiben Sie EMULATE anstelle der IP-Adresse, um ein Gateway zu simulieren (das Gateway stellt keine Verbindung zum KNX-BUS her).",
             "delaybetweentelegrams": "Verzögerung zwischen jedem Telegramm (in Millisekunden)",
+            "initialReadDelay": "Verzögerung zwischen den Leseanfragen beim Start (in Millisekunden)",
             "delaybetweentelegramsfurtherdelayREAD": "und weitere Verzögerung nur zwischen -lese- Telegrammen multiplizieren",
             "exposeAsVariable": "Als global Context Variable verfügbar machen",
             "exposeAsVariableNO": "Nein",

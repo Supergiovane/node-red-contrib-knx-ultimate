@@ -6,6 +6,12 @@
 
 # CHANGELOG
 
+**Version 8.5.0** - December 2026
+
+- Read status at startup: the read requests now go out one at a time, through their own queue, so they no longer hold back the commands. Before, a Universal node reading a large ETS list at startup put hundreds of reads in front of every telegram, and the lights could take many seconds to react after a deploy or a reconnection. Thanks to Enrico Vazzoler for the analysis.
+- Gateway: added **Delay between the read requests at startup**, 100 milliseconds by default. With many group addresses, reading all the values takes longer than before; set it to 0 for the previous behaviour.
+- Gateway: when a telegram is discarded because the gateway is not connected, a warning is now logged, once per disconnection.
+
 **Version 8.4.6** - December 2026
 
 - Docs: the [upgrade guide](https://www.maxsupervibe.com/docs/knx-ultimate/migration-8/) now works from any earlier version, however old: install version 8 directly and follow the migration in the editor, step by step with screenshots.

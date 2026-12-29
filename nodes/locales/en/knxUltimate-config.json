@@ -108,6 +108,7 @@
             "select_error": "Error (Default)",
             "tiphost": "Write EMULATE instead of the IP address, to simulate a gateway (the gateway will not connect to the KNX BUS)",
             "delaybetweentelegrams": "Delay between each telegram (in milliseconds)",
+            "initialReadDelay": "Delay between the read requests at startup (in milliseconds)",
             "delaybetweentelegramsfurtherdelayREAD": "and further multiply delay only between -read- telegrams"
         },
         "help": {

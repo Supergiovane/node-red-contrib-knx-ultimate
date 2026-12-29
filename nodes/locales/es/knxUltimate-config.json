@@ -108,6 +108,7 @@
       "select_error": "Error (predeterminado)",
       "tiphost": "Escriba emulado en lugar de la dirección IP, para simular una puerta de enlace (la puerta de enlace no se conectará al bus KNX)",
       "delaybetweentelegrams": "Retraso entre cada telegrama (en milisegundos)",
+      "initialReadDelay": "Retraso entre las solicitudes de lectura al inicio (en milisegundos)",
       "delaybetweentelegramsfurtherdelayREAD": "y más retraso de multiplicar solo entre los telegramas de lectura"
     },
     "help": {
