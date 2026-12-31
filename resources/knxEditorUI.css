@@ -8,6 +8,7 @@
     box-sizing: border-box;
     width: 600px;
     min-width: 100%;
+    padding-bottom: 20px;
 }
 
 :is(#knx-ui, .knx-ui) .form-row {

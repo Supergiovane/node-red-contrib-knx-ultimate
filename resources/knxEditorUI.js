@@ -56,6 +56,12 @@
     refresh()
   }
 
+  // With the cursor in a number, the browser uses the wheel to change the value: the window must scroll instead
+  document.addEventListener('wheel', event => {
+    const field = event.target
+    if (field.type === 'number' && field === document.activeElement && $(field).closest('#knx-ui, .knx-ui').length) field.blur()
+  }, { passive: true })
+
   const init = ($root, translate) => {
     initHelp($root, translate)
     initPasswords($root)
