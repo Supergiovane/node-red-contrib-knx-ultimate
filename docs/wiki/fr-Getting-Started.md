@@ -29,7 +29,7 @@ Nécessite Node.js 20.18.1 minimum et Node-RED 3.1.1 minimum.
 L’animation ci-dessous construit un premier flow : un nœud **KNX Device** pour l’adresse de groupe `1/1/0` avec le datapoint `1.001`, sa configuration de passerelle et un nœud **Debug**.
 
 1. Faites glisser **KNX DEVICE** de la palette dans le flow et double-cliquez dessus.
-2. À côté de **Gateway**, cliquez sur **+**. La configuration de la passerelle recherche les interfaces KNX/IP du réseau : tapez l’adresse de la vôtre (ici `192.168.1.117`) et choisissez-la dans la liste. L’adresse, le port et le protocole sont remplis. Cliquez sur **Add**.
+2. À côté de **Gateway**, cliquez sur **+**. La configuration de la passerelle recherche les interfaces KNX/IP du réseau : tapez l’adresse de la vôtre (ici `192.168.1.10`) et choisissez-la dans la liste. L’adresse, le port et le protocole sont remplis. Cliquez sur **Add**.
 3. Dans **Group Addr.**, tapez `1/1/0`, nommez le nœud et gardez le datapoint `1.001 Switch`. Cliquez sur **Done**.
 4. Faites glisser un nœud **Debug** dans le flow, reliez-y la sortie de KNX Device et cliquez sur **Deploy**.
 

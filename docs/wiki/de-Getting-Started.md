@@ -29,7 +29,7 @@ Erfordert Node.js ab 20.18.1 und Node-RED ab 3.1.1.
 Die Animation unten baut einen ersten Flow: einen **KNX Device**-Node für die Gruppenadresse `1/1/0` mit Datenpunkt `1.001`, seine Gateway-Konfiguration und einen **Debug**-Node.
 
 1. Ziehe **KNX DEVICE** aus der Palette in den Flow und doppelklicke darauf.
-2. Klicke neben **Gateway** auf **+**. Die Gateway-Konfiguration sucht im Netzwerk nach KNX/IP-Schnittstellen: Tippe die Adresse deiner Schnittstelle (hier `192.168.1.117`) und wähle sie aus der Liste. Adresse, Port und Protokoll werden ausgefüllt. Klicke **Add**.
+2. Klicke neben **Gateway** auf **+**. Die Gateway-Konfiguration sucht im Netzwerk nach KNX/IP-Schnittstellen: Tippe die Adresse deiner Schnittstelle (hier `192.168.1.10`) und wähle sie aus der Liste. Adresse, Port und Protokoll werden ausgefüllt. Klicke **Add**.
 3. Tippe bei **Group Addr.** `1/1/0`, gib dem Node einen Namen und lass den Datenpunkt `1.001 Switch`. Klicke **Done**.
 4. Ziehe einen **Debug**-Node in den Flow, verbinde den Ausgang von KNX Device damit und klicke **Deploy**.
 

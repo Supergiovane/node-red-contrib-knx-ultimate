@@ -32,6 +32,12 @@ describe('Editor translations', () => {
     expect(profiles.length).to.be.greaterThan(5)
   })
 
+  // Node-RED shows a help written in the node file to the English users, in place of the one in nodes/locales/en
+  it('keeps the help only in the locales', () => {
+    const files = fs.readdirSync(path.join(root, 'nodes')).filter(file => file.endsWith('.html'))
+    expect(files.filter(file => read(`nodes/${file}`).includes('data-help-name'))).to.deep.equal([])
+  })
+
   languages.forEach(language => {
     nodes.forEach(file => {
       it(`${file} (${language})`, () => {
