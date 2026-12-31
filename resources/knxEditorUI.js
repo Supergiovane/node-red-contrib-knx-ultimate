@@ -52,6 +52,14 @@
         })
       $('<span class="knx-yes-no knx-check" aria-hidden="true"></span>').append(button('yes'), button('no')).insertAfter($field)
     })
+    // Same look for the options saved as the texts "true" and "false", which are in a hidden select
+    $root.find('.form-row-checkbox').children('select').each(function () {
+      const $field = $(this)
+      if ($field.next('.knx-check').length) return
+      const button = (value, text) => $('<button type="button"></button>').val(value).text(RED._(CONFIG + 'properties.autoReconnect_' + text))
+      const $buttons = $('<span class="knx-yes-no knx-check" role="group"></span>').attr('aria-label', $field.siblings('label').text().trim())
+      bindChoice($buttons.append(button('true', 'yes'), button('false', 'no')).insertAfter($field), $field)
+    })
   }
 
   // Buttons in place of a checkbox (values yes and no) or of a select. The hidden field keeps the value.

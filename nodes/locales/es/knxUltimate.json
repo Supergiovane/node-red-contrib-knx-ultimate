@@ -15,6 +15,8 @@
       "function_description": "JavaScript opcional que modifica los mensajes enviados al bus o recibidos de él. Si lo dejas vacío, el nodo funciona sin él.",
       "help_ga": "<b>3 niveles</b>: escribe la dirección o su nombre, o elígela en la lista ETS. <b>Flow</b>, <b>Global</b> y <b>$Env</b>: escribe el nombre de la variable que contiene la dirección; se lee al inicio. <b>Modo universal</b>: el nodo trabaja con todas las direcciones de grupo.",
       "help_outputtype": "El telegrama que se envía cuando llega un mensaje a la entrada. Para controlar un dispositivo se necesita Escritura.",
+      "help_rbe_out": "Report by change: el nodo envía al bus KNX solo un valor distinto del anterior.",
+      "help_rbe_in": "Report by change: el nodo envía un mensaje al flow solo cuando cambia el valor recibido del bus KNX.",
       "help_periodic": "Vuelve a enviar el último valor del nodo en cada intervalo, aunque no haya cambiado y el filtro RBE esté activo.",
       "help_response": "Una respuesta es lo que envía un dispositivo tras una solicitud de lectura, por ejemplo la que se hace al inicio.",
       "help_read": "Otro dispositivo pide el valor de esta dirección. Actívalo si es Node-RED quien debe responder con un valor propio.",
@@ -128,11 +130,7 @@
       "Negatives_abs": "Enviar el valor absoluto (sin el signo menos)",
       "passthrough_No": "No",
       "passthrough_Leave": "Sí",
-      "passthrough_OwnProp": "Sí, pero poner el msg de entrada en la propiedad msg.inputmessage del mensaje de salida",
-      "RBE_out_enable": "Activar (enviar el payload a KNX solo si cambia)",
-      "RBE_out_disable": "Desactivar",
-      "RBE_in_enable": "Activar (reaccionar solo si cambia el payload)",
-      "RBE_in_disable": "Desactivar"
+      "passthrough_OwnProp": "Sí, pero poner el msg de entrada en la propiedad msg.inputmessage del mensaje de salida"
     },
     "manualReadOk": "Solicitud de lectura KNX enviada",
     "manualReadError": "No se pudo enviar la solicitud de lectura KNX",

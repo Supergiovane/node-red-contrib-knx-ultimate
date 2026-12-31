@@ -15,6 +15,8 @@
             "function_description": "JavaScript facoltativo che modifica i messaggi inviati al bus o ricevuti dal bus. Se lo lasci vuoto, il nodo funziona senza.",
             "help_ga": "<b>3-Livelli</b>: scrivi l'indirizzo o il suo nome, oppure sceglilo dalla lista ETS. <b>Flow</b>, <b>Globale</b> e <b>$Env</b>: scrivi il nome della variabile che contiene l'indirizzo; viene letta all'avvio. <b>Modalità universale</b>: il nodo lavora con tutti gli indirizzi di gruppo.",
             "help_outputtype": "Il telegramma inviato quando arriva un messaggio all'ingresso. Per comandare un dispositivo serve Scrittura.",
+            "help_rbe_out": "Report by change: il nodo invia al bus KNX solo un valore diverso dal precedente.",
+            "help_rbe_in": "Report by change: il nodo invia un messaggio al flow solo quando il valore ricevuto dal bus KNX cambia.",
             "help_periodic": "Invia di nuovo l'ultimo valore del nodo a ogni intervallo, anche se non è cambiato e il filtro RBE è attivo.",
             "help_response": "Una risposta è ciò che un dispositivo invia dopo una richiesta di lettura, per esempio quella fatta all'avvio.",
             "help_read": "Un altro dispositivo chiede il valore di questo indirizzo. Attivalo se deve essere Node-RED a rispondere con un suo valore.",
@@ -127,11 +129,7 @@
             "Negatives_abs": "Invia valore assoluto (togli il segno -)",
             "passthrough_No": "No",
             "passthrough_Leave": "Sì",
-            "passthrough_OwnProp": "Sì, ma inserisci il msg in ingresso nella proprietà msg.inputmessage del messaggio in uscita",
-            "RBE_out_enable": "Abilitato (invia il payload a KNX solo se modificato)",
-            "RBE_out_disable": "Disabilitato",
-            "RBE_in_enable": "Abilitato (reagisce solo se il payload cambia)",
-            "RBE_in_disable": "Disabilitato"
+            "passthrough_OwnProp": "Sì, ma inserisci il msg in ingresso nella proprietà msg.inputmessage del messaggio in uscita"
         },
         "manualReadOk": "Richiesta di lettura KNX inviata",
         "manualReadError": "Impossibile inviare la richiesta di lettura KNX",

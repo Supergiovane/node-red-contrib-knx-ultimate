@@ -15,6 +15,8 @@
             "function_description": "可选的 JavaScript，用于修改发送到总线或从总线接收的消息。留空则不使用。",
             "help_ga": "<b>3 级</b>：输入地址或名称，或从 ETS 列表中选择。<b>Flow</b>、<b>Global</b> 和 <b>$Env</b>：输入保存地址的变量名，启动时读取。<b>通用模式</b>：节点处理所有组地址。",
             "help_outputtype": "输入端收到消息时发送的报文。控制设备请使用“写入”。",
+            "help_rbe_out": "Report by change：仅当值与上一次不同时，节点才会将其发送到 KNX 总线。",
+            "help_rbe_in": "Report by change：仅当从 KNX 总线接收到的值发生变化时，节点才会向流程发送消息。",
             "help_periodic": "按间隔重新发送节点的最后一个值，即使该值未改变且 RBE 过滤器已启用。",
             "help_response": "响应是设备对读取请求的回复，例如启动时的状态读取。",
             "help_read": "其他设备请求此地址的值。如果需要由 Node-RED 用自己的值应答，请启用。",
@@ -129,11 +131,7 @@
             "Negatives_abs": "输出绝对值 (去除负号)",
             "passthrough_No": "No",
             "passthrough_Leave": "Yes",
-            "passthrough_OwnProp": "是的，但将输入消息放入输出消息的 msg.inputmessage 属性中",
-            "RBE_out_enable": "启用（仅在负载变化时发送到 KNX）",
-            "RBE_out_disable": "禁用",
-            "RBE_in_enable": "启用（仅在负载变化时响应）",
-            "RBE_in_disable": "禁用"
+            "passthrough_OwnProp": "是的，但将输入消息放入输出消息的 msg.inputmessage 属性中"
         },
         "manualReadOk": "已发送 KNX 读取请求",
         "manualReadError": "无法发送 KNX 读取请求",

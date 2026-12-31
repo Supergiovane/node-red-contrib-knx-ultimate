@@ -15,6 +15,8 @@
             "function_description": "Optional JavaScript that changes the messages sent to the bus or received from it. If you leave it empty, the node works without it.",
             "help_ga": "<b>3-Levels</b>: write the address or its name, or choose it from the ETS list. <b>Flow</b>, <b>Global</b> and <b>$Env</b>: write the name of the variable that holds the address; it is read at startup. <b>Universal mode</b>: the node works with all the group addresses.",
             "help_outputtype": "The telegram sent when a message arrives at the input. To control a device you need Write.",
+            "help_rbe_out": "Report by change: the node sends to the KNX bus only a value that differs from the last one.",
+            "help_rbe_in": "Report by change: the node sends a message to the flow only when the value received from the KNX bus changes.",
             "help_periodic": "Sends the last value of the node again at every interval, even if it has not changed and the RBE filter is on.",
             "help_response": "A response is the answer of a device to a read request, for example to the status reading on start.",
             "help_read": "Another device asks for the value of this address. Enable it if Node-RED must answer with a value of its own.",
@@ -128,11 +130,7 @@
             "Negatives_abs": "Output absolute value (remove the minus sign)",
             "passthrough_No": "No",
             "passthrough_Leave": "Yes",
-            "passthrough_OwnProp": "Yes, but put the input msg into msg.inputmessage property of the output message",
-            "RBE_out_enable": "Enable (send the payload to KNX only if changed)",
-            "RBE_out_disable": "Disable",
-            "RBE_in_enable": "Enable (react only if payload changes)",
-            "RBE_in_disable": "Disable"
+            "passthrough_OwnProp": "Yes, but put the input msg into msg.inputmessage property of the output message"
         },
         "manualReadOk": "KNX read request sent",
         "manualReadError": "Unable to send KNX read request",

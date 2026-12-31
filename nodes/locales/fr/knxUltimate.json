@@ -15,6 +15,8 @@
       "function_description": "JavaScript facultatif qui modifie les messages envoyés au bus ou reçus du bus. Si vous le laissez vide, le nœud fonctionne sans.",
       "help_ga": "<b>3 niveaux</b> : saisissez l'adresse ou son nom, ou choisissez-la dans la liste ETS. <b>Flow</b>, <b>Global</b> et <b>$Env</b> : saisissez le nom de la variable qui contient l'adresse ; elle est lue au démarrage. <b>Mode universel</b> : le nœud travaille avec toutes les adresses de groupe.",
       "help_outputtype": "Le télégramme envoyé quand un message arrive à l'entrée. Pour commander un appareil, il faut Écriture.",
+      "help_rbe_out": "Report by change : le nœud envoie au bus KNX uniquement une valeur différente de la précédente.",
+      "help_rbe_in": "Report by change : le nœud envoie un message au flow uniquement lorsque la valeur reçue du bus KNX change.",
       "help_periodic": "Renvoie la dernière valeur du nœud à chaque intervalle, même si elle n'a pas changé et que le filtre RBE est actif.",
       "help_response": "Une réponse est ce qu'un appareil envoie après une demande de lecture, par exemple celle du démarrage.",
       "help_read": "Un autre appareil demande la valeur de cette adresse. Activez-le si c'est Node-RED qui doit répondre avec sa propre valeur.",
@@ -128,11 +130,7 @@
       "Negatives_abs": "Envoyer la valeur absolue (sans le signe moins)",
       "passthrough_No": "Non",
       "passthrough_Leave": "Oui",
-      "passthrough_OwnProp": "Oui, mais placer le msg d'entrée dans la propriété msg.inputmessage du message de sortie",
-      "RBE_out_enable": "Activer (envoyer le payload à KNX uniquement s'il change)",
-      "RBE_out_disable": "Désactiver",
-      "RBE_in_enable": "Activer (réagir uniquement si le payload change)",
-      "RBE_in_disable": "Désactiver"
+      "passthrough_OwnProp": "Oui, mais placer le msg d'entrée dans la propriété msg.inputmessage du message de sortie"
     },
     "manualReadOk": "Lecture KNX envoyée",
     "manualReadError": "Impossible d’envoyer la lecture KNX",

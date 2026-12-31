@@ -15,6 +15,8 @@
             "function_description": "Optionales JavaScript, das die an den Bus gesendeten oder vom Bus empfangenen Nachrichten ändert. Bleibt es leer, arbeitet der Knoten ohne.",
             "help_ga": "<b>3-stufig</b>: die Adresse oder ihren Namen eingeben oder aus der ETS-Liste auswählen. <b>Flow</b>, <b>Global</b> und <b>$Env</b>: den Namen der Variable eingeben, die die Adresse enthält; sie wird beim Start gelesen. <b>Universalmodus</b>: Der Knoten arbeitet mit allen Gruppenadressen.",
             "help_outputtype": "Das Telegramm, das gesendet wird, wenn am Eingang eine Nachricht ankommt. Zum Steuern eines Geräts wird Schreiben benötigt.",
+            "help_rbe_out": "Report by change: Der Node sendet nur einen Wert an den KNX-Bus, der sich vom letzten unterscheidet.",
+            "help_rbe_in": "Report by change: Der Node sendet nur dann eine Nachricht an den Flow, wenn sich der vom KNX-Bus empfangene Wert ändert.",
             "help_periodic": "Sendet den letzten Wert des Knotens in jedem Intervall erneut, auch wenn er sich nicht geändert hat und der RBE-Filter aktiv ist.",
             "help_response": "Eine Antwort ist das, was ein Gerät auf eine Leseanfrage sendet, zum Beispiel auf das Lesen des Status beim Start.",
             "help_read": "Ein anderes Gerät fragt den Wert dieser Adresse ab. Aktivieren, wenn Node-RED mit einem eigenen Wert antworten soll.",
@@ -127,11 +129,7 @@
             "Negatives_abs": "Absolutwert ausgeben (Minuszeichen entfernen)",
             "passthrough_No": "Nein",
             "passthrough_Leave": "Ja",
-            "passthrough_OwnProp": "Ja, aber fügen Sie den eingangmsg in die msg.inputmessage des Ausgabenmsg ein",
-            "RBE_out_enable": "Aktivieren (nur senden, wenn sich der Payload ändert)",
-            "RBE_out_disable": "Deaktivieren",
-            "RBE_in_enable": "Aktivieren (nur reagieren, wenn sich der Payload ändert)",
-            "RBE_in_disable": "Deaktivieren"
+            "passthrough_OwnProp": "Ja, aber fügen Sie den eingangmsg in die msg.inputmessage des Ausgabenmsg ein"
         },
         "manualReadOk": "KNX-Lesetelegramm gesendet",
         "manualReadError": "KNX-Lesetelegramm konnte nicht gesendet werden",

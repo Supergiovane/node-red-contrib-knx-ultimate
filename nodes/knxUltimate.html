@@ -224,9 +224,9 @@
 
                 if (rawMode) {
                     $("#divOutputRBE").hide();
-                    $("#node-input-outputRBE").val("false");
+                    $("#node-input-outputRBE").val("false").trigger('change');
                     $("#divInputRBE").hide();
-                    $("#node-input-inputRBE").val("false");
+                    $("#node-input-inputRBE").val("false").trigger('change');
                     $("#divPeriodicSend").hide();
                     $("#divPeriodicSendInterval").hide();
                     $("#node-input-periodicSend").prop('checked', false);
@@ -779,19 +779,19 @@ return msg;`
                 // Backward compatibility
                 if (node.outputRBE === true || $("#node-input-outputRBE").val() === true) {
                     node.outputRBE = 'true';
-                    $("#node-input-outputRBE").val("true")
+                    $("#node-input-outputRBE").val("true").trigger('change')
                 }
                 if (node.outputRBE === undefined || node.outputRBE === false || $("#node-input-outputRBE").val() === false) {
                     node.outputRBE = 'false';
-                    $("#node-input-outputRBE").val("false")
+                    $("#node-input-outputRBE").val("false").trigger('change')
                 }
                 if (node.inputRBE === true || $("#node-input-inputRBE").val() === true) {
                     node.inputRBE = 'true';
-                    $("#node-input-inputRBE").val("true")
+                    $("#node-input-inputRBE").val("true").trigger('change')
                 }
                 if (node.inputRBE === undefined || node.inputRBE === false || $("#node-input-inputRBE").val() === false) {
                     node.inputRBE = 'false';
-                    $("#node-input-inputRBE").val("false")
+                    $("#node-input-inputRBE").val("false").trigger('change')
                 }
                 if (node.passthrough === undefined) {
                     node.passthrough = 'no';
@@ -988,9 +988,9 @@ return msg;`
                             $("#node-input-topic").hide();
                             $("#divDatapointSelection").hide()
                             $("#divOutputRBE").hide()
-                            $("#node-input-outputRBE").val("false")
+                            $("#node-input-outputRBE").val("false").trigger('change')
                             $("#divInputRBE").hide()
-                            $("#node-input-inputRBE").val("false")
+                            $("#node-input-inputRBE").val("false").trigger('change')
                             $("#divPeriodicSend").hide()
                             $("#divPeriodicSendInterval").hide()
                             $("#node-input-periodicSend").prop('checked', false)
@@ -1219,12 +1219,9 @@ return msg;`
                         <option value="update" data-i18n="knxUltimate.selectlists.Output_update"></option>
                     </select>
                 </div>
-                <div class="form-row" id="divOutputRBE">
-                    <label for="node-input-outputRBE"><i class="fa fa-filter"></i> <span data-i18n="knxUltimate.properties.rbe_filter"></span></label>
-                    <select id="node-input-outputRBE">
-                        <option value="true" data-i18n="knxUltimate.selectlists.RBE_out_enable"></option>
-                        <option value="false" data-i18n="knxUltimate.selectlists.RBE_out_disable"></option>
-                    </select>
+                <div class="form-row form-row-checkbox" id="divOutputRBE" data-help="ui.help_rbe_out">
+                    <select id="node-input-outputRBE" style="display:none"><option value="true"></option><option value="false"></option></select>
+                    <label><span data-i18n="knxUltimate.properties.rbe_filter"></span></label>
                 </div>
                 <div class="form-row form-row-checkbox" id="divPeriodicSend" data-help="ui.help_periodic">
                     <input type="checkbox" id="node-input-periodicSend">
@@ -1247,12 +1244,9 @@ return msg;`
                     </select>
                     <div class="form-tips knx-help-text" id="knxUltimate-file-cache-tip" style="display:none"></div>
                 </div>
-                <div class="form-row" id="divInputRBE">
-                    <label for="node-input-inputRBE"><i class="fa fa-filter"></i> <span data-i18n="knxUltimate.properties.rbe_filter"></span></label>
-                    <select id="node-input-inputRBE">
-                        <option value="true" data-i18n="knxUltimate.selectlists.RBE_in_enable"></option>
-                        <option value="false" data-i18n="knxUltimate.selectlists.RBE_in_disable"></option>
-                    </select>
+                <div class="form-row form-row-checkbox" id="divInputRBE" data-help="ui.help_rbe_in">
+                    <select id="node-input-inputRBE" style="display:none"><option value="true"></option><option value="false"></option></select>
+                    <label><span data-i18n="knxUltimate.properties.rbe_filter"></span></label>
                 </div>
                 <h4><span data-i18n="knxUltimate.ui.section_telegrams"></span></h4>
                 <div class="form-row form-row-checkbox">
