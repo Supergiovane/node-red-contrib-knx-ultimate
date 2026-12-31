@@ -433,3 +433,20 @@
 :is(#knx-ui, .knx-ui) .knx-box-error>i {
     color: #c0392b;
 }
+
+/* Field changed by the node itself, see initAutoChangeFlash in knxEditorUI.js */
+@keyframes knx-flash {
+    50% { background-color: lightgreen; color: #333; }
+}
+
+@keyframes knx-flash-buttons {
+    50% { box-shadow: 0 0 0 4px lightgreen; }
+}
+
+:is(#knx-ui, .knx-ui) .knx-flash {
+    animation: knx-flash 0.5s ease-in-out 3;
+}
+
+:is(#knx-ui, .knx-ui) .knx-yes-no.knx-flash {
+    animation-name: knx-flash-buttons;
+}

@@ -78,33 +78,6 @@
             } catch (error) { }
 
             var node = this;
-            // TIMER BLINK ####################################################
-            let blinkStatus = 2;
-            let timerBlinkBackground;
-            function blinkBackgroundArray(_arrayElementIDwithHashAtTheBeginning) {
-                if (timerBlinkBackground !== undefined) clearInterval(timerBlinkBackground);
-                timerBlinkBackground = setInterval(() => {
-                    for (let index = 0; index < _arrayElementIDwithHashAtTheBeginning.length; index++) {
-                        const _elementIDwithHashAtTheBeginning = _arrayElementIDwithHashAtTheBeginning[index];
-                        if (isEven(blinkStatus)) $(_elementIDwithHashAtTheBeginning).css("background-color", "lightgreen");
-                        if (!isEven(blinkStatus)) $(_elementIDwithHashAtTheBeginning).css("background-color", "");
-                    }
-                    blinkStatus += 1;
-                    if (blinkStatus >= 14) {
-                        clearInterval(timerBlinkBackground);
-                        blinkStatus = 2;
-                        for (let index = 0; index < _arrayElementIDwithHashAtTheBeginning.length; index++) {
-                            const _elementIDwithHashAtTheBeginning = _arrayElementIDwithHashAtTheBeginning[index];
-                            $(_elementIDwithHashAtTheBeginning).css("background-color", "");
-                        }
-                    }
-                }, 100);
-            }
-            function isEven(n) {
-                return (n % 2 == 0);
-            }
-            // ################################################################
-
             const isSerialProtocolSelected = () => {
                 try {
                     return $("#node-config-input-hostProtocol").val() === 'SerialFT12';
@@ -809,7 +782,6 @@
                         updateProtocolSections()
                         updateTunnelIAVisibility()
                         updateSecureMulticastHint()
-                        blinkBackgroundArray(["#node-config-input-host", "#node-config-input-name"])
                         return false
                     }
                     const gateway = entry.gateway || {}
@@ -856,12 +828,10 @@
                             const $ack = $("#node-config-input-suppressACKRequest")
                             if (!$ack.prop('checked')) {
                                 $ack.prop('checked', true)
-                                blinkBackgroundArray(["#node-config-input-suppressACKRequest"])
                                 try { RED.notify(node._('knxUltimate-config.properties.weinzierl_ack_autoenabled'), { type: 'info', timeout: 6000 }) } catch (e) { }
                             }
                         }
                     } catch (e) { }
-                    blinkBackgroundArray(["#node-config-input-host", "#node-config-input-port", "#node-config-input-name", "#node-config-input-physAddr"])
                     return false
                 },
                 focus: function (event, ui) {

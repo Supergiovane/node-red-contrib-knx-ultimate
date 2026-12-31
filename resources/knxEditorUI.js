@@ -1,5 +1,6 @@
 // Behaviour shared by the editors of the KNX Ultimate nodes. The look is in knxEditorUI.css.
 (function (scope) {
+  if (scope.KNXUltimateEditorUI) return // Every node loads this file: its listeners must be added once
   const CONFIG = 'node-red-contrib-knx-ultimate/knxUltimate-config:knxUltimate-config.'
   const common = key => RED._(CONFIG + 'ui.' + key)
 
@@ -77,6 +78,99 @@
     const field = event.target
     if (field.type === 'number' && field === document.activeElement && $(field).closest('#knx-ui, .knx-ui').length) field.blur()
   }, { passive: true })
+
+  // Flashes the fields changed by the code of the node after an action of the user, for example the datapoint that
+  // comes with a group address. It compares the values before and after the action, so it works for every field of
+  // every editor. The field the user is working on does not flash, nor do the values loaded when the editor opens.
+  const initAutoChangeFlash = () => {
+    const ROOT = '#knx-ui, .knx-ui'
+    const FIELDS = 'input:not([type="hidden"], [type="button"], [type="file"]), select, textarea'
+    const SKIP = '.monaco-editor, .ace_editor, #mqtt-ga-list' // Code editors, and the list with its own "all" and "none" buttons
+    const CHECKS = [0, 120, 400, 1000, 2000] // Some values arrive later, from the server
+    const known = new WeakMap()
+    let root = null
+    let own = []
+    let timers = []
+
+    const read = field => {
+      // The text box of a searchable datapoint stands for the select before it
+      const source = field.classList.contains('knx-dpt-combobox') ? (field.previousElementSibling || field) : field
+      if (source.tagName === 'SELECT') return source.selectedIndex < 0 ? undefined : source.value
+      return source.type === 'checkbox' || source.type === 'radio' ? source.checked : source.value
+    }
+    const fields = () => [...root.querySelectorAll(FIELDS)].filter(field =>
+      !field.closest(SKIP) && !(field.tagName === 'TEXTAREA' && field.style.display === 'none'))
+
+    // What to flash: the field, the buttons that stand for it, or the tab it is in. Nothing if its option is hidden.
+    const visiblePart = field => {
+      let part = field
+      const $buttons = $(field).siblings('.knx-yes-no, .red-ui-typedInput-container')
+      if (field.style.display === 'none' || field.type === 'checkbox') {
+        if ($buttons.length) part = $buttons[0]
+        else if (field.style.display === 'none') return null
+      }
+      for (let element = part; element && element !== root; element = element.parentElement) {
+        if (getComputedStyle(element).display !== 'none') continue
+        if (!element.classList.contains('ui-tabs-panel')) return null
+        part = $(element).closest('.ui-tabs').find('.ui-tabs-nav a').filter((i, link) => link.hash === '#' + element.id)[0]
+        if (!part) return null
+      }
+      return part
+    }
+
+    const flash = element => {
+      element.classList.remove('knx-flash')
+      void element.offsetWidth // Restarts the animation
+      element.classList.add('knx-flash')
+    }
+
+    const check = () => {
+      if (!root || !root.isConnected) return
+      const parts = new Set()
+      fields().forEach(field => {
+        const before = known.get(field)
+        const now = read(field)
+        known.set(field, now)
+        if (before !== undefined && now !== undefined && before !== now && !own.includes(field)) parts.add(visiblePart(field))
+      })
+      parts.forEach(part => { if (part) flash(part) })
+    }
+
+    // The fields the user is changing: the target, or the hidden field under the Yes/No buttons
+    const ownFields = target => {
+      if (target.closest('.ui-autocomplete, .red-ui-typedInput-options')) return own
+      const buttons = target.closest('.knx-yes-no')
+      return buttons ? $(buttons).siblings('input, select').get() : [target]
+    }
+
+    const onAction = event => {
+      if (!event.isTrusted || !event.target.closest) return
+      const target = event.target
+      const inList = target.closest('.ui-autocomplete, .red-ui-typedInput-options')
+      const newRoot = inList ? root : target.closest(ROOT)
+      if (!newRoot) return
+      const nextOwn = ownFields(target)
+      if (timers.length && newRoot === root) { // The previous action may have changes not shown yet
+        own = own.concat(nextOwn)
+        check()
+      }
+      root = newRoot
+      own = nextOwn
+      fields().forEach(field => known.set(field, read(field)))
+      timers.forEach(clearTimeout)
+      timers = CHECKS.map((delay, index) => setTimeout(() => {
+        check()
+        if (index === CHECKS.length - 1) timers = []
+      }, delay))
+    }
+
+    // "Capture" comes before the code of the nodes
+    ;['pointerdown', 'click', 'keydown', 'input', 'change'].forEach(type => document.addEventListener(type, onAction, true))
+    document.addEventListener('animationend', event => {
+      if (event.animationName.startsWith('knx-flash')) event.target.classList.remove('knx-flash')
+    })
+  }
+  initAutoChangeFlash()
 
   const init = ($root, translate) => {
     initHelp($root, translate)

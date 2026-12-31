@@ -18,6 +18,7 @@
 - Load Control: every load has its own box.
 - All the nodes: the options to turn on or off are now **Yes/No** buttons, like in the gateway. The saved values are the same.
 - All the nodes: with the cursor in a number (for example the interval in the **Send** tab of KNX Device), the mouse wheel now scrolls the window. Before, the window stood still and the number changed. The last option is no longer against the bottom edge.
+- All the nodes: the fields changed automatically after your choice flash in green, as in the gateway: for example the name and the datapoint that come with a group address. If the field is in another tab, the name of the tab flashes.
 - Gateway and IoT Bridge: with Node-RED in English, the help in the sidebar was empty (gateway) or an old version (IoT Bridge). Now it is the current one.
 - Translations: many texts of the editors that were still in English, or badly translated, are now correct in German, French, Spanish and Chinese.
 - Docs: the pages of the gateway and of all these nodes follow the new windows, in six languages. The links in the help open the [documentation on maxsupervibe.com](https://www.maxsupervibe.com/docs/knx-ultimate/).
