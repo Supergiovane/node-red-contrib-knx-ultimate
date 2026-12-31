@@ -56,6 +56,7 @@ Configuration de la passerelle KNX
 | Propriété | Description |
 |-|-|
 | Si l'adresse du groupe n'a pas de point de données | Si une adresse de groupe n'a pas de point de données, elle permet de choisir pour arrêter l'importation, importer Quth un faux point de données de 1,001 ou pour ignorer l'importation de cette adresse de groupe |
+| Projet ETS | **Importer .knxproj...** lit le projet ETS (à partir d'ETS 4) et remplit la liste d'adresses de groupe ci-dessous. Les listes d'adresses de groupe des nœuds affichent alors aussi, pour chaque adresse, les appareils liés avec la pièce, l'objet de communication et les drapeaux (**C** communication, **R** lecture, **W** écriture, **T** transmission, **U** mise à jour, **I** lecture à l'initialisation), et vous pouvez chercher avec n'importe lequel de ces textes. Le fichier est lu par le navigateur et n'est pas téléversé ; seuls les adresses de groupe et les détails des appareils sont enregistrés dans la passerelle. Si le projet est protégé par un mot de passe, l'éditeur le demande ; il n'est pas enregistré. Après une modification dans ETS, importez de nouveau le projet. |
 | Liste d'adresses du groupe ETS | Utilisez cette section pour importer votre fichier ETS CSV ou ESF. Vous pouvez soit **coller le contenu du fichier CSV ou ESF ** ou**définir le chemin du fichier** , par exemple _./pi/homecsv.csv_. Veuillez vous référer aux liens d'aide pour d'autres Infos. |
 
 **Contrôle du cache fichiers**

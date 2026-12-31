@@ -8,14 +8,34 @@
   if (document.getElementById('knx-ultimate-editor-styles')) return
   const style = document.createElement('style')
   style.id = 'knx-ultimate-editor-styles'
-  style.textContent = '.form-tips { width: 100% !important; max-width: none !important; box-sizing: border-box !important; background-color: #e8f5e9 !important; }' +
+  style.textContent = '.form-tips { width: 100% !important; max-width: none !important; box-sizing: border-box !important; background-color: #e8f5e9 !important; }'
+  document.head.appendChild(style)
+})()
+
+// HUE, Matter and Cerebrum Ultimate load their own copy of this file in the same editor: the style above is
+// the one of the first package loaded, and the functions with the same name are those of the last one.
+// What only this package has needs its own id and its own names.
+;(function ensureKnxUltimateGatewayStyles () {
+  if (document.getElementById('knx-ultimate-gateway-styles')) return
+  const style = document.createElement('style')
+  style.id = 'knx-ultimate-gateway-styles'
+  style.textContent =
     // File Cache Control: warning tip shown when the gateway does not write files.
-    ' .form-tips.knx-file-cache-disabled-tip { background-color: #fde4e1 !important; border-color: #f2a39b !important; color: #8a1c12 !important; }'
+    '.form-tips.knx-file-cache-disabled-tip { background-color: #fde4e1 !important; border-color: #f2a39b !important; color: #8a1c12 !important; }' +
+    // Group address lists: the ETS devices under each address.
+    ' .knx-ets-device { font-size: 11px; line-height: 15px; padding-left: 28px; color: #808080; }' +
+    ' .knx-ets-flags { margin-left: 6px; padding: 0 3px; font-size: 10px; white-space: nowrap; color: inherit; }'
   document.head.appendChild(style)
 })()
 
 // 31/03/2020 Search Helper
 function htmlUtilsfullCSVSearch (sourceText, searchString) {
+  return KNX_matchGroupAddress(sourceText, searchString)
+}
+
+// Same search, that also looks in the ETS devices of the group address (entry is an item of knxUltimatecsv)
+function KNX_matchGroupAddress (sourceText, searchString, entry) {
+  const extraText = KNX_etsSearchText(entry).toLowerCase()
   let aSearchWords = []
   if (searchString.toLowerCase().includes('exactmatch')) {
     // Find only the strict exact match of group address. For example, if the string is 0/0/2exactmatch, i return only the item in the csv having
@@ -37,7 +57,11 @@ function htmlUtilsfullCSVSearch (sourceText, searchString) {
   // This searches for all words in a string
   let i = 0
   for (let index = 0; index < aSearchWords.length; index++) {
-    if (sourceText.toLowerCase().indexOf(aSearchWords[index]) > -1) i += 1
+    // Exact group address: the text starts with it, otherwise 5/5/2 would also find 15/5/2
+    if (/^\d+\/\d+\/\d+ $/.test(aSearchWords[index])) {
+      if (sourceText.startsWith(aSearchWords[index])) i += 1
+    } else if (sourceText.toLowerCase().indexOf(aSearchWords[index]) > -1) i += 1
+    else if (extraText.indexOf(aSearchWords[index]) > -1) i += 1
   }
   return i === aSearchWords.length
 }
@@ -65,37 +89,119 @@ function KNX_fetchSecureGAs (serverId) {
   })
 }
 
-function KNX_enableSecureFormatting ($input, serverId) {
-  try {
-    if (!$input || !$input.length) return
-    try {
-      $input.data('knxGaAutocomplete', true)
-    } catch (e) { /* empty */ }
-    KNX_fetchSecureGAs(serverId).then((secureSet) => {
-      try {
-        const inst = $input.autocomplete('instance')
-        if (!inst) return
-        inst._renderItem = function (ul, item) {
-          // Try to detect GA from item.ga or from item.value string
-          let ga = item.ga
-          if (!ga && typeof item.value === 'string') {
-            const m = item.value.match(/\b\d{1,2}\/\d{1,3}\/\d{1,3}\b/)
-            if (m) ga = m[0]
-          }
-          const isSecure = ga ? secureSet.has(ga) : false
-          const colorStyle = isSecure ? 'color: green;' : ''
-          const shield = isSecure ? '<i class="fa fa-shield"></i> ' : ''
-          const label = (typeof item.label === 'string') ? item.label : (item.value || '')
-          return $('<li>').append(`<div style="${colorStyle}">${shield}${label}</div>`).appendTo(ul)
-        }
-      } catch (e) { }
+// ETS devices linked to the group addresses, imported from the .knxproj file.
+// Several fields can ask for them while an editor opens: the answer is shared for a few seconds.
+window.__knxEtsDevicesCache = window.__knxEtsDevicesCache || {}
+
+function KNX_fetchEtsDevices (serverId) {
+  const cached = window.__knxEtsDevicesCache[serverId]
+  if (cached && Date.now() - cached.time < 5000) return cached.request
+  const request = new Promise((resolve) => {
+    $.getJSON('knxUltimatecsv?nodeID=' + encodeURIComponent(serverId), (data) => {
+      const devices = new Map()
+      if (Array.isArray(data)) data.forEach((entry) => { if (entry && Array.isArray(entry.devices)) devices.set(entry.ga, entry.devices) })
+      resolve(devices)
+    }).fail(() => {
+      delete window.__knxEtsDevicesCache[serverId]
+      resolve(new Map())
     })
-  } catch (e) { }
+  })
+  window.__knxEtsDevicesCache[serverId] = { time: Date.now(), request }
+  return request
+}
+
+// "1.1.46 Actuator · #50 Output C - Switch · C-W---"
+function KNX_etsDeviceText (device) {
+  const object = [Number.isInteger(device.objectNumber) ? '#' + device.objectNumber : '', device.object].filter(Boolean).join(' ')
+  return [[device.address, device.name].filter(Boolean).join(' '), object, device.flags].filter(Boolean).join(' · ')
+}
+
+// Text used to find a group address also by device, room, product or communication object
+function KNX_etsSearchText (entry) {
+  if (!entry || !Array.isArray(entry.devices)) return ''
+  return entry.devices.map((device) => [KNX_etsDeviceText(device), device.room, device.product, device.manufacturer].filter(Boolean).join(' ')).join(' ')
+}
+
+// Lines with the ETS devices of a group address, the same in every list
+function KNX_appendEtsDevices ($row, devices) {
+  const maxDevices = 4
+  if (!Array.isArray(devices) || devices.length === 0) return
+  devices.slice(0, maxDevices).forEach((device) => {
+    const line = $('<div>', { class: 'knx-ets-device' }).appendTo($row)
+    const object = KNX_etsDeviceText({ objectNumber: device.objectNumber, object: device.object })
+    $('<span>').text([device.address, device.name].filter(Boolean).join(' ')).appendTo(line)
+    if (device.room) $('<span>').text(' (' + device.room + ')').appendTo(line)
+    if (object) $('<span>').text(' · ' + object).appendTo(line)
+    if (device.flags) $('<code>', { class: 'knx-ets-flags' }).text(device.flags).appendTo(line)
+  })
+  if (devices.length > maxDevices) $('<div>', { class: 'knx-ets-device' }).text('+' + (devices.length - maxDevices)).appendTo($row)
+  $row.attr('title', devices.map((device) => KNX_etsDeviceText(device) + [device.product, device.manufacturer].filter(Boolean).map((text) => '\n    ' + text).join('')).join('\n'))
+}
+
+// One line of the group address list: address, name and datapoint, then the ETS devices
+function KNX_renderGroupAddress (ul, { label, isSecure, devices }) {
+  const row = $('<div>')
+  const title = $('<div>').text(label).appendTo(row)
+  if (isSecure) title.css('color', 'green').prepend('<i class="fa fa-shield"></i> ')
+  KNX_appendEtsDevices(row, devices)
+  return $('<li>').append(row).appendTo(ul)
+}
+
+// The list opens filtered by what is already in the field: a complete group address shows only itself, an empty
+// field shows them all. After a comma ("command GA, status GA") only the last address counts.
+function KNX_groupAddressTerm (value) {
+  const text = String(value || '')
+  const start = text.lastIndexOf(',') + 1
+  const last = text.slice(start).trim()
+  const address = /^\d+\/\d+\/\d+(?=\s|$)/.exec(last)
+  return text.slice(0, start) + (address ? address[0] + 'exactmatch' : last)
+}
+
+// Every group address field goes through here, after its .autocomplete({...}): same way to open, same look.
+function KNX_setupGroupAddressField ($input, serverId) {
+  if (!$input || !$input.length || !$input.autocomplete('instance')) return
+  const instance = $input.autocomplete('instance')
+  $input.data('knxGaAutocomplete', true)
+
+  let secureGAs = new Set()
+  let etsDevices = new Map()
+  const ready = serverId
+    ? Promise.all([KNX_fetchSecureGAs(serverId), KNX_fetchEtsDevices(serverId)]).then((result) => { [secureGAs, etsDevices] = result })
+    : Promise.resolve()
+  instance._renderItem = (ul, item) => {
+    const ga = item.ga || (/\d+\/\d+\/\d+/.exec(item.value) || [])[0]
+    return KNX_renderGroupAddress(ul, { label: item.label, isSecure: secureGAs.has(ga), devices: etsDevices.get(ga) })
+  }
+
+  // .knxAutocomplete: the automatic opening that this file (and its copies) adds to every autocomplete, see below
+  let mouseDown = false
+  let timer
+  const open = () => {
+    clearTimeout(timer)
+    timer = setTimeout(() => ready.then(() => {
+      if ($input.autocomplete('instance') !== instance || instance.options.disabled || !$input.is(':focus')) return
+      instance.search(KNX_groupAddressTerm($input.val()))
+    }), 0)
+  }
+  $input.off('.knxAutocomplete .knxGroupAddress')
+    .on('mousedown.knxGroupAddress', () => { mouseDown = true })
+    .on('focus.knxGroupAddress', () => { if (!mouseDown) open() }) // With the mouse, the click opens it
+    .on('click.knxGroupAddress', () => { mouseDown = false; open() })
+    .on('blur.knxGroupAddress', () => { mouseDown = false; clearTimeout(timer) })
+}
+
+// Name used before KNX_setupGroupAddressField
+function KNX_enableSecureFormatting ($input, serverId) {
+  KNX_setupGroupAddressField($input, serverId)
 }
 
 // Expose helpers
 window.htmlUtilsfullCSVSearch = htmlUtilsfullCSVSearch
 window.KNX_fetchSecureGAs = KNX_fetchSecureGAs
+window.KNX_matchGroupAddress = KNX_matchGroupAddress
+window.KNX_appendEtsDevices = KNX_appendEtsDevices
+window.KNX_groupAddressTerm = KNX_groupAddressTerm
+window.KNX_setupGroupAddressField = KNX_setupGroupAddressField
 window.KNX_enableSecureFormatting = KNX_enableSecureFormatting
 
 function KNX_cleanAutocompleteTerm (term) {

@@ -136,7 +136,8 @@ const createEditorHarness = () => {
     URLSearchParams,
     window: { open: (url) => { openedURLs.push(url); return null } },
     htmlUtilsfullCSVSearch: () => true,
-    KNX_enableSecureFormatting: () => {},
+    KNX_matchGroupAddress: () => true,
+    KNX_setupGroupAddressField: () => {},
     setTimeout: (callback) => {
       const id = nextTimer++
       timers.set(id, callback)

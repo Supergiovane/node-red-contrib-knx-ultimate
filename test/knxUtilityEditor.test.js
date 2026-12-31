@@ -163,7 +163,8 @@ const loadEditor = (locale = 'en') => {
     $,
     console,
     htmlUtilsfullCSVSearch: () => true,
-    KNX_enableSecureFormatting: () => {},
+    KNX_matchGroupAddress: () => true,
+    KNX_setupGroupAddressField: () => {},
     KNX_bindFileCacheDisabledTip: () => () => {},
     setTimeout: (callback) => {
       const id = nextTimer++

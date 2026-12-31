@@ -150,7 +150,6 @@
 
 
             var node = this;
-            let topicPickerMouseDown = false;
             if ($("#node-input-server").val() === "_ADD_") {
                 // Node-Red 4.0.x has a bug not selecting the default server node
                 try {
@@ -891,7 +890,7 @@ return msg;`
                             $.getJSON("knxUltimatecsv?nodeID=" + oNodeServer.id + "&" + { _: new Date().getTime() }, (data) => {
                                 response($.map(data, function (value, key) {
                                     var sSearch = (value.ga + " (" + value.devicename + ") DPT" + value.dpt);
-                                    if (htmlUtilsfullCSVSearch(sSearch, request.term)) {
+                                    if (KNX_matchGroupAddress(sSearch, request.term, value)) {
                                         return {
                                             label: value.ga + " # " + value.devicename + " # " + value.dpt, // Label for Display
                                             value: value.ga + " " + value.devicename // Value
@@ -903,9 +902,8 @@ return msg;`
                             });
                         }, select: function (event, ui) {
                         }
-                    }).focus(function () {
-                        $(this).autocomplete('search', $(this).val() + 'exactmatch');
                     });
+                    KNX_setupGroupAddressField($("#node-input-knxFunctionHelperGAList"), oNodeServer.id);
                     // ----------------------------------------------------------
 
 
@@ -929,7 +927,7 @@ return msg;`
                                     $.getJSON("knxUltimatecsv?nodeID=" + oNodeServer.id + "&" + { _: new Date().getTime() }, (data) => {
                                         response($.map(data, function (value, key) {
                                             var sSearch = (value.ga + " (" + value.devicename + ") DPT" + value.dpt);
-                                            if (htmlUtilsfullCSVSearch(sSearch, request.term)) {
+                                            if (KNX_matchGroupAddress(sSearch, request.term, value)) {
                                                 const isSecure = secureGAs.has(value.ga);
                                                 return {
                                                     label: value.ga + " # " + value.devicename + " # " + value.dpt,
@@ -969,27 +967,8 @@ return msg;`
                                         }
                                     } catch (e) { }
                                 }
-                            }).on('mousedown.knxUltimateTopicPicker', function () {
-                                topicPickerMouseDown = true;
-                            }).on('focus.knxUltimateTopicPicker', function () {
-                                if (!topicPickerMouseDown) {
-                                    $(this).autocomplete('search', '');
-                                }
-                            }).on('click.knxUltimateTopicPicker', function () {
-                                topicPickerMouseDown = false;
-                                const input = this;
-                                setTimeout(function () {
-                                    $(input).autocomplete('search', '');
-                                }, 0);
-                            }).on('blur.knxUltimateTopicPicker', function () {
-                                topicPickerMouseDown = false;
-                            }).autocomplete("instance")._renderItem = function (ul, item) {
-                                const isSecure = !!item.isSecure;
-                                const colorStyle = isSecure ? 'color: green;' : '';
-                                const shield = isSecure ? '<i class="fa fa-shield"></i> ' : '';
-                                const label = `${shield}${item.ga || ''} # ${item.devicename || ''} # ${item.dpt || ''}`;
-                                return $("<li>").append(`<div style="${colorStyle}">${label}</div>`).appendTo(ul);
-                            };
+                            });
+                            KNX_setupGroupAddressField($("#node-input-topic"), oNodeServer.id);
                             $("#divDatapointSelection").show();
                             $("#divNode-input-initialread").show();
                             refreshRawModeUI()

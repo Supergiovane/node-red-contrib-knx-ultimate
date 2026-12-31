@@ -270,17 +270,13 @@
                         class: 'form-control bridge-ga'
                     }).attr('placeholder', node._('knxUltimateIoTBridge.placeholders.ga')).val(mapping.ga), { width: '140px' });
 
-                    try {
-                        if (oNodeServer && oNodeServer.id) KNX_enableSecureFormatting(gaInput, oNodeServer.id);
-                    } catch (error) { }
-
                     gaInput.autocomplete({
                         minLength: 0,
                         source: function (request, response) {
                             $.getJSON('knxUltimatecsv?nodeID=' + oNodeServer?.id, (data) => {
                                 response($.map(data, (value) => {
                                     const search = (value.ga + ' (' + value.devicename + ') DPT' + value.dpt);
-                                    if (htmlUtilsfullCSVSearch(search, request.term + ' 1.')) {
+                                    if (String(value.dpt || '').startsWith('1.') && KNX_matchGroupAddress(search, request.term, value)) {
                                         return {
                                             label: value.ga + ' # ' + value.devicename + ' # ' + value.dpt,
                                             value: value.ga,
@@ -297,9 +293,7 @@
                         }
                     });
 
-                    gaInput.on('focus.knxUltimateIoTBridge click.knxUltimateIoTBridge', function () {
-                        try { $(this).autocomplete('search', ''); } catch (error) { }
-                    });
+                    KNX_setupGroupAddressField(gaInput, oNodeServer?.id);
 
                     const dptInput = createLabeledField(topRow, 'dpt', $('<input/>', {
                         type: 'text',
@@ -634,10 +628,12 @@
                             if (!item || !item.ga) return;
                             // Use a <div> (not <label>) so Node-RED's ".form-row label" width rule
                             // doesn't squash the columns; keep everything on a single line.
-                            const row = $('<div/>').addClass('mqtt-ga-row').css({
-                                display: 'flex', gap: '8px', alignItems: 'center', padding: '3px 2px',
-                                width: '100%', whiteSpace: 'nowrap', cursor: 'pointer', borderBottom: '1px solid #f3f3f3'
-                            }).appendTo(list);
+                            // The ETS devices, when known, go in the lines below.
+                            const box = $('<div/>').addClass('mqtt-ga-row').css({ padding: '3px 2px', cursor: 'pointer', borderBottom: '1px solid #f3f3f3' }).appendTo(list);
+                            const row = $('<div/>').css({
+                                display: 'flex', gap: '8px', alignItems: 'center', width: '100%', whiteSpace: 'nowrap'
+                            }).appendTo(box);
+                            KNX_appendEtsDevices(box, item.devices);
                             const cb = $('<input/>', { type: 'checkbox', class: 'mqtt-ga-cb', value: item.ga, style: 'width:auto; margin:0; flex:0 0 auto;' }).appendTo(row);
                             cb.prop('checked', exposeConfigured ? savedSet.has(item.ga) : true);
                             $('<span/>').css({ flex: '0 0 auto', fontFamily: 'monospace', minWidth: '64px' }).text(item.ga).appendTo(row);
@@ -651,7 +647,7 @@
                             ro.prop('checked', readOnlySet.has(item.ga));
                             $('<span/>').text(node._('knxUltimateIoTBridge.ha.read_only')).appendTo(roLabel);
                             roLabel.on('click', function (ev) { ev.stopPropagation(); });
-                            row.on('click', function (ev) {
+                            box.on('click', function (ev) {
                                 if (ev.target === cb[0] || ev.target === ro[0]) return;
                                 cb.prop('checked', !cb.prop('checked'));
                                 updateGaCount();
@@ -700,11 +696,6 @@
                 // Group-address autocomplete, identical to the mapping GA field (and the
                 // knxUltimate node): suggests GAs from the gateway's ETS CSV.
                 function attachGaAutocomplete(input, dptFilter) {
-                    try {
-                        if (oNodeServer && oNodeServer.id && typeof KNX_enableSecureFormatting === 'function') {
-                            KNX_enableSecureFormatting(input, oNodeServer.id);
-                        }
-                    } catch (error) { }
                     input.autocomplete({
                         minLength: 0,
                         source: function (request, response) {
@@ -713,7 +704,7 @@
                             $.getJSON('knxUltimatecsv?nodeID=' + sid, (data) => {
                                 response($.map(data || [], (value) => {
                                     const search = (value.ga + ' (' + value.devicename + ') DPT' + value.dpt);
-                                    if (htmlUtilsfullCSVSearch(search, request.term + ' ' + (dptFilter || '1.'))) {
+                                    if (String(value.dpt || '').startsWith(dptFilter || '1.') && KNX_matchGroupAddress(search, request.term, value)) {
                                         return {
                                             label: value.ga + ' # ' + value.devicename + ' # ' + value.dpt,
                                             value: value.ga
@@ -724,9 +715,7 @@
                             });
                         }
                     });
-                    input.on('focus.knxUltimateIoTBridge click.knxUltimateIoTBridge', function () {
-                        try { $(this).autocomplete('search', ''); } catch (error) { }
-                    });
+                    KNX_setupGroupAddressField(input, oNodeServer ? oNodeServer.id : $('#node-input-server').val());
                 }
 
                 function gaRow(parent, key, value) {

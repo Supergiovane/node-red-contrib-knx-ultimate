@@ -6,6 +6,14 @@
 
 # CHANGELOG
 
+**Version 8.6.0** - December 2026
+
+- Gateway: added the import of the ETS project (**.knxproj**), next to the CSV and ESF lists. The file is read by the browser and is not uploaded anywhere. Projects protected by a password are supported too: the editor asks for it, and does not save it.
+- After importing a .knxproj, the group address lists of the nodes also show the linked KNX devices, with room, communication object and flags (C R W T U I). You can search by these texts too, for example by the name of a device or of a room.
+- A group address without a datapoint in the ETS project takes the datapoint of its communication object, when there is one.
+- All the group address fields (KNX Device, KNX Utility, IoT Bridge) now work and look the same. Clicking a field shows only the address already written in it; an empty field shows them all.
+- KNX Utility (Alerter) and IoT Bridge: the group address lists are filtered by the datapoint only. Before, some addresses with another datapoint could appear because of their name or number.
+
 **Version 8.5.0** - December 2026
 
 - Read status at startup: the read requests now go out one at a time, through their own queue, so they no longer hold back the commands. Before, a Universal node reading a large ETS list at startup put hundreds of reads in front of every telegram, and the lights could take many seconds to react after a deploy or a reconnection. Thanks to Enrico Vazzoler for the analysis.

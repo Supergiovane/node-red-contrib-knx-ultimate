@@ -56,6 +56,7 @@ Questo nodo si connette al tuo KNX/IP Gateway.
 |Proprietà|Descrizione|
 |--|--|
 | If Group Address has no Datapoint | Se un GA non ha datapoint: interrompi import, salta il GA o aggiungi un datapoint fittizio `1.001` e continua. |
+| Progetto ETS | **Importa .knxproj...** legge il progetto ETS (da ETS 4 in poi) e compila la lista degli indirizzi di gruppo qui sotto. Le liste degli indirizzi di gruppo nei nodi mostrano poi, per ogni indirizzo, anche i dispositivi collegati con stanza, oggetto di comunicazione e flag (**C** comunicazione, **R** lettura, **W** scrittura, **T** trasmissione, **U** aggiornamento, **I** lettura all'avvio), e puoi cercare con uno qualsiasi di questi testi. Il file viene letto dal browser e non viene caricato altrove; nel gateway si salvano solo gli indirizzi di gruppo e i dettagli dei dispositivi. Se il progetto è protetto da password, l'editor la chiede; la password non viene salvata. Dopo una modifica in ETS, importa di nuovo il progetto. |
 | ETS group address list | Incolla qui il contenuto del file ETS (CSV o ESF) oppure indica un percorso file (es. `/home/pi/mycsv.csv`). Consulta i link di help per i dettagli. |
 
 **File Cache Control**

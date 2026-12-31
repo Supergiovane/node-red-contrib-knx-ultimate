@@ -26,6 +26,7 @@ const payloadRounder = require('./utils/payloadManipulation')
 const utils = require('./utils/utils')
 const dispatchWatchDogNodeError = require('./utils/watchDogErrorDispatcher')
 const { createFileStorage } = require('./utils/fileStorage')
+const { parseEtsProject } = require('./utils/etsProject')
 const { createInitialReadPacer, parseInitialReadDelay } = require('./utils/initialReadPacer')
 
 // Versions logged once at startup (node package + KNXUltimate engine)
@@ -263,6 +264,13 @@ module.exports = (RED) => {
     })
     node.persistFile = path.join(node.userDir, 'knxpersistvalues', 'knxpersist' + node.id + '.json')
     node.csv = readCSV(config.csv) // Array from ETS CSV Group Addresses {ga:group address, dpt: datapoint, devicename: full device name with main and subgroups}
+    // Devices and communication objects of each group address, imported from the .knxproj file. Used only by the editor.
+    try {
+      node.etsDevicesByGa = parseEtsProject(config.etsProject)
+    } catch (error) {
+      node.etsDevicesByGa = new Map()
+      node.sysLogger?.error('ETS project details not readable: ' + error.message)
+    }
     node.csvByGa = new Map()
     if (Array.isArray(node.csv)) {
       node.csv.forEach((entry) => {

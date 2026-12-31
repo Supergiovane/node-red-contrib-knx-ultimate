@@ -110,7 +110,7 @@
                   $.getJSON('knxUltimatecsv?nodeID=' + oNodeServer.id, (data) => {
                     response($.map(data, function (value, key) {
                       const sSearch = (value.ga + ' (' + value.devicename + ') DPT' + value.dpt)
-                      if (htmlUtilsfullCSVSearch(sSearch, request.term + ' 1.')) {
+                      if (String(value.dpt || '').startsWith('1.') && KNX_matchGroupAddress(sSearch, request.term, value)) {
                         return {
                           label: value.ga + ' # ' + value.devicename + ' # ' + value.dpt, // Label for Display
                           value: value.ga // Value
@@ -132,12 +132,7 @@
                   }
                 }
               })
-              oTopicField.on('focus.knxUltimateAlerter click.knxUltimateAlerter', function () {
-                try {
-                  $(this).autocomplete('search', '')
-                } catch (error) { /* empty */ }
-              })
-              try { if (oNodeServer && oNodeServer.id) KNX_enableSecureFormatting(oTopicField, oNodeServer.id) } catch (e) {}
+              KNX_setupGroupAddressField(oTopicField, oNodeServer?.id)
 
               oTopicField.val(rule.topic)
               orowRuleDeviceName.val(rule.devicename)
@@ -676,7 +671,7 @@
                   if (!allowed) return
                   const devName = entry.devicename || ''
                   const searchStr = `${entry.ga} (${devName}) DPT${dpt}`
-                  if (!htmlUtilsfullCSVSearch(searchStr, request.term || '')) return
+                  if (!KNX_matchGroupAddress(searchStr, request.term || '', entry)) return
                   items.push({
                     label: `${entry.ga} # ${devName} # ${dpt}`,
                     value: entry.ga,
@@ -711,17 +706,13 @@
                     }
                   }
                 })
-                .on('focus.knxUltimateDateTime click.knxUltimateDateTime', function () {
-                  const currentValue = $(this).val() || ''
-                  try { $(this).autocomplete('search', `${currentValue} exactmatch`) } catch (error) { /* ignore */ }
-                })
               $gaInput.data('knx-ga-initialised', true)
             }
 
             try {
               if (hasKnxServerSelected()) {
                 const srv = RED.nodes.node(resolveKnxServerValue())
-                if (srv && srv.id) KNX_enableSecureFormatting($gaInput, srv.id)
+                if (srv && srv.id) KNX_setupGroupAddressField($gaInput, srv.id)
               }
             } catch (error) { /* ignore */ }
           }
@@ -898,7 +889,7 @@
                   if (!dpt.startsWith('1.')) return // Watchdog only accepts boolean GAs
                   const devName = entry.devicename || ''
                   const searchStr = `${entry.ga} (${devName}) DPT${dpt}`
-                  if (!htmlUtilsfullCSVSearch(searchStr, request.term || '')) return
+                  if (!KNX_matchGroupAddress(searchStr, request.term || '', entry)) return
                   items.push({
                     label: `${entry.ga} # ${devName} # ${dpt}`,
                     value: entry.ga
@@ -928,18 +919,13 @@
                     $nameInput.val(deviceName)
                   }
                 }
-              }).on('focus.knxUltimateWatchDog click.knxUltimateWatchDog', function () {
-                const currentValue = $(this).val() || ''
-                try {
-                  $(this).autocomplete('search', currentValue ? `${currentValue} exactmatch` : '')
-                } catch (error) { }
               })
               $gaInput.data('knx-watchdog-ga', true)
             }
 
             try {
               const srv = RED.nodes.node(serverId)
-              if (srv && srv.id) KNX_enableSecureFormatting($gaInput, srv.id)
+              if (srv && srv.id) KNX_setupGroupAddressField($gaInput, srv.id)
             } catch (error) { }
           }
 
@@ -1281,7 +1267,7 @@
                     if (!allowed) return
                     const devName = entry.devicename || ''
                     const searchStr = `${entry.ga} (${devName}) DPT${dpt}`
-                    if (!htmlUtilsfullCSVSearch(searchStr, request.term || '')) return
+                    if (!KNX_matchGroupAddress(searchStr, request.term || '', entry)) return
                     items.push({
                       label: `${entry.ga} # ${devName} # ${dpt}`,
                       value: entry.ga,
@@ -1321,16 +1307,12 @@
                       } catch (error) { /* ignore */ }
                     }
                   })
-                  .on('focus.knxUltimateStaircase click.knxUltimateStaircase', function () {
-                    const currentValue = $(this).val() || ''
-                    try { $(this).autocomplete('search', `${currentValue} exactmatch`) } catch (error) { /* ignore */ }
-                  })
                 $gaInput.data('knx-ga-initialised', true)
               }
               try {
                 if (hasKnxServerSelected()) {
                   const srv = RED.nodes.node(resolveKnxServerValue())
-                  if (srv && srv.id) KNX_enableSecureFormatting($gaInput, srv.id)
+                  if (srv && srv.id) KNX_setupGroupAddressField($gaInput, srv.id)
                 }
               } catch (error) { /* ignore */ }
             }
@@ -1503,7 +1485,7 @@
                     if (!allowed) return
                     const devName = entry.devicename || ''
                     const searchStr = `${entry.ga} (${devName}) DPT${dpt}`
-                    if (!htmlUtilsfullCSVSearch(searchStr, request.term || '')) return
+                    if (!KNX_matchGroupAddress(searchStr, request.term || '', entry)) return
                     items.push({
                       label: `${entry.ga} # ${devName} # ${dpt}`,
                       value: entry.ga,
@@ -1543,16 +1525,12 @@
                       } catch (error) { /* ignore */ }
                     }
                   })
-                  .on('focus.knxUltimateGarage click.knxUltimateGarage', function () {
-                    const currentValue = $(this).val() || ''
-                    try { $(this).autocomplete('search', `${currentValue} exactmatch`) } catch (error) { /* ignore */ }
-                  })
                 $gaInput.data('knx-ga-initialised', true)
               }
               try {
                 if (hasKnxServerSelected()) {
                   const srv = RED.nodes.node(resolveKnxServerValue())
-                  if (srv && srv.id) KNX_enableSecureFormatting($gaInput, srv.id)
+                  if (srv && srv.id) KNX_setupGroupAddressField($gaInput, srv.id)
                 }
               } catch (error) { /* ignore */ }
             }
@@ -1689,7 +1667,7 @@
               profileGetJSON('knxUltimatecsv?nodeID=' + oNodeServer.id, (data) => {
                 response($.map(data, function (value, key) {
                   const sSearch = (value.ga + ' (' + value.devicename + ') DPT' + value.dpt)
-                  if (htmlUtilsfullCSVSearch(sSearch, request.term)) {
+                  if (KNX_matchGroupAddress(sSearch, request.term, value)) {
                     return {
                       label: value.ga + ' # ' + value.devicename + ' # ' + value.dpt, // Label for Display
                       value: value.ga // Value
@@ -1716,11 +1694,8 @@
                 $dptSelect.trigger('change')
               }
             }
-          }).focus(function () {
-            $(this).autocomplete('search', $(this).val() + 'exactmatch')
           })
-          try { if (oNodeServer && oNodeServer.id) KNX_enableSecureFormatting($('#node-input-topicSave'), oNodeServer.id) } catch (e) {}
-          try { if (oNodeServer && oNodeServer.id) KNX_enableSecureFormatting($('#node-input-topic'), oNodeServer.id) } catch (e) {}
+          KNX_setupGroupAddressField($('#node-input-topic'), oNodeServer?.id)
 
           // 19/03/2020 Adjust trigger value accordingly
           $('#node-input-dpt').on('change.knxUtilityProfile', function () {
@@ -1806,7 +1781,7 @@
               profileGetJSON('knxUltimatecsv?nodeID=' + oNodeServer.id, (data) => {
                 response($.map(data, function (value, key) {
                   const sSearch = (value.ga + ' (' + value.devicename + ') DPT' + value.dpt)
-                  if (htmlUtilsfullCSVSearch(sSearch, request.term)) {
+                  if (KNX_matchGroupAddress(sSearch, request.term, value)) {
                     return {
                       label: value.ga + ' # ' + value.devicename + ' # ' + value.dpt, // Label for Display
                       value: value.ga // Value
@@ -1833,9 +1808,8 @@
                 $dptSelect.trigger('change')
               }
             }
-          }).focus(function () {
-            $(this).autocomplete('search', $(this).val() + 'exactmatch')
           })
+          KNX_setupGroupAddressField($('#node-input-topicSave'), oNodeServer?.id)
 
           // 02/04/2020 Adjust trigger value accordingly
           $('#node-input-dptSave').on('change.knxUtilityProfile', function () {
@@ -1941,7 +1915,7 @@
                   profileGetJSON('knxUltimatecsv?nodeID=' + oNodeServer.id, (data) => {
                     response($.map(data, function (value, key) {
                       const sSearch = (value.ga + ' (' + value.devicename + ') DPT' + value.dpt)
-                      if (htmlUtilsfullCSVSearch(sSearch, term)) {
+                      if (KNX_matchGroupAddress(sSearch, term, value)) {
                         return {
                           label: value.ga + ' # ' + value.devicename + ' # ' + value.dpt, // Label for Display
                           value: value.ga // Value
@@ -1975,12 +1949,7 @@
                   }
                 }
               })
-              oTopicField.on('focus.knxUltimateSceneController click.knxUltimateSceneController', function () {
-                try {
-                  $(this).autocomplete('search', '')
-                } catch (error) { /* empty */ }
-              })
-              try { if (oNodeServer && oNodeServer.id) KNX_enableSecureFormatting(oTopicField, oNodeServer.id) } catch (e) {}
+              KNX_setupGroupAddressField(oTopicField, oNodeServer?.id)
 
               oTopicField.val(rule.topic)
               oSendField.val(rule.send)
@@ -2187,7 +2156,7 @@
                 profileGetJSON('knxUltimatecsv?nodeID=' + oNodeServer.id, (data) => {
                   response($.map(data, function (value, key) {
                     const sSearch = (value.ga + ' (' + value.devicename + ') DPT' + value.dpt)
-                    if (htmlUtilsfullCSVSearch(sSearch, request.term)) {
+                    if (KNX_matchGroupAddress(sSearch, request.term, value)) {
                       return {
                         label: value.ga + ' # ' + value.devicename + ' # ' + value.dpt, // Label for Display
                         value: value.ga // Value
@@ -2223,25 +2192,14 @@
             return paramAutoComplete
           }
 
-          $('#node-input-topic').autocomplete(this.autoComplete('name', 'dpt')).on('focus.knxUltimateLoadControl click.knxUltimateLoadControl', function () {
-            try {
-              $(this).autocomplete('search', '')
-            } catch (error) { /* empty */ }
-          })
-          try { const srv = RED.nodes.node($('#node-input-server').val()); if (srv && srv.id) KNX_enableSecureFormatting($('#node-input-topic'), srv.id) } catch (e) {}
+          const setupGroupAddress = (id, name, dpt) => {
+            $('#node-input-' + id).autocomplete(this.autoComplete(name, dpt))
+            KNX_setupGroupAddressField($('#node-input-' + id), $('#node-input-server').val())
+          }
+          setupGroupAddress('topic', 'name', 'dpt')
           for (let index = 1; index < 6; index++) {
-            $('#node-input-GA' + index).autocomplete(this.autoComplete('Name' + index, 'DPT' + index)).on('focus.knxUltimateLoadControl click.knxUltimateLoadControl', function () {
-              try {
-                $(this).autocomplete('search', '')
-              } catch (error) { /* empty */ }
-            })
-            $('#node-input-MonitorGA' + index).autocomplete(this.autoComplete('MonitorName' + index, 'MonitorDPT' + index)).on('focus.knxUltimateLoadControl click.knxUltimateLoadControl', function () {
-              try {
-                $(this).autocomplete('search', '')
-              } catch (error) { /* empty */ }
-            })
-            try { const srv2 = RED.nodes.node($('#node-input-server').val()); if (srv2 && srv2.id) KNX_enableSecureFormatting($('#node-input-GA' + index), srv2.id) } catch (e) {}
-            try { const srv3 = RED.nodes.node($('#node-input-server').val()); if (srv3 && srv3.id) KNX_enableSecureFormatting($('#node-input-MonitorGA' + index), srv3.id) } catch (e) {}
+            setupGroupAddress('GA' + index, 'Name' + index, 'DPT' + index)
+            setupGroupAddress('MonitorGA' + index, 'MonitorName' + index, 'MonitorDPT' + index)
           }
 
           toggleAutoFields()

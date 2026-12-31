@@ -149,7 +149,7 @@ RED.nodes.registerType('knxUltimateLoadControl', {
           profileGetJSON('knxUltimatecsv?nodeID=' + oNodeServer.id, (data) => {
             response($.map(data, function (value, key) {
               const sSearch = (value.ga + ' (' + value.devicename + ') DPT' + value.dpt)
-              if (htmlUtilsfullCSVSearch(sSearch, request.term)) {
+              if (KNX_matchGroupAddress(sSearch, request.term, value)) {
                 return {
                   label: value.ga + ' # ' + value.devicename + ' # ' + value.dpt, // Label for Display
                   value: value.ga // Value
@@ -185,25 +185,14 @@ RED.nodes.registerType('knxUltimateLoadControl', {
       return paramAutoComplete
     }
 
-    $('#node-input-topic').autocomplete(this.autoComplete('name', 'dpt')).on('focus.knxUltimateLoadControl click.knxUltimateLoadControl', function () {
-      try {
-        $(this).autocomplete('search', '')
-      } catch (error) { /* empty */ }
-    })
-    try { const srv = RED.nodes.node($('#node-input-server').val()); if (srv && srv.id) KNX_enableSecureFormatting($('#node-input-topic'), srv.id) } catch (e) {}
+    const setupGroupAddress = (id, name, dpt) => {
+      $('#node-input-' + id).autocomplete(this.autoComplete(name, dpt))
+      KNX_setupGroupAddressField($('#node-input-' + id), $('#node-input-server').val())
+    }
+    setupGroupAddress('topic', 'name', 'dpt')
     for (let index = 1; index < 6; index++) {
-      $('#node-input-GA' + index).autocomplete(this.autoComplete('Name' + index, 'DPT' + index)).on('focus.knxUltimateLoadControl click.knxUltimateLoadControl', function () {
-        try {
-          $(this).autocomplete('search', '')
-        } catch (error) { /* empty */ }
-      })
-      $('#node-input-MonitorGA' + index).autocomplete(this.autoComplete('MonitorName' + index, 'MonitorDPT' + index)).on('focus.knxUltimateLoadControl click.knxUltimateLoadControl', function () {
-        try {
-          $(this).autocomplete('search', '')
-        } catch (error) { /* empty */ }
-      })
-      try { const srv2 = RED.nodes.node($('#node-input-server').val()); if (srv2 && srv2.id) KNX_enableSecureFormatting($('#node-input-GA' + index), srv2.id) } catch (e) {}
-      try { const srv3 = RED.nodes.node($('#node-input-server').val()); if (srv3 && srv3.id) KNX_enableSecureFormatting($('#node-input-MonitorGA' + index), srv3.id) } catch (e) {}
+      setupGroupAddress('GA' + index, 'Name' + index, 'DPT' + index)
+      setupGroupAddress('MonitorGA' + index, 'MonitorName' + index, 'MonitorDPT' + index)
     }
 
     toggleAutoFields()

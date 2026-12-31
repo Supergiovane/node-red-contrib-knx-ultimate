@@ -413,7 +413,7 @@ RED.nodes.registerType('knxUltimateDateTime', {
             if (!allowed) return
             const devName = entry.devicename || ''
             const searchStr = `${entry.ga} (${devName}) DPT${dpt}`
-            if (!htmlUtilsfullCSVSearch(searchStr, request.term || '')) return
+            if (!KNX_matchGroupAddress(searchStr, request.term || '', entry)) return
             items.push({
               label: `${entry.ga} # ${devName} # ${dpt}`,
               value: entry.ga,
@@ -448,17 +448,13 @@ RED.nodes.registerType('knxUltimateDateTime', {
               }
             }
           })
-          .on('focus.knxUltimateDateTime click.knxUltimateDateTime', function () {
-            const currentValue = $(this).val() || ''
-            try { $(this).autocomplete('search', `${currentValue} exactmatch`) } catch (error) { /* ignore */ }
-          })
         $gaInput.data('knx-ga-initialised', true)
       }
 
       try {
         if (hasKnxServerSelected()) {
           const srv = RED.nodes.node(resolveKnxServerValue())
-          if (srv && srv.id) KNX_enableSecureFormatting($gaInput, srv.id)
+          if (srv && srv.id) KNX_setupGroupAddressField($gaInput, srv.id)
         }
       } catch (error) { /* ignore */ }
     }

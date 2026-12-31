@@ -73,7 +73,7 @@ RED.nodes.registerType('knxUltimateAlerter', {
             $.getJSON('knxUltimatecsv?nodeID=' + oNodeServer.id, (data) => {
               response($.map(data, function (value, key) {
                 const sSearch = (value.ga + ' (' + value.devicename + ') DPT' + value.dpt)
-                if (htmlUtilsfullCSVSearch(sSearch, request.term + ' 1.')) {
+                if (String(value.dpt || '').startsWith('1.') && KNX_matchGroupAddress(sSearch, request.term, value)) {
                   return {
                     label: value.ga + ' # ' + value.devicename + ' # ' + value.dpt, // Label for Display
                     value: value.ga // Value
@@ -95,12 +95,7 @@ RED.nodes.registerType('knxUltimateAlerter', {
             }
           }
         })
-        oTopicField.on('focus.knxUltimateAlerter click.knxUltimateAlerter', function () {
-          try {
-            $(this).autocomplete('search', '')
-          } catch (error) { /* empty */ }
-        })
-        try { if (oNodeServer && oNodeServer.id) KNX_enableSecureFormatting(oTopicField, oNodeServer.id) } catch (e) {}
+        KNX_setupGroupAddressField(oTopicField, oNodeServer?.id)
 
         oTopicField.val(rule.topic)
         orowRuleDeviceName.val(rule.devicename)

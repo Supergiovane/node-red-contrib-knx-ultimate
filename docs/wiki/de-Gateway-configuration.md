@@ -56,6 +56,7 @@ Dieser Node stellt die Verbindung zu deinem KNX/IP-Gateway her.
 |Eigenschaft|Beschreibung|
 |--|--|
 | If Group Address has no Datapoint | Wenn eine GA keinen DPT hat: Import abbrechen, GA überspringen oder GA mit Platzhalter-DPT `1.001` übernehmen. |
+| ETS-Projekt | **.knxproj importieren...** liest das ETS-Projekt (ab ETS 4) und füllt die Gruppenadressliste unten. Die Gruppenadresslisten der Nodes zeigen dann zu jeder Adresse auch die verknüpften Geräte mit Raum, Kommunikationsobjekt und Flags (**C** Kommunikation, **R** Lesen, **W** Schreiben, **T** Übertragen, **U** Aktualisieren, **I** Lesen bei Initialisierung); nach all diesen Texten kann gesucht werden. Die Datei wird vom Browser gelesen und nicht hochgeladen; im Gateway werden nur die Gruppenadressen und die Gerätedetails gespeichert. Ist das Projekt passwortgeschützt, fragt der Editor nach dem Passwort; es wird nicht gespeichert. Nach einer Änderung in der ETS das Projekt erneut importieren. |
 | ETS group address list | Inhalt der ETS-Datei (CSV/ESF) einfügen oder Dateipfad angeben (z. B. `/home/pi/mycsv.csv`). Siehe Hilfelinks. |
 
 **Datei-Cache-Steuerung**

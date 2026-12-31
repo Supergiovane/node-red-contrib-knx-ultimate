@@ -104,7 +104,7 @@ RED.nodes.registerType('knxUltimateWatchDog', {
             if (!dpt.startsWith('1.')) return // Watchdog only accepts boolean GAs
             const devName = entry.devicename || ''
             const searchStr = `${entry.ga} (${devName}) DPT${dpt}`
-            if (!htmlUtilsfullCSVSearch(searchStr, request.term || '')) return
+            if (!KNX_matchGroupAddress(searchStr, request.term || '', entry)) return
             items.push({
               label: `${entry.ga} # ${devName} # ${dpt}`,
               value: entry.ga
@@ -134,18 +134,13 @@ RED.nodes.registerType('knxUltimateWatchDog', {
               $nameInput.val(deviceName)
             }
           }
-        }).on('focus.knxUltimateWatchDog click.knxUltimateWatchDog', function () {
-          const currentValue = $(this).val() || ''
-          try {
-            $(this).autocomplete('search', currentValue ? `${currentValue} exactmatch` : '')
-          } catch (error) { }
         })
         $gaInput.data('knx-watchdog-ga', true)
       }
 
       try {
         const srv = RED.nodes.node(serverId)
-        if (srv && srv.id) KNX_enableSecureFormatting($gaInput, srv.id)
+        if (srv && srv.id) KNX_setupGroupAddressField($gaInput, srv.id)
       } catch (error) { }
     }
 

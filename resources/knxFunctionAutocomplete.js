@@ -51,17 +51,25 @@
     return firstArgument.test(code) ? { start: offset, end: offset, query: '', quote: '', closed: false } : null
   }
 
+  // ETS devices linked to the group address, imported from the .knxproj file
+  function getDevicesText (entry) {
+    return (Array.isArray(entry.devices) ? entry.devices : []).map(device => [
+      [device.address, device.name].filter(Boolean).join(' '), device.room, device.object, device.flags
+    ].filter(Boolean).join(' · ')).join('\n')
+  }
+
   function getEntries (data, query) {
     const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean)
     const seen = new Set()
     return (Array.isArray(data) ? data : []).filter(entry => {
       if (!entry || typeof entry.ga !== 'string' || !entry.ga || seen.has(entry.ga)) return false
       seen.add(entry.ga)
-      return terms.every(term => `${entry.ga} ${entry.devicename || ''} ${entry.dpt || ''}`.toLowerCase().includes(term))
+      return terms.every(term => `${entry.ga} ${entry.devicename || ''} ${entry.dpt || ''} ${getDevicesText(entry)}`.toLowerCase().includes(term))
     }).map(entry => ({
       ga: entry.ga,
       comment: '// ' + `${entry.ga} ${entry.devicename || ''}`.replace(/[\r\n\u2028\u2029]+/g, ' ').trim(),
-      label: `${entry.ga} # ${entry.devicename || ''} # ${entry.dpt || ''}`
+      label: `${entry.ga} # ${entry.devicename || ''} # ${entry.dpt || ''}`,
+      devices: getDevicesText(entry)
     }))
   }
 
@@ -143,6 +151,7 @@
                 // The list is already filtered by every search term, including ETS names.
                 filterText: context.query + ' ' + entry.label,
                 detail: 'KNX group address',
+                documentation: entry.devices,
                 range: new monaco.Range(start.lineNumber, start.column, end.lineNumber, end.column)
               }
               if (comment) {
@@ -178,7 +187,7 @@
         const context = getAceContext(session, position)
         if (!context) return callback(null, [])
         loadGroupAddresses().then(data => callback(null, getEntries(data, context.query).map(entry => ({
-          caption: entry.label, value: entry.ga, comment: entry.comment, meta: 'KNX GA', score: 1000, completer: addresses
+          caption: entry.label, value: entry.ga, comment: entry.comment, docText: entry.devices, meta: 'KNX GA', score: 1000, completer: addresses
         }))), () => callback(null, []))
       },
       insertMatch (target, item) {

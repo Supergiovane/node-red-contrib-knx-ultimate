@@ -1,4 +1,6 @@
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/htmlUtils.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxprojCrypto.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxprojImport.js"></script>
 
 <script type="text/javascript">
     const optionalNumberValidator = function (value) {
@@ -27,6 +29,7 @@
             suppressACKRequest: { value: false },
             waitForTunnelingAck: { value: "auto" }, // TunnelUDP: auto follows suppressACKRequest, as the KNX engine does
             csv: { value: "", required: false },
+            etsProject: { value: "" }, // JSON: devices and communication objects of each group address, from the .knxproj file
             KNXEthInterface: { value: "Auto" },
             KNXEthInterfaceManuallyInput: { value: "" },
             stopETSImportIfNoDatapoint: { value: "fake" },
@@ -208,6 +211,87 @@
                 });
                 try { node._csvEditor.getSession().setUseWrapMode(true); } catch (e) { }
             } catch (e) { }
+
+            // ETS project (.knxproj): read here in the browser, it fills the group address list and the hidden details field
+            const $etsProject = $("#node-config-input-etsProject");
+            const $knxprojStatus = $("#knxUltimate-knxproj-status");
+            const etsText = (key, options) => node._("knxUltimate-config.ets." + key, options);
+            const showKnxprojStatus = (text, color) => $knxprojStatus.text(text).css('color', color || '');
+            const refreshKnxprojStatus = () => {
+                let details = null;
+                try { details = JSON.parse($etsProject.val()); } catch (e) { }
+                $("#knxUltimate-knxproj-remove").toggle(!!details);
+                $("#knxUltimate-ets-list-from-project").toggle(!!details).text(details ? etsText('list_from_project', { project: details.project }) : '');
+                showKnxprojStatus(details ? etsText('knxproj_loaded', { project: details.project, devices: details.devices.length }) : '');
+            };
+            refreshKnxprojStatus();
+            // Open the way in use: the list tab only for a gateway with a pasted list and no project
+            $("#knxUltimate-ets-source").tabs({ active: !$etsProject.val() && $("#node-config-input-csv").val() ? 1 : 0 });
+            $("#knxUltimate-knxproj-remove").on('click', function (event) {
+                event.preventDefault();
+                $etsProject.val('').trigger('change');
+                refreshKnxprojStatus();
+            });
+            $("#knxUltimate-knxproj-button").on('click', function (event) {
+                event.preventDefault();
+                $("#knxUltimate-knxproj-file").trigger('click');
+            });
+            // Project protected by a password: the file waits here until the user writes it. The password is never saved.
+            let protectedProject = null;
+            const $knxprojPassword = $("#knxUltimate-knxproj-password");
+            const importKnxproj = async (file) => {
+                const password = $knxprojPassword.val();
+                const $button = $("#knxUltimate-knxproj-button, #knxUltimate-knxproj-open").prop('disabled', true);
+                showKnxprojStatus(etsText('knxproj_reading'));
+                try {
+                    const result = await KNXUltimateKnxprojImport.importKnxproj(await file.arrayBuffer(), {
+                        language: etsText('knxproj_language'), // The language of the texts in use: RED.i18n.lang() can differ
+                        fileName: file.name,
+                        password,
+                        onProgress: (step, total) => showKnxprojStatus(etsText('knxproj_reading') + ' ' + step + '/' + total)
+                    });
+                    if (!node._csvEditor) return; // The editor has been closed in the meantime
+                    node._csvEditor.setValue(result.csv);
+                    $etsProject.val(JSON.stringify(result.details)).trigger('change');
+                    refreshKnxprojStatus();
+                    const lines = [etsText('knxproj_done', result.summary)];
+                    if (result.summary.datapointsFromObjects > 0) lines.push(etsText('knxproj_datapoints_from_objects', { count: result.summary.datapointsFromObjects }));
+                    if (result.summary.missingDatapoints > 0) lines.push(etsText('knxproj_missing_datapoints', { count: result.summary.missingDatapoints }));
+                    if (result.summary.missingPrograms > 0) lines.push(etsText('knxproj_missing_programs', { count: result.summary.missingPrograms }));
+                    showKnxprojStatus(lines.join('\n'));
+                    protectedProject = null;
+                    $("#knxUltimate-knxproj-password-row").hide();
+                    $knxprojPassword.val('');
+                } catch (error) {
+                    const code = error instanceof KNXUltimateKnxprojImport.KnxprojError ? error.code : 'invalid';
+                    const needsPassword = code === 'password' || code === 'password_wrong';
+                    protectedProject = needsPassword ? file : null;
+                    $("#knxUltimate-knxproj-password-row").toggle(needsPassword);
+                    if (needsPassword) $knxprojPassword.trigger('focus').trigger('select');
+                    else console.error('KNXUltimate: .knxproj import', error);
+                    showKnxprojStatus(etsText('knxproj_error_' + code), code === 'password' ? '' : '#c0392b');
+                } finally {
+                    $button.prop('disabled', false);
+                }
+            };
+            $("#knxUltimate-knxproj-file").on('change', function () {
+                const file = this.files && this.files[0];
+                this.value = ''; // The same file can be chosen again
+                if (!file) return;
+                $knxprojPassword.val('');
+                importKnxproj(file);
+            });
+            const openProtectedProject = () => { if (protectedProject && $knxprojPassword.val()) importKnxproj(protectedProject); };
+            $("#knxUltimate-knxproj-open").on('click', function (event) {
+                event.preventDefault();
+                openProtectedProject();
+            });
+            $knxprojPassword.on('keydown', function (event) {
+                if (event.key !== 'Enter') return;
+                event.preventDefault();
+                event.stopPropagation();
+                openProtectedProject();
+            });
 
             function getSecureCredentialsMode() {
                 try {
@@ -1501,13 +1585,37 @@
             <div id="etsCSVListBox">
                 <h3><span data-i18n="knxUltimate-config.properties.ets_import"></span></h3>
                 <div>
-                    <div class="form-row">
-                        <span data-i18n="knxUltimate-config.ets.description"></span>
+                    <!-- Two ways to import, one tab each: the ETS project file, or the pasted CSV/ESF list -->
+                    <div id="knxUltimate-ets-source">
+                        <ul>
+                            <li><a href="#knxUltimate-ets-project"><i class="fa fa-upload"></i> <span data-i18n="knxUltimate-config.ets.knxproj_label"></span></a></li>
+                            <li><a href="#knxUltimate-ets-list"><i class="fa fa-th-list"></i> <span data-i18n="knxUltimate-config.ets.list_tab"></span></a></li>
+                        </ul>
+                        <div id="knxUltimate-ets-project">
+                            <p data-i18n="knxUltimate-config.ets.knxproj_description"></p>
+                            <div class="form-row">
+                                <button type="button" id="knxUltimate-knxproj-button" class="red-ui-button"><i class="fa fa-upload"></i> <span data-i18n="knxUltimate-config.ets.knxproj_button"></span></button>
+                                <button type="button" id="knxUltimate-knxproj-remove" class="red-ui-button" style="display:none"><span data-i18n="knxUltimate-config.ets.knxproj_remove"></span></button>
+                                <input type="file" id="knxUltimate-knxproj-file" accept=".knxproj" style="display:none">
+                                <input type="hidden" id="node-config-input-etsProject">
+                            </div>
+                            <div class="form-row" id="knxUltimate-knxproj-password-row" style="display:none">
+                                <label for="knxUltimate-knxproj-password"><i class="fa fa-lock"></i> <span data-i18n="knxUltimate-config.ets.knxproj_password"></span></label>
+                                <input type="password" id="knxUltimate-knxproj-password" autocomplete="new-password">
+                                <button type="button" id="knxUltimate-knxproj-open" class="red-ui-button"><span data-i18n="knxUltimate-config.ets.knxproj_open"></span></button>
+                            </div>
+                            <div id="knxUltimate-knxproj-status" role="status" style="white-space:pre-line"></div>
+                        </div>
+                        <div id="knxUltimate-ets-list">
+                            <p data-i18n="knxUltimate-config.ets.description"></p>
+                            <p style="color:red" data-i18n="[html]knxUltimate-config.ets.youtube"></p>
+                            <div class="form-tips" id="knxUltimate-ets-list-from-project" style="display:none; margin:0 0 8px 0"></div>
+                            <label for="node-config-input-csv" style="width:auto"><span data-i18n="knxUltimate-config.ets.ga_list_label"></span></label>
+                            <div id="node-config-input-csv-editor" class="node-text-editor" style="height:300px; min-height:200px; width:100%"></div>
+                            <input type="hidden" id="node-config-input-csv" data-i18n="[placeholder]knxUltimate-config.ets.ga_list_help" />
+                        </div>
                     </div>
-                    <div class="form-row">
-                        <span style="color:red" data-i18n="[html]knxUltimate-config.ets.youtube"></span>
-                    </div>
-                    <div class="form-row">
+                    <div class="form-row" style="margin-top:12px">
                         <label for="node-config-input-stopETSImportIfNoDatapoint">
                             <i class="fa fa-question-circle"></i>
                             <span data-i18n="knxUltimate-config.ets.help_ga"></span>
@@ -1517,15 +1625,6 @@
                             <option value="fake" data-i18n="knxUltimate-config.ets.import_select_fake"></option>
                             <option value="skip" data-i18n="knxUltimate-config.ets.import_select_skip"></option>
                         </select>
-                    </div>
-                    <div class="form-row">
-                        <label for="node-config-input-csv">
-                            <i class="fa fa-th-list"></i> <span data-i18n="knxUltimate-config.ets.ga_list_label"></span>
-                        </label>
-                    </div>
-                    <div class="form-row">
-                        <div id="node-config-input-csv-editor" class="node-text-editor" style="height:300px; min-height:200px; width:100%"></div>
-                        <input type="hidden" id="node-config-input-csv" data-i18n="[placeholder]knxUltimate-config.ets.ga_list_help" />
                     </div>
                 </div>
             </div>                       

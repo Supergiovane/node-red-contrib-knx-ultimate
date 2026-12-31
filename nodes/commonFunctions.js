@@ -6,6 +6,7 @@ const dptlib = require('knxultimate').dptlib
 const KNXClient = require('knxultimate').KNXClient
 const { normalizeAuthFromAccessTokenQuery } = require('./utils/httpAdminAccessToken')
 const { storageOf } = require('./utils/fileStorage')
+const { addEtsDevices } = require('./utils/etsProject')
 
 // DATAPONT MANIPULATION HELPERS
 // ####################
@@ -71,7 +72,7 @@ module.exports = (RED) => {
       try {
         if (typeof req.query.nodeID !== 'undefined' && req.query.nodeID !== null && req.query.nodeID !== '') {
           const _node = RED.nodes.getNode(req.query.nodeID) // Retrieve node.id of the config node.
-          if (_node !== null) res.json(RED.nodes.getNode(_node.id).csv)
+          if (_node !== null) res.json(addEtsDevices(_node.csv, _node.etsDevicesByGa))
         } else {
           // Get the first knxultimate-config having a valid csv
           try {
