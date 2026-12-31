@@ -206,6 +206,7 @@ RED.nodes.registerType('knxUltimateStaircase', {
 
     $('#node-input-preWarnEnable').on('change.knxUtilityProfile', syncPreWarnMode)
     $('#node-input-preWarnMode').on('change.knxUtilityProfile', syncPreWarnMode)
+    window.KNXUltimateEditorUI?.bindChoice($('#knx-staircase-cancel-buttons'), $('#node-input-triggerOffCancels'))
     syncPreWarnMode()
   },
   oneditcancel: function () {

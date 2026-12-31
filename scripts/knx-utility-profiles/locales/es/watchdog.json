@@ -1,5 +1,11 @@
 {
   "knxUltimateWatchDog": {
+    "ui": {
+      "section_check": "Control de la conexión",
+      "section_options": "Opciones",
+      "help_level": "<b>Ethernet</b> controla solo la interfaz KNX/IP. <b>Ethernet + KNX</b> controla también el cable del bus: el nodo pide a un dispositivo real el valor de una dirección de grupo y espera su respuesta.",
+      "help_errors": "Envía un mensaje también cuando otro nodo KNX de la misma pasarela da error."
+    },
     "paletteLabel": "KNX Watchdog",
     "title": "Perro guardián",
     "properties": {

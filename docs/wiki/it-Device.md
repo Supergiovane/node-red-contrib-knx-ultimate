@@ -13,52 +13,58 @@ Questo nodo controlla un Indirizzo di Gruppo KNX; è il nodo più utilizzato.
 
 **Configurazione**
 
-|Proprietà|Descrizione|
-|--|--|
-| Gateway | Seleziona il gateway KNX da utilizzare |
-| Elenco a discesa tipo GA | Tipo di indirizzo di gruppo. **3-Livelli** è il default, dove puoi digitare il GA a 3 livelli o il nome GA (se hai caricato il file ETS); **Global** legge il GA da una variabile globale all'avvio; **Flow** fa lo stesso a livello di flow. Seleziona **$Env variable** per leggere il GA da una variabile d'ambiente. Seleziona **Modalità universale (ascolta tutti gli Indirizzi di Gruppo)** per reagire a TUTTI i GA. |
-| Ind. Gruppo | L'indirizzo di gruppo KNX da controllare. Se hai importato il file ETS, facendo clic o portando il focus sul campo si apre l'elenco completo, anche quando un GA è già selezionato; digitando puoi filtrare le voci. Puoi lasciarlo vuoto se intendi impostarlo tramite messaggio di ingresso `msg.setConfig`. |
-| Datapoint | Il Datapoint associato al nodo. |
-
-### Pulsante di comando manuale
-
-L’editor può mostrare, per ogni nodo, un pulsante che invia manualmente un comando KNX senza dover aggiungere nodi Inject.
+In alto trovi gateway, indirizzo di gruppo, datapoint e nome. Le altre opzioni sono in quattro schede: **Invio**, **Ricezione**, **Generale** e **Funzione KNX**. Il pulsante **?** accanto a un'opzione ne apre la spiegazione.
 
 |Proprietà|Descrizione|
 |--|--|
-| Mostra pulsante manuale | Se attivo, il piccolo pulsante viene visualizzato sul nodo nel workspace e nel pannello dei nodi. |
+| Gateway | Il gateway KNX da usare. |
+| Ind. Gruppo | **3-Livelli**: scrivi l'indirizzo o il suo nome, oppure sceglilo dalla lista ETS. **Flow**, **Globale** e **$Env**: scrivi il nome della variabile che contiene l'indirizzo; viene letta all'avvio. **Modalità universale**: il nodo lavora con tutti gli indirizzi di gruppo. Se gli indirizzi ETS sono nel gateway, un clic sul campo apre la lista: scrivi per filtrarla per indirizzo, nome o dispositivo. Puoi anche lasciare il campo vuoto e impostarlo con `msg.setConfig`. |
+| Datapoint | Il datapoint dell'indirizzo di gruppo. **Dettagli** mostra come si scrivono i suoi valori. |
+| Nome | Il nome mostrato nel flow. |
+
+## Scheda Invio
+
+|Proprietà|Descrizione|
+|--|--|
+| Tipo Output | Il telegramma inviato quando arriva un messaggio all'ingresso. Per comandare un dispositivo serve Scrittura. |
+| Filtro RBE | Report by change: il nodo invia al bus solo un valore diverso dal precedente. Disabilitalo per inviare anche valori uguali. Se è attivo, al nome del nodo si aggiunge "rbe". |
+| Invia periodicamente il valore memorizzato (scrittura ciclica) | Invia di nuovo l'ultimo valore del nodo a ogni intervallo, anche se non è cambiato e il filtro RBE è attivo. |
+| Intervallo (secondi) | Secondi tra un invio periodico e il successivo. |
+
+## Scheda Ricezione
+
+|Proprietà|Descrizione|
+|--|--|
+| Leggi il valore alla connessione/riconnessione | Legge il valore all'avvio di Node-RED e a ogni riconnessione del gateway: dal bus KNX, dal file con gli ultimi valori noti, oppure dal file e poi dal bus. |
+| Filtro RBE | Come sopra, per i messaggi che il nodo invia al flow: solo quando il valore cambia. |
+| Reagisci all'evento Scrittura (Write) | Invia un messaggio al flow a ogni telegramma di scrittura (_write_). Di solito resta attivo. |
+| Reagisci all'evento Risposta (Response) | Una risposta è ciò che un dispositivo invia dopo una richiesta di lettura, per esempio quella fatta all'avvio. |
+| Reagisci all'evento Lettura (Read) | Un altro dispositivo chiede il valore di questo indirizzo. Attivalo se deve essere Node-RED a rispondere con un suo valore. |
+| Invio automatico del valore del nodo come risposta al bus KNX | Con la reazione alla lettura attiva: Node-RED risponde alla richiesta con il valore del nodo. |
+| Se il valore è sconosciuto, invia | La risposta da inviare finché il nodo non ha ancora un valore, per esempio 0 per false. |
+| Moltiplica | Moltiplica o divide il numero ricevuto. |
+| Decimali | Arrotonda il numero. |
+| Negativi | Sostituisce un numero negativo con zero, oppure toglie il segno meno. |
+
+> 💾 Il momento in cui i valori dei GA usati da **Leggi il valore alla connessione/riconnessione** (lettura da file) vengono scritti su disco dipende dal gateway KNX (scheda Avanzate, **Scrittura su disco**). Con **Disattiva scrittura** restano solo in memoria e vengono persi ad ogni riavvio di Node-RED. Vedi [Configurazione del gateway]({{ '/wiki/it-Gateway-configuration' | relative_url }}).
+
+## Scheda Generale
+
+|Proprietà|Descrizione|
+|--|--|
+| Topic | Il topic del messaggio in uscita. Se è vuoto, è l'indirizzo di gruppo. |
+| Passa msg di ingresso sull'uscita | Invia all'uscita anche il messaggio ricevuto in ingresso, così com'è oppure dentro `msg.inputmessage`. |
+
+### Pulsante manuale
+
+|Proprietà|Descrizione|
+|--|--|
+| Mostra il pulsante manuale nell'editor | Mostra un pulsante sul nodo nel flow, per inviare un comando a mano senza un nodo Inject. In modalità universale il pulsante non compare. |
 | Azione del pulsante | Definisce l’operazione eseguita al click. **Invia KNX Read** invia un telegramma di lettura standard. **Toggle boolean** è disponibile per i datapoint di tipo 1.x e alterna i valori _true_/_false_ a ogni click. **Scrivi valore personalizzato** invia il valore inserito dall’utente (deve essere compatibile con il Datapoint configurato). |
-| Stato iniziale del toggle | (Solo datapoint booleani) Imposta il valore iniziale utilizzato dalla modalità toggle. Lo stato viene aggiornato automaticamente in base ai telegrammi che il nodo riceve dal BUS. |
+| Valore booleano iniziale | (Solo datapoint booleani) Imposta il valore iniziale utilizzato dalla modalità toggle. Lo stato viene aggiornato automaticamente in base ai telegrammi che il nodo riceve dal BUS. |
 | Valore personalizzato | Payload utilizzato dalla modalità “Scrivi valore personalizzato”. È possibile inserire qualsiasi letterale JSON, ad esempio `42`, `true`, `"testo"` oppure `{ "red": 255 }`. |
 
-Il pulsante è visibile soltanto se l’opzione è attiva. In modalità universale l’azione di lettura è disabilitata perché l’indirizzo di gruppo sarebbe sconosciuto.
-
-## TAB Opzioni avanzate
-
-|Proprietà|Descrizione|
-|--|--|
-|| **Proprietà generali** |
-| Nome del nodo | Autoesplicativo. |
-| Topic | Il topic del messaggio in uscita. Lascia vuoto per usare l'Indirizzo di Gruppo. |
-| Passthrough | Se attivo, inoltra sul PIN di uscita il msg di ingresso. |
-|| **Dal PIN di INGRESSO del nodo verso il BUS KNX** |
-| Tipo telegramma | `write` per inviare un telegramma di scrittura (in genere è ciò che vuoi); in alternativa puoi scegliere a quale tipo di telegramma reagire. |
-| Filtro RBE | Filtro "Report by change”. Se attivo, invia al BUS solo messaggi di ingresso con valore diverso dal precedente. Se devi inviare sempre lo stesso valore, disattivalo. Se attivo, verrà aggiunta l'indicazione "rbe” al nome del nodo. |
-| Invio periodico del valore memorizzato | Se attivo, il nodo invia sul BUS KNX il valore memorizzato ad intervalli regolari (telegramma di tipo _write_). Questa opzione bypassa volutamente l'RBE in uscita. |
-| Intervallo invio periodico | Intervallo in secondi dell'invio periodico. |
-|| **Dal BUS KNX verso il PIN di USCITA del nodo** |
-| Read status on start | Legge lo stato del GA ad ogni avvio di Node-RED e a ogni riconnessione al Gateway KNX. Il nodo memorizza i valori su file, quindi puoi scegliere se leggere da file o dal BUS KNX. |
-| Filtro RBE | Filtro "Report by change” sull'uscita: invia al flow solo quando il valore cambia. Se vuoi inviare anche valori ripetuti, lascialo disattivo. Se attivo, aggiunge "rbe” al nome del nodo. |
-| React to write telegrams | Il nodo invia un msg al flow ogni volta che riceve un telegramma di tipo write dal BUS KNX. |
-| React to response telegrams | Il nodo invia un msg al flow alla ricezione di un telegramma di risposta. Utile in scenari specifici. |
-| React to read telegrams | Il nodo invia un msg al flow alla ricezione di un telegramma di lettura. Utile quando vuoi rispondere con un valore personalizzato al BUS. |
-| Multiply | Moltiplica o divide il valore del payload. Funziona solo con numeri. |
-| Decimals | Arrotonda o gestisce i decimali. Solo numeri. |
-| Negatives | Gestisce i valori negativi. Solo numeri. |
-
-> 💾 Il momento in cui i valori dei GA usati da **Leggi il valore alla connessione/riconnessione** (lettura da file) vengono scritti su disco dipende dal **File Cache Control** del gateway KNX. Con **Disattiva scrittura** restano solo in memoria e vengono persi ad ogni riavvio di Node-RED. Vedi [Configurazione del gateway]({{ '/wiki/it-Gateway-configuration' | relative_url }}).
-
-## TAB KNX Function
+## Scheda Funzione KNX
 
 Puoi usare JavaScript per modificare il comportamento del msg in ingresso (dal flow) e del telegramma in uscita (verso il BUS KNX).
 L'editor integrato espone oggetti e funzioni utili per leggere il valore di qualsiasi GA, con o senza file ETS (in questo caso specificando il Datapoint).
@@ -66,8 +72,8 @@ Lo script viene eseguito a ogni msg in ingresso o a ogni telegramma ricevuto dal
 
 |Proprietà|Descrizione|
 |--|--|
-| Search GA | Disponibile solo se hai importato il file ETS. Inizia a digitare e seleziona il GA da inserire nel codice, poi incolla il campo completo nella funzione `getGAValue`. 
- **getGAValue('0/0/1 table nord lamp')** |
+| Cerca GA | Solo con gli indirizzi ETS nel gateway. Cerca l'indirizzo di gruppo e premi **Inserisci nel codice**: viene aggiunto al codice, pronto per `getGAValue`, per esempio `getGAValue('0/0/1 table nord lamp')`. |
+| Seleziona uno snippet da inserire | Esempi già pronti da inserire nel codice. |
 
 ### Oggetti e funzioni disponibili nel codice
 

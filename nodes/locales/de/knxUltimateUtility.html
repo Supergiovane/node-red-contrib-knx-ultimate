@@ -7,6 +7,8 @@ Die Konvertierungsschaltfläche wandelt alle elf kompatiblen alten Knotentypen i
 
 Nach der Bestätigung und bevor Knoten geändert werden, startet der Browser automatisch den Download einer mit Datum und Uhrzeit versehenen JSON-Sicherung aller aktuell im Editor vorhandenen Flows, einschließlich Tabs, Subflows, Konfigurationsknoten, Gruppen und Verbindungen. Die Datei verwendet das Standardexportformat von Node-RED und kann wieder importiert werden. Von Knoten deklarierte Zugangsdaten sind wie beim Standardexport ausgeschlossen. Ihr Browser fragt möglicherweise nach dem Speicherort. Kann die Sicherung nicht vorbereitet oder ihr Download nicht gestartet werden, wird kein Knoten konvertiert.
 
+Die Einstellungen jeder Funktion sind in betitelte, immer sichtbare Abschnitte gegliedert. Die Schaltfläche **?** neben einer Option öffnet ihre Erklärung; bei der Laststeuerung hat jede Last ihren eigenen Rahmen.
+
 <a id="knx-utility-help-alerter"></a>
 
 ## Alerter
@@ -153,7 +155,7 @@ msg = {
 
 ## Beispiel
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleAlerter">HIER KLICKEN FÜR DAS BEISPIEL</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/samplealerter/">HIER KLICKEN FÜR DAS BEISPIEL</a>
 
 <br/>
 <br/>
@@ -163,7 +165,7 @@ msg = {
 
 ## AutoResponder
 
-> 💾 Wann die gespeicherten Werte auf den Datenträger geschrieben werden, bestimmt die **Datei-Cache-Steuerung** des KNX-Gateways. Mit **Schreiben deaktivieren** bleiben sie nur im Speicher und gehen bei jedem Neustart von Node-RED verloren. Siehe den Tab **Datei-Cache-Steuerung** des KNX-Gateways.
+> 💾 Wann die gespeicherten Werte auf den Datenträger geschrieben werden, bestimmt das KNX-Gateway (Tab Erweitert, **Schreiben auf den Datenträger**). Mit **Schreiben deaktivieren** bleiben sie nur im Speicher und gehen bei jedem Neustart von Node-RED verloren.
 
  Dieser Knoten antwortet auf Leseanfragen aus dem KNX -Bus.
 
@@ -304,7 +306,7 @@ Ideal zum Signalisieren von Fehlern/Verbindungsproblemen (E-Mail, automatisches 
 
 <img src="https://raw.githubusercontent.com/Supergiovane/node-red-contrib-knx-ultimate/master/img/wiki/WatchDogEthernetKNXTPLevel.png" width="90%"><br/>
 
-#### Erweiterte Optionen
+#### Verbindungsprüfung
 
 | Property | Beschreibung |
 |--|--|
@@ -317,7 +319,7 @@ Der WatchDog gibt seine eigenen Busprüfungs- und Steuernachrichten immer aus. W
 
 **Bei WatchDog-eigenem Verbindungsproblem**
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/WatchDog-Configuration" target="_blank">Siehe hier.</a>
+<a href="https://www.maxsupervibe.com/de/docs/knx-ultimate/watchdog-configuration/" target="_blank">Siehe hier.</a>
 
 ```javascript
 
@@ -429,7 +431,7 @@ msg.connectGateway = true; return msg;
 
 #### Siehe auch
 
-[Sample WatchDog](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---WatchDog)
+[Sample WatchDog](https://www.maxsupervibe.com/docs/knx-ultimate/sample-watchdog/)
 
 <a id="knx-utility-help-globalcontext"></a>
 
@@ -498,20 +500,20 @@ global.set("KNXContextBanana_WRITE", toSend);
 
 #### Vollständiges Beispiel
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleGlobalContextNode" target="_blank"><i class="fa fa-info-circle"></i> Beispiel ansehen</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/sampleglobalcontextnode/" target="_blank"><i class="fa fa-info-circle"></i> Beispiel ansehen</a>
 
 <a id="knx-utility-help-logger"></a>
 
 ## Logger
 
-> 💾 Wann die Daten der XML-Datei von **Payload senden und in Datei speichern** auf den Datenträger geschrieben werden, bestimmt die **Datei-Cache-Steuerung** des KNX-Gateways. Mit **Schreiben deaktivieren** bleiben sie nur im Speicher und gehen bei jedem Neustart von Node-RED verloren. Siehe den Tab **Datei-Cache-Steuerung** des KNX-Gateways.
+> 💾 Wann die Daten der XML-Datei von **Payload senden und in Datei speichern** auf den Datenträger geschrieben werden, bestimmt das KNX-Gateway (Tab Erweitert, **Schreiben auf den Datenträger**). Mit **Schreiben deaktivieren** bleiben sie nur im Speicher und gehen bei jedem Neustart von Node-RED verloren.
 
 ### Logger
 
 Der Logger-Node zeichnet alle Telegramme auf und erzeugt eine ETS-Busmonitor-kompatible XML-Datei.
 
 Du kannst die Datei per File-Node speichern oder z. B. per FTP versenden. ETS kann sie für Diagnose oder Telegramm-Replay einlesen.
-Der Node kann zudem Telegramme pro Sekunde (oder in frei wählbaren Intervallen) zählen. <br/> <a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample" target="_blank">Beispiele hier.</a>
+Der Node kann zudem Telegramme pro Sekunde (oder in frei wählbaren Intervallen) zählen. <br/> <a href="https://www.maxsupervibe.com/de/docs/knx-ultimate/logger-sample/" target="_blank">Beispiele hier.</a>
 
 #### Einstellungen
 
@@ -619,7 +621,7 @@ msg.telegramcounteroutputnow = true; return msg;
 
 #### Siehe auch
 
-- [Sample Logger](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample)
+- [Sample Logger](https://www.maxsupervibe.com/de/docs/knx-ultimate/logger-sample/)
 
 <a id="knx-utility-help-staircase"></a>
 
@@ -765,7 +767,7 @@ return msg;
 
 ## Szenensteuerung
 
-> 💾 Wann die gespeicherten Szenen auf den Datenträger geschrieben werden, bestimmt die **Datei-Cache-Steuerung** des KNX-Gateways. Mit **Schreiben deaktivieren** bleiben sie nur im Speicher und gehen bei jedem Neustart von Node-RED verloren. Siehe den Tab **Datei-Cache-Steuerung** des KNX-Gateways.
+> 💾 Wann die gespeicherten Szenen auf den Datenträger geschrieben werden, bestimmt das KNX-Gateway (Tab Erweitert, **Schreiben auf den Datenträger**). Mit **Schreiben deaktivieren** bleiben sie nur im Speicher und gehen bei jedem Neustart von Node-RED verloren.
 
 ### Scene Controller
 
@@ -855,7 +857,7 @@ return msg;
 
 #### Siehe auch
 
-[Sample Scene Controller](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Sample-Scene-Node)
+[Sample Scene Controller](https://www.maxsupervibe.com/docs/knx-ultimate/sample-scene-node/)
 
 <a id="knx-utility-help-loadcontrol"></a>
 
@@ -917,7 +919,7 @@ msg = {
 
 ### Beispiel
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleLoadControl">HIER KLICKEN FÜR DAS BEISPIEL</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/sampleloadcontrol/">HIER KLICKEN FÜR DAS BEISPIEL</a>
 
 <a id="knx-utility-help-hatranslator"></a>
 

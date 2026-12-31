@@ -22,7 +22,7 @@ translation_key: "Getting-Started"
 
 4. 将一个 **Inject** 节点连接到 KNX Device，令 `msg.payload` 为布尔值 `true` 或 `false`。将 KNX Device 输出连接到 **Debug**，查看收到的报文。
 
-5. 确认地址后点击 **Deploy**。通过 Inject 发送命令。启用 **React to response**，以查看读取请求的响应。
+5. 确认地址后点击 **Deploy**。通过 Inject 发送命令。启用 **反馈组地址响应的事件**（“接收”选项卡），以查看读取请求的响应。
 
 ## 第一个流程，逐步操作
 
@@ -39,7 +39,7 @@ translation_key: "Getting-Started"
 
 ## 从总线读取数值
 
-启用 KNX Device 的手动按钮。操作依次为 **Toggle boolean**、**发送 KNX Read**（第二项）和 **写入自定义值**。选择 Read 后点击按钮即可读取已配置的地址。通用模式下无法使用此按钮读取操作。也可以从流程发送 `msg.readstatus = true`。
+启用 KNX Device 的手动按钮（“常规”选项卡）。操作依次为 **切换布尔值**、**发送 KNX Read**（第二项）和 **写入自定义值**。选择 Read 后点击按钮即可读取已配置的地址。通用模式下无法使用此按钮读取操作。也可以从流程发送 `msg.readstatus = true`。
 
 [KNX Device]({{ '/wiki/zh-CN-Device' | relative_url }}) · [KNX Gateway]({{ '/wiki/zh-CN-Gateway-configuration' | relative_url }}) · [示例]({{ '/wiki/zh-CN--SamplesHome' | relative_url }})
 

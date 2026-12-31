@@ -37,6 +37,8 @@ Home Assistant Translator hat einen Eingang und einen Ausgang und benötigt kein
 
 Ein Funktionswechsel im Editor zeigt zunächst eine Vorschau der Einstellungen. **Abbrechen** erhält die zuvor gespeicherte Konfiguration. Die Tabellenlinks führen zu Einstellungen und Beispielen der jeweiligen Funktion; die bisherigen Seiten bleiben als Referenz der Einzelknoten verfügbar.
 
+Die Einstellungen jeder Funktion sind in betitelte, immer sichtbare Abschnitte gegliedert. Die Schaltfläche **?** neben einer Option öffnet ihre Erklärung; bei der Laststeuerung hat jede Last ihren eigenen Rahmen.
+
 ## Upgrade auf Version 8
 
 Die alten separaten Knoten konvertiert die geführte Migration beim Upgrade auf Version 8. Die Konvertierung erhält IDs, Einstellungen und Verbindungen und lädt vor jeder Änderung eine Flow-Sicherung herunter.

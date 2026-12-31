@@ -37,6 +37,8 @@ Home Assistant Translator has one input and one output and does not require a KN
 
 Changing the function in the editor previews its settings. **Cancel** keeps the previously saved configuration. Use the links in the table for the function-specific settings and examples; those pages remain available as the dedicated-node reference.
 
+The settings of each function are grouped in titled sections, always visible. The **?** button next to an option opens its explanation; in Load Control every load has its own box.
+
 ## Upgrade to version 8
 
 The old separate nodes are converted by the guided migration when you upgrade to version 8. The conversion keeps IDs, settings and wires and downloads a flow backup before changing anything.

@@ -7,6 +7,8 @@
 
 确认后，在修改任何节点之前，浏览器会自动开始下载带有日期和时间的 JSON 备份，包含编辑器中所有当前流程，包括标签页、子流程、配置节点、分组和连线。文件使用 Node-RED 标准导出格式，可重新导入。与标准导出相同，节点声明的凭据不会包含在备份中。浏览器可能会询问文件保存位置。如果无法准备备份或启动下载，则不会转换任何节点。
 
+每个功能的设置都按带标题的分区排列，始终可见。选项旁的 **?** 按钮可打开其说明；在负载控制中，每个负载都有自己的框。
+
 <a id="knx-utility-help-alerter"></a>
 
 ## Alerter
@@ -153,7 +155,7 @@ msg = {
 
 ## 示例
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleAlerter">点击此处查看示例</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/samplealerter/">点击此处查看示例</a>
 
 <br/>
 <br/>
@@ -163,7 +165,7 @@ msg = {
 
 ## AutoResponder
 
-> 💾 已存储的值何时写入磁盘由 KNX 网关的**文件缓存控制**决定。选择**禁用写入**时，这些数据仅保存在内存中，每次重启 Node-RED 都会丢失。 参见 KNX 网关的**文件缓存控制**选项卡。
+> 💾 已存储的值何时写入磁盘由 KNX 网关决定（“高级”选项卡，**磁盘写入**）。选择**禁用写入**时，这些数据仅保存在内存中，每次重启 Node-RED 都会丢失。
 
 此节点将响应KNX总线的读取请求。
 
@@ -304,7 +306,7 @@ WatchDog 提供两级检测：
 
 <img src="https://raw.githubusercontent.com/Supergiovane/node-red-contrib-knx-ultimate/master/img/wiki/WatchDogEthernetKNXTPLevel.png" width="90%"><br/>
 
-#### 高级选项
+#### 连接检查
 
 | 属性 | 说明 |
 |--|--|
@@ -317,7 +319,7 @@ WatchDog 始终输出自身的总线检测和控制消息。启用 **监听 KNX-
 
 **WatchDog 自身连接问题**
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/WatchDog-Configuration" target="_blank">详见此处</a>
+<a href="https://www.maxsupervibe.com/zh-cn/docs/knx-ultimate/watchdog-configuration/" target="_blank">详见此处</a>
 
 ```javascript
 
@@ -429,7 +431,7 @@ msg.connectGateway = true; return msg;
 
 #### 参见
 
-[Sample WatchDog](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---WatchDog)
+[Sample WatchDog](https://www.maxsupervibe.com/docs/knx-ultimate/sample-watchdog/)
 
 <a id="knx-utility-help-globalcontext"></a>
 
@@ -499,20 +501,20 @@ global.set("KNXContextBanana_WRITE", toSend);
 
 #### 完整示例
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleGlobalContextNode" target="_blank"><i class="fa fa-info-circle"></i> 查看示例</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/sampleglobalcontextnode/" target="_blank"><i class="fa fa-info-circle"></i> 查看示例</a>
 
 <a id="knx-utility-help-logger"></a>
 
 ## 日志记录
 
-> 💾 **发送 payload 并保存到文件**的 XML 文件何时写入磁盘由 KNX 网关的**文件缓存控制**决定。选择**禁用写入**时，这些数据仅保存在内存中，每次重启 Node-RED 都会丢失。 参见 KNX 网关的**文件缓存控制**选项卡。
+> 💾 **发送 payload 并保存到文件**的 XML 文件何时写入磁盘由 KNX 网关决定（“高级”选项卡，**磁盘写入**）。选择**禁用写入**时，这些数据仅保存在内存中，每次重启 Node-RED 都会丢失。
 
 ### Logger（日志）
 
 Logger 节点会记录所有报文，并输出一份与 ETS Bus Monitor 兼容的 XML 文件。
 
 你可以用 file 节点将其保存到磁盘，或发送到 FTP 等。该文件可在 ETS 中用于诊断或回放报文。
-该节点还可统计报文数量（每秒或自定义间隔）。 <br/> <a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample" target="_blank">示例在此</a>
+该节点还可统计报文数量（每秒或自定义间隔）。 <br/> <a href="https://www.maxsupervibe.com/zh-cn/docs/knx-ultimate/logger-sample/" target="_blank">示例在此</a>
 
 #### 设置
 
@@ -620,7 +622,7 @@ msg.telegramcounteroutputnow = true; return msg;
 
 #### 参见
 
-- [Sample Logger](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample)
+- [Sample Logger](https://www.maxsupervibe.com/zh-cn/docs/knx-ultimate/logger-sample/)
 
 <a id="knx-utility-help-staircase"></a>
 
@@ -766,7 +768,7 @@ return msg;
 
 ## 场景控制
 
-> 💾 已保存的场景何时写入磁盘由 KNX 网关的**文件缓存控制**决定。选择**禁用写入**时，这些数据仅保存在内存中，每次重启 Node-RED 都会丢失。 参见 KNX 网关的**文件缓存控制**选项卡。
+> 💾 已保存的场景何时写入磁盘由 KNX 网关决定（“高级”选项卡，**磁盘写入**）。选择**禁用写入**时，这些数据仅保存在内存中，每次重启 Node-RED 都会丢失。
 
 ### Scene Controller（场景控制器）
 
@@ -856,7 +858,7 @@ return msg;
 
 #### 参见
 
-[Sample Scene Controller](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Sample-Scene-Node)
+[Sample Scene Controller](https://www.maxsupervibe.com/docs/knx-ultimate/sample-scene-node/)
 
 <a id="knx-utility-help-loadcontrol"></a>
 
@@ -923,7 +925,7 @@ msg = {
 
 ### 样本
 
-\<a href =" https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleLoadControl”>单击此处以获取示例</a>
+\<a href =" https://www.maxsupervibe.com/docs/knx-ultimate/sampleloadcontrol/”>单击此处以获取示例</a>
 
 <br/>
 

@@ -1,5 +1,11 @@
 {
   "knxUltimateWatchDog": {
+    "ui": {
+      "section_check": "连接检查",
+      "section_options": "选项",
+      "help_level": "<b>Ethernet</b> 仅检查 KNX/IP 接口。<b>Ethernet + KNX</b> 还检查总线线缆：节点向真实设备请求某个组地址的值并等待应答。",
+      "help_errors": "当同一网关的其他 KNX 节点出错时也发送消息。"
+    },
     "paletteLabel": "KNX 看门狗",
     "title": "看门狗",
     "properties": {

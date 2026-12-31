@@ -1,5 +1,15 @@
 {
     "knxUltimateSceneController": {
+        "ui": {
+            "section_commands": "场景命令",
+            "section_message": "输出消息",
+            "list_description": "每行是一个设备：组地址、数据类型、值和名称。使用 <code>1/1/1, 1/4/1</code> 时，第二个地址是状态，保存场景时读取。要暂停，请输入 <code>wait</code> 并以时间作为值，例如 <code>2000</code> 或 <code>12s</code>。",
+            "ph_ga": "1/1/1 或 wait",
+            "ph_value": "值",
+            "ph_name": "设备名称",
+            "help_recall": "当此地址收到触发值时，节点发送场景中的值。",
+            "help_save": "当此地址收到触发值时，节点将设备的当前值保存为新场景。"
+        },
         "paletteLabel": "KNX 场景控制器",
         "title": "KNX 场景节点",
         "properties": {
@@ -21,10 +31,10 @@
             "add":"点击添加, 就在场景中添加一个设备"
          },
          "advanced": {
-            "notify-DPT3007": "你选择了相对调光类型. 请 <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---Dimming'>点击这个连接参考案例</a> 并学习如何处理此类消息.",
-            "notify-DPT18001": "你选择了场景 DPT. 请 <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---Control-a-scene-actuator'>点击这个连接参考案例</a> 并学习如何处理此类消息.",
-            "notify-DPT232600": "你选择了 RGB DPT. 请 <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---RGB-Color'>点击这个连接参考案例</a> 并学习如何处理此类消息.",
-            "notify-DPT251600": "你选择了 RGBW DPT. 请 <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---RGBW-Color-plus-White'>点击这个连接参考案例</a> 并学习如何处理此类消息."           
+            "notify-DPT3007": "你选择了相对调光类型. 请 <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-dimming/'>点击这个连接参考案例</a> 并学习如何处理此类消息.",
+            "notify-DPT18001": "你选择了场景 DPT. 请 <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-control-a-scene-actuator/'>点击这个连接参考案例</a> 并学习如何处理此类消息.",
+            "notify-DPT232600": "你选择了 RGB DPT. 请 <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-rgb-color/'>点击这个连接参考案例</a> 并学习如何处理此类消息.",
+            "notify-DPT251600": "你选择了 RGBW DPT. 请 <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-rgbw-color-plus-white/'>点击这个连接参考案例</a> 并学习如何处理此类消息."           
         }
     }
 }

@@ -1,5 +1,12 @@
 {
   "knxUltimateAlerter": {
+    "ui": {
+      "section_cycle": "Cycle d'alerte",
+      "list_description": "Chaque ligne est un appareil : adresse de groupe (ou un nom, à utiliser avec les messages d'entrée), nom court et nom long.",
+      "ph_ga": "1/1/1 ou nom",
+      "ph_name": "Nom (14 caractères max.)",
+      "ph_long": "Nom long"
+    },
     "paletteLabel": "Alerter KNX",
     "title": "Nœud d'alerte",
     "properties": {

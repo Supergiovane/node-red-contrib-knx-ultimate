@@ -196,6 +196,7 @@ RED.nodes.registerType('knxUltimateLoadControl', {
     }
 
     toggleAutoFields()
+    window.KNXUltimateEditorUI?.bindChoice($('#knx-lc-mode-buttons'), $('#node-input-controlMode'))
   },
   oneditcancel: function () {
     if (this._knxUtilityProfileSession) this._knxUtilityProfileSession.active = false

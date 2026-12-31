@@ -37,6 +37,8 @@ Home Assistant Translator dispose d’une entrée et d’une sortie et ne néces
 
 Changer de fonction dans l’éditeur affiche un aperçu de ses paramètres. **Annuler** conserve la configuration précédemment enregistrée. Les liens du tableau ouvrent les paramètres et exemples propres à chaque fonction ; les pages de référence décrivent ces fonctions de KNX Utility.
 
+Les réglages de chaque fonction sont regroupés en sections avec un titre, toujours visibles. Le bouton **?** à côté d'une option ouvre son explication ; dans le contrôle des charges, chaque charge a son propre cadre.
+
 ## Passer à la version 8
 
 Les anciens nœuds séparés sont convertis par la migration guidée lors du passage à la version 8. La conversion conserve ID, réglages et connexions et télécharge une sauvegarde des flows avant toute modification.

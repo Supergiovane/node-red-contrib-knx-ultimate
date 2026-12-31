@@ -1,4 +1,6 @@
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/htmlUtils.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxEditorUI.js"></script>
+<link rel="stylesheet" href="resources/node-red-contrib-knx-ultimate/knxEditorUI.css">
 
 <script type="text/javascript">
     RED.nodes.registerType('knxUltimateViewer', {
@@ -115,41 +117,19 @@
 </script>
 
 <script type="text/html" data-template-name="knxUltimateViewer">
-  <div class="form-row" style="margin-bottom:10px;">
-    <span style="color:#ff0000"><i class="fa fa-youtube"></i></span>&nbsp;<a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E"><b>KNX-Ultimate video tutorials (YouTube playlist)</b></a>
-  </div>
-
-
-<div class="form-row">
-    <b><span data-i18n="knxUltimateViewer.title"></span></b>
-    <br />
-    <label for="node-input-server">
-        <img
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAKnRFWHRDcmVhdGlvbiBUaW1lAEZyIDYgQXVnIDIwMTAgMjE6NTI6MTkgKzAxMDD84aS8AAAAB3RJTUUH3gYYCicNV+4WIQAAAAlwSFlzAAALEgAACxIB0t1+/AAAAARnQU1BAACxjwv8YQUAAACUSURBVHjaY2CgFZg5c+Z/ZEyWAZ8+f/6/ZsWs/xoamqMGkGrA6Wla/1+fVARjEBuGsSoGmY4eZSCNL59d/g8DIDbIAHR14OgFGQByKjIGKX5+6/T///8gGMQGiV1+/B0Fg70GIkD+RMYgxf/O5/7//2MSmAZhkBi6OrgB6Bg5DGB4ajr3f2xqsYYLSDE2THJUDg0AAAqyDVd4tp4YAAAAAElFTkSuQmCC"></img>
-        <span data-i18n="knxUltimateViewer.advanced.node-input-server"></span>
-    </label>
-    <input type="text" id="node-input-server" />
-</div>
-<div class="form-tips" id="knx-viewer-file-cache-tip" style="display:none;"></div>
-
-<div class="form-row">
-    <label for="node-input-name">
-        <i class="fa fa-tag"></i>
-        <span data-i18n="knxUltimateViewer.node-input-name"></span>
-    </label>
-    <input type="text" id="node-input-name" data-i18n="[placeholder]knxUltimateViewer.node-input-name" style="flex:1 1 240px; min-width:240px; max-width:240px;" />
-</div>
-
-<div class="form-row">
-    <label><i class="fa fa-external-link"></i> <span data-i18n="knxUltimateViewer.web-monitor"></span></label>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="red-ui-button" id="knx-viewer-open-web-page" data-i18n="[title]knxUltimateViewer.open-monitor-tooltip">
-            <i class="fa fa-list-alt"></i> <span data-i18n="knxUltimateViewer.open-monitor"></span>
-        </button>
+<div class="knx-ui">
+    <div class="knx-video"><i class="fa fa-youtube-play knx-youtube"></i> <a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E">KNX-Ultimate video tutorials (YouTube playlist)</a></div>
+    <div class="form-row knx-gateway-row">
+        <label for="node-input-server"><i class="fa fa-server"></i> <span data-i18n="knxUltimateViewer.advanced.node-input-server"></span></label>
+        <input type="text" id="node-input-server">
     </div>
+    <div class="form-tips knx-note" id="knx-viewer-file-cache-tip" style="display:none"></div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="knxUltimateViewer.node-input-name"></span></label>
+        <input type="text" id="node-input-name" data-i18n="[placeholder]knxUltimateViewer.node-input-name">
+    </div>
+    <h4><span data-i18n="knxUltimateViewer.web-monitor"></span></h4>
+    <p class="knx-description" data-i18n="knxUltimateViewer.monitor-description"></p>
+    <button type="button" class="red-ui-button" id="knx-viewer-open-web-page" data-i18n="[title]knxUltimateViewer.open-monitor-tooltip"><i class="fa fa-list-alt"></i> <span data-i18n="knxUltimateViewer.open-monitor"></span></button>
 </div>
-<div class="form-tips" data-i18n="knxUltimateViewer.monitor-description"></div>
-
-
-
 </script>

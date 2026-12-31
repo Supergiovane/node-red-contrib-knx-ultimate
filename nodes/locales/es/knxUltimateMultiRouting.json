@@ -1,25 +1,33 @@
 {
   "knxUltimateMultiRouting": {
+    "ui": {
+      "section_loops": "Opciones de enrutamiento",
+      "help_mode": "<b>Gateway</b>: el nodo recibe y envía los telegramas de una pasarela KNX. <b>Servidor</b>: el nodo es en sí una interfaz KNX/IP a la que se conectan otros programas.",
+      "help_drop": "Evita que un telegrama dé vueltas en círculo cuando conectas varias pasarelas entre sí.",
+      "help_respect": "Cada telegrama KNX tiene un contador de los routers que aún puede atravesar. Con 0 no se reenvía.",
+      "help_decrement": "El nodo reduce el contador en uno, como hace un router KNX. Cuando llega a 0, el telegrama se descarta.",
+      "help_advertise": "La dirección IP que los clientes deben usar para enviar datos a este servidor. Rellénala si un cliente está conectado pero no llegan telegramas, por ejemplo con Docker, una máquina virtual o varias tarjetas de red."
+    },
     "title": "KNX Multi Routing",
     "properties": {
-      "mode": "Mode",
-      "modeGateway": "Gateway / Routing",
-      "modeServer": "Server KNX/IP",
+      "mode": "Modo",
+      "modeGateway": "Pasarela / Enrutamiento",
+      "modeServer": "Servidor KNX/IP",
       "server": "Gateway",
       "name": "Name",
-      "outputtopic": "Output topic",
-      "dropIfSameGateway": "Drop messages already tagged for this gateway",
-      "respectRoutingCounter": "Respect routing counter (drop if 0)",
-      "decrementRoutingCounter": "Decrement routing counter when routing",
-      "tunnelTitle": "KNX/IP Server",
-      "tunnelListenHost": "Listen host",
-      "tunnelListenPort": "Listen port",
-      "tunnelAdvertiseHost": "Advertise host",
-      "tunnelAdvertiseHostPlaceholder": "(optional) Host/IP to advertise to clients",
-      "tunnelAssignedIndividualAddress": "Assigned individual address",
-      "tunnelGatewayId": "Gateway id (tag)",
-      "tunnelGatewayIdPlaceholder": "(auto) Used as knxMultiRouting.gateway.id",
-      "tunnelMaxSessions": "Max sessions"
+      "outputtopic": "Topic de salida",
+      "dropIfSameGateway": "Descartar los mensajes ya marcados para esta pasarela",
+      "respectRoutingCounter": "Respetar el contador de enrutamiento (descartar si es 0)",
+      "decrementRoutingCounter": "Reducir el contador de enrutamiento al reenviar",
+      "tunnelTitle": "Servidor KNX/IP",
+      "tunnelListenHost": "Dirección de escucha",
+      "tunnelListenPort": "Puerto de escucha",
+      "tunnelAdvertiseHost": "Dirección anunciada",
+      "tunnelAdvertiseHostPlaceholder": "(opcional) Host/IP que se anuncia a los clientes",
+      "tunnelAssignedIndividualAddress": "Dirección individual asignada",
+      "tunnelGatewayId": "ID de la pasarela (tag)",
+      "tunnelGatewayIdPlaceholder": "(auto) Se usa como knxMultiRouting.gateway.id",
+      "tunnelMaxSessions": "Sesiones máx."
     },
     "outputs": {
       "raw": "RAW telegrams"

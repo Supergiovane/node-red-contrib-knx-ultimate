@@ -41,7 +41,7 @@ RED.nodes.registerType('knxUltimateAlerter', {
     function resizeRule (rule) {
 
     }
-    $('#node-input-rule-container').css('min-height', '350px').css('min-width', '450px').editableList({
+    $('#node-input-rule-container').css('min-height', '180px').editableList({
       addItem: function (container, i, opt) { // row, index, data
         // opt.r is: { topic: rowRuleTopic, devicename: rowRuleDeviceName, longdevicename: rowRuleLongDeviceName}
 
@@ -55,11 +55,9 @@ RED.nodes.registerType('knxUltimateAlerter', {
         })
         const row = $('<div class="form-row"/>').appendTo(container)
 
-        const oTopicField = $('<input/>', { class: 'rowRuleTopic', type: 'text', placeholder: 'GA or devicename', style: 'width:20%; margin-left: 5px; text-align: left;' }).appendTo(row)
-        const finalspan = $('<span/>', { style: '' }).appendTo(row)
-        finalspan.append(' <span class="node-input-rule-index"></span> ')
-        const orowRuleDeviceName = $('<input/>', { maxlength: '14', class: 'rowRuleDeviceName', type: 'text', style: 'width:30%; margin-left: 0px; text-align: left;font-style: italic;', placeholder: 'Name (max 14 chars)' }).appendTo(row)
-        const orowRuleLongDeviceName = $('<input/>', { class: 'rowRuleLongDeviceName', type: 'text', style: 'width:45%; margin-left: 0px; text-align: left;', placeholder: 'Long name' }).appendTo(row)
+        const oTopicField = $('<input/>', { class: 'rowRuleTopic', type: 'text', placeholder: node._('knxUltimateAlerter.ui.ph_ga') }).appendTo(row)
+        const orowRuleDeviceName = $('<input/>', { maxlength: '14', class: 'rowRuleDeviceName', type: 'text', placeholder: node._('knxUltimateAlerter.ui.ph_name') }).appendTo(row)
+        const orowRuleLongDeviceName = $('<input/>', { class: 'rowRuleLongDeviceName knx-long', type: 'text', placeholder: node._('knxUltimateAlerter.ui.ph_long') }).appendTo(row)
 
         oTopicField.on('change', function () {
           resizeRule(container)

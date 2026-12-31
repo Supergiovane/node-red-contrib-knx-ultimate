@@ -24,6 +24,8 @@ El nodo tiene un selector **Modo**:
 ## Modo MQTT / Home Assistant
 Requisitos: un broker MQTT accesible tanto por Node-RED como por Home Assistant, con la integración MQTT activada en HA. Todas las entidades se agrupan bajo un único dispositivo HA con el nombre del nodo.
 
+En este modo, los ajustes están en tres pestañas: **MQTT** (broker y entidades), **Direcciones de grupo** y **Persianas y termostatos**.
+
 | Campo | Propósito |
 | -- | -- |
 | **Conexión al bus KNX** | *Autónomo* (predeterminado): el nodo habla directamente con la pasarela KNX y no muestra pines de entrada/salida. *Mensajes de flujo*: el nodo expone un pin de entrada y uno de salida — conecta la salida de un nodo KNXUltimate en modo **Universal** al pin de entrada (bus KNX → MQTT) y el pin de salida a la entrada de otro nodo KNXUltimate en modo **Universal** (MQTT → bus KNX). |

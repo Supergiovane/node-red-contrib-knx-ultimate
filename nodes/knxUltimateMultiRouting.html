@@ -1,4 +1,6 @@
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/htmlUtils.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxEditorUI.js"></script>
+<link rel="stylesheet" href="resources/node-red-contrib-knx-ultimate/knxEditorUI.css">
 
 <script type="text/javascript">
     RED.nodes.registerType('knxUltimateMultiRouting', {
@@ -44,6 +46,8 @@
             };
             $("#node-input-mode").on("change", toggleMode);
             toggleMode();
+            window.KNXUltimateEditorUI.bindChoice($("#knxmr-mode-buttons"), $("#node-input-mode"));
+            window.KNXUltimateEditorUI.init($(".knx-ui"), key => this._('knxUltimateMultiRouting.' + key));
         },
         oneditsave: function () {
             try { RED.sidebar.show("info"); } catch (error) { }
@@ -55,77 +59,69 @@
 </script>
 
 <script type="text/html" data-template-name="knxUltimateMultiRouting">
-  <div class="form-row" style="margin-bottom:10px;">
-    <span style="color:#ff0000"><i class="fa fa-youtube"></i></span>&nbsp;<a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E"><b>KNX-Ultimate video tutorials (YouTube playlist)</b></a>
-  </div>
-    <div class="form-row">
-        <b><span data-i18n="knxUltimateMultiRouting.title"></span></b>&nbsp&nbsp<span style="color:red" &nbsp &nbsp<i class="fa fa-youtube"></i></span>&nbsp<a
-            target="_blank" href="https://youtu.be/fGT6BrkTkiM"><u><span data-i18n="common.youtube_sample"></span></u></a>
-        <br/><br/>
-        <label for="node-input-mode"><i class="fa fa-sliders"></i> <span data-i18n="knxUltimateMultiRouting.properties.mode"></span></label>
-        <select id="node-input-mode">
+<div class="knx-ui">
+    <div class="knx-video"><i class="fa fa-youtube-play knx-youtube"></i> <a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E">KNX-Ultimate video tutorials (YouTube playlist)</a> &nbsp; <a target="_blank" href="https://youtu.be/fGT6BrkTkiM"><span data-i18n="common.youtube_sample"></span></a></div>
+    <div class="form-row" data-help="ui.help_mode">
+        <label><i class="fa fa-sliders"></i> <span data-i18n="knxUltimateMultiRouting.properties.mode"></span></label>
+        <span class="knx-yes-no knx-choice" id="knxmr-mode-buttons" role="group"><button type="button" value="gateway"><span data-i18n="knxUltimateMultiRouting.properties.modeGateway"></span></button><button type="button" value="server"><span data-i18n="knxUltimateMultiRouting.properties.modeServer"></span></button></span>
+        <select id="node-input-mode" style="display:none">
             <option value="gateway" data-i18n="knxUltimateMultiRouting.properties.modeGateway"></option>
             <option value="server" data-i18n="knxUltimateMultiRouting.properties.modeServer"></option>
         </select>
     </div>
-
-    <div class="form-row knxmr-row-gateway">
-        <label for="node-input-server"><i class="fa fa-tag"></i> <span data-i18n="knxUltimateMultiRouting.properties.server"></span></label>
-        <input type="text" id="node-input-server">
+    <div class="knxmr-row-gateway">
+        <div class="form-row knx-gateway-row">
+            <label for="node-input-server"><i class="fa fa-server"></i> <span data-i18n="knxUltimateMultiRouting.properties.server"></span></label>
+            <input type="text" id="node-input-server">
+        </div>
     </div>
-
     <div class="form-row">
         <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="knxUltimateMultiRouting.properties.name"></span></label>
-        <input type="text" id="node-input-name" data-i18n="[placeholder]knxUltimateMultiRouting.properties.name" style="flex:1 1 240px; min-width:240px; max-width:240px;">
+        <input type="text" id="node-input-name" data-i18n="[placeholder]knxUltimateMultiRouting.properties.name">
     </div>
-
     <div class="form-row">
         <label for="node-input-outputtopic"><i class="fa fa-tasks"></i> <span data-i18n="knxUltimateMultiRouting.properties.outputtopic"></span></label>
         <input type="text" id="node-input-outputtopic" data-i18n="[placeholder]knxUltimateMultiRouting.properties.outputtopic">
     </div>
-
-    <div class="form-row">
-        <input type="checkbox" id="node-input-dropIfSameGateway" style="display:inline-block; width:auto; vertical-align:top;">
-        <label style="width:auto" for="node-input-dropIfSameGateway">&nbsp;&nbsp;<span data-i18n="knxUltimateMultiRouting.properties.dropIfSameGateway"></span></label>
+    <div class="knxmr-row-tunnel">
+        <h4><span data-i18n="knxUltimateMultiRouting.properties.tunnelTitle"></span></h4>
+        <div class="form-row">
+            <label for="node-input-tunnelListenHost"><i class="fa fa-globe"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelListenHost"></span></label>
+            <input type="text" id="node-input-tunnelListenHost" class="knx-medium" placeholder="0.0.0.0">
+        </div>
+        <div class="form-row">
+            <label for="node-input-tunnelListenPort"><i class="fa fa-plug"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelListenPort"></span></label>
+            <input type="text" id="node-input-tunnelListenPort" class="knx-short" placeholder="3671">
+        </div>
+        <div class="form-row" data-help="ui.help_advertise">
+            <label for="node-input-tunnelAdvertiseHost"><i class="fa fa-bullhorn"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelAdvertiseHost"></span></label>
+            <input type="text" id="node-input-tunnelAdvertiseHost" data-i18n="[placeholder]knxUltimateMultiRouting.properties.tunnelAdvertiseHostPlaceholder">
+        </div>
+        <div class="form-row">
+            <label for="node-input-tunnelAssignedIndividualAddress"><i class="fa fa-id-card-o"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelAssignedIndividualAddress"></span></label>
+            <input type="text" id="node-input-tunnelAssignedIndividualAddress" class="knx-medium" placeholder="15.15.255">
+        </div>
+        <div class="form-row">
+            <label for="node-input-tunnelGatewayId"><i class="fa fa-tag"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelGatewayId"></span></label>
+            <input type="text" id="node-input-tunnelGatewayId" data-i18n="[placeholder]knxUltimateMultiRouting.properties.tunnelGatewayIdPlaceholder">
+        </div>
+        <div class="form-row">
+            <label for="node-input-tunnelMaxSessions"><i class="fa fa-users"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelMaxSessions"></span></label>
+            <input type="text" id="node-input-tunnelMaxSessions" class="knx-short" placeholder="1">
+        </div>
     </div>
-
-    <div class="form-row">
-        <input type="checkbox" id="node-input-respectRoutingCounter" style="display:inline-block; width:auto; vertical-align:top;">
-        <label style="width:auto" for="node-input-respectRoutingCounter">&nbsp;&nbsp;<span data-i18n="knxUltimateMultiRouting.properties.respectRoutingCounter"></span></label>
+    <h4><span data-i18n="knxUltimateMultiRouting.ui.section_loops"></span></h4>
+    <div class="form-row form-row-checkbox" data-help="ui.help_drop">
+        <input type="checkbox" id="node-input-dropIfSameGateway">
+        <label for="node-input-dropIfSameGateway"><span data-i18n="knxUltimateMultiRouting.properties.dropIfSameGateway"></span></label>
     </div>
-
-    <div class="form-row">
-        <input type="checkbox" id="node-input-decrementRoutingCounter" style="display:inline-block; width:auto; vertical-align:top;">
-        <label style="width:auto" for="node-input-decrementRoutingCounter">&nbsp;&nbsp;<span data-i18n="knxUltimateMultiRouting.properties.decrementRoutingCounter"></span></label>
+    <div class="form-row form-row-checkbox" data-help="ui.help_respect">
+        <input type="checkbox" id="node-input-respectRoutingCounter">
+        <label for="node-input-respectRoutingCounter"><span data-i18n="knxUltimateMultiRouting.properties.respectRoutingCounter"></span></label>
     </div>
-
-    <div class="form-row knxmr-row-tunnel">
-        <hr/>
-        <b><span data-i18n="knxUltimateMultiRouting.properties.tunnelTitle"></span></b>
+    <div class="form-row form-row-checkbox" data-help="ui.help_decrement">
+        <input type="checkbox" id="node-input-decrementRoutingCounter">
+        <label for="node-input-decrementRoutingCounter"><span data-i18n="knxUltimateMultiRouting.properties.decrementRoutingCounter"></span></label>
     </div>
-
-    <div class="form-row knxmr-row-tunnel">
-        <label for="node-input-tunnelListenHost"><i class="fa fa-globe"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelListenHost"></span></label>
-        <input type="text" id="node-input-tunnelListenHost" placeholder="0.0.0.0">
-    </div>
-    <div class="form-row knxmr-row-tunnel">
-        <label for="node-input-tunnelListenPort"><i class="fa fa-plug"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelListenPort"></span></label>
-        <input type="text" id="node-input-tunnelListenPort" placeholder="3671">
-    </div>
-    <div class="form-row knxmr-row-tunnel">
-        <label for="node-input-tunnelAdvertiseHost"><i class="fa fa-bullhorn"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelAdvertiseHost"></span></label>
-        <input type="text" id="node-input-tunnelAdvertiseHost" data-i18n="[placeholder]knxUltimateMultiRouting.properties.tunnelAdvertiseHostPlaceholder">
-    </div>
-    <div class="form-row knxmr-row-tunnel">
-        <label for="node-input-tunnelAssignedIndividualAddress"><i class="fa fa-id-card-o"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelAssignedIndividualAddress"></span></label>
-        <input type="text" id="node-input-tunnelAssignedIndividualAddress" placeholder="15.15.255">
-    </div>
-    <div class="form-row knxmr-row-tunnel">
-        <label for="node-input-tunnelGatewayId"><i class="fa fa-tag"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelGatewayId"></span></label>
-        <input type="text" id="node-input-tunnelGatewayId" data-i18n="[placeholder]knxUltimateMultiRouting.properties.tunnelGatewayIdPlaceholder">
-    </div>
-    <div class="form-row knxmr-row-tunnel">
-        <label for="node-input-tunnelMaxSessions"><i class="fa fa-users"></i> <span data-i18n="knxUltimateMultiRouting.properties.tunnelMaxSessions"></span></label>
-        <input type="text" id="node-input-tunnelMaxSessions" placeholder="1">
-    </div>
+</div>
 </script>

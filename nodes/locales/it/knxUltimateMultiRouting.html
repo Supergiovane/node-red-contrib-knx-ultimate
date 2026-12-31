@@ -4,6 +4,8 @@ Questo nodo serve per **collegare tra loro più gateway KNX Ultimate** (più `kn
 In output emette un oggetto con le informazioni **RAW** del telegramma (APDU + cEMI hex + indirizzi) per ogni telegramma ricevuto dal BUS KNX del gateway selezionato.
 In input può ricevere gli stessi oggetti RAW e inoltrarli sul BUS KNX del gateway selezionato.
 
+Nell'editor, due pulsanti scelgono la **Modalità**: **Gateway / Routing** oppure **Server KNX/IP**. Si vedono solo le opzioni della modalità scelta.
+
 ## Modalità Server KNX/IP
 Imposta **Modalità** su **Server KNX/IP** per avviare un server KNXnet/IP tunneling (UDP). I telegrammi ricevuti dai client vengono emessi nello stesso formato RAW usato dal MultiRouting.
 Il nodo accetta anche in input gli oggetti RAW e li inietta verso i client tunneling connessi.

@@ -6,6 +6,19 @@
 
 # CHANGELOG
 
+**Version 8.7.0** - January 2027
+
+- Gateway: new, clearer configuration window, with four tabs: **Connection**, **ETS addresses**, **Nodes and status**, **Advanced**. A line under the name sums up the main choices. The saved options are the same: nothing to change in the existing gateways.
+- Gateway: **KNX Secure** is now a Yes/No choice. Before, opening the secure tab and then pressing Cancel still changed the gateway.
+- Gateway: the long explanations open with the **?** button next to each option, and the date and time format of the node status has a preview.
+- Gateway: the tunnel user password is hidden while typing; a button shows it.
+- All the nodes: the new look of the gateway is now in every KNX Ultimate node (Device, Viewer, Multi Routing, Router Filter, IoT Bridge and the eleven functions of KNX Utility). The options are in titled sections, the explanations open with the **?** button. The saved options are the same: nothing to change in the existing flows.
+- KNX Device: the options are in four tabs: **Send**, **Receive**, **General**, **KNX Function**. Fixed: opening some nodes (Universal mode without a datapoint, raw datapoints) and then pressing Cancel still changed them.
+- IoT Bridge: in the Home Assistant mode the options are in three tabs, and a button shows the MQTT password.
+- Load Control: every load has its own box.
+- Translations: many texts of the editors that were still in English, or badly translated, are now correct in German, French, Spanish and Chinese.
+- Docs: the pages of the gateway and of all these nodes follow the new windows, in six languages. The links in the help open the [documentation on maxsupervibe.com](https://www.maxsupervibe.com/docs/knx-ultimate/).
+
 **Version 8.6.0** - December 2026
 
 - Gateway: added the import of the ETS project (**.knxproj**), next to the CSV and ESF lists. The file is read by the browser and is not uploaded anywhere. Projects protected by a password are supported too: the editor asks for it, and does not save it.

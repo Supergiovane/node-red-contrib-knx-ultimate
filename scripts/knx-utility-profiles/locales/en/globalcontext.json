@@ -1,5 +1,9 @@
 {
   "knxUltimateGlobalContext": {
+    "ui": {
+      "help_expose": "Two variables are created: the name with _READ holds the values of the group addresses, the name with _WRITE sends them to the bus. If you do not have to write to the bus, choose Read Only.",
+      "help_interval": "How often the node looks at the _WRITE variable and sends its content to the bus."
+    },
     "paletteLabel": "KNX Global Context",
     "title": "KNX Global Context",
     "node-input-name": "Variable Name (no spaces, only chars [a-z])",

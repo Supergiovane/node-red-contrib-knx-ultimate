@@ -1,20 +1,31 @@
 {
     "knxUltimateLoadControl": {
+        "ui": {
+            "section_consumption": "Gesamtverbrauch",
+            "section_loads": "Lasten",
+            "loads_description": "Bei Überschreitung des Limits werden die Lasten in dieser Reihenfolge ausgeschaltet, von der ersten bis zur letzten.",
+            "command": "Befehl",
+            "ph_name": "Name",
+            "help_mode": "<b>Automatisch</b>: Der Knoten vergleicht den Verbrauch mit dem Limit und schaltet die Lasten selbst. <b>Manuell</b>: Die Lasten ändern sich nur, wenn eine Nachricht mit <code>msg.shedding</code> ankommt.",
+            "help_monitor": "Die Gruppenadresse mit dem Gesamtverbrauch des Gebäudes in Watt.",
+            "help_limit": "Der höchste Verbrauch, den der Zähler zulässt. Darüber beginnt der Knoten, Lasten auszuschalten.",
+            "help_inuse": "Optional: die Gruppenadresse mit dem Verbrauch dieser Last. Ist die Last nicht in Betrieb, schaltet der Knoten gleichzeitig auch die nächste aus."
+        },
         "paletteLabel": "KNX Laststeuerung",
-        "title": "Load control",
-        "primoaldistacco": "(this is the first to be switched off)",
+        "title": "Laststeuerung",
+        "primoaldistacco": "(wird als erste ausgeschaltet)",
         "properties": {
             "node-input-server": "Gateway",
             "node-input-name": "Name",
             "node-input-controlMode": "Modus",
             "node-input-dpt": "DPT",
             "node-input-topic": "Monitor W",
-            "node-input-controlGA": "Load",
-            "node-input-monitorGA": "In use",
+            "node-input-controlGA": "Last",
+            "node-input-monitorGA": "In Betrieb",
             "node-input-wattLimit": "Limit W",
             "node-input-sheddingCheckInterval": "Ausschaltverzögerung (s)",
             "node-input-sheddingRestoreDelay": "Einschaltverzögerung (s)",
-            "node-input-autoRestore": "Automatic recovery"
+            "node-input-autoRestore": "Automatische Wiedereinschaltung"
         },
         "selectlists": {
             "controlModeAuto": "Automatisch (intern)",

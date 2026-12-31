@@ -13,52 +13,58 @@ This node lets you control a KNX Group Address, this is the most used node.
 
 **Configuration**
 
-|Property|Description|
-|--|--|
-| Gateway | Select the KNX gateway to be used |
-| GA Type dropdown list | The group address type. **3-Levels** is the default, where you can type the _3 level group address_ or the _group address name_ (if you've upload the ETS file), or **Global**, for reading the GA at startup from a global variable, or **Flow** that do the same as the _Global_, but at flow level. Select **$Env variable** to read the group address from an environment variable. Select **Universal mode (listen to all Group Addresses)** to react to ALL group addresses.|
-| Group Addr. | The KNX Group Address you want to control. If you've imported the ETS group addresses file, clicking or focusing this field opens the complete list, even when a GA is already selected; typing filters the entries. You can leave it empty if you wish set it with _msg.setConfig_ input message. |
-| Datapoint | The datapoint belonging to your node.|
-
-### Manual command button
-
-The editor can expose a per-node button that manually issues a KNX command without wiring an inject node.
+At the top are the gateway, the group address, the datapoint and the name. The other options are in four tabs: **Send**, **Receive**, **General** and **KNX Function**. The **?** button next to an option opens its explanation.
 
 |Property|Description|
 |--|--|
-| Show manual button | When enabled the small button appears on the node tile both in the palette and in the flow editor. |
+| Gateway | The KNX gateway to use. |
+| Group Addr. | **3-Levels**: write the address or its name, or choose it from the ETS list. **Flow**, **Global** and **$Env**: write the name of the variable that holds the address; it is read at startup. **Universal mode**: the node works with all the group addresses. If the ETS addresses are in the gateway, clicking the field opens the list: type to filter it by address, name or device. You can also leave the field empty and set it with `msg.setConfig`. |
+| Datapoint | The datapoint of the group address. **Details** shows how to write its values. |
+| Node Name | The name shown in the flow. |
+
+## Send tab
+
+|Property|Description|
+|--|--|
+| Telegram type | The telegram sent when a message arrives at the input. To control a device you need Write. |
+| RBE filter | Report by change: the node sends to the bus only a value that differs from the last one. Turn it off to send equal values too. When it is on, "rbe" is added to the name of the node. |
+| Periodically send the stored value to KNX (cyclic write) | Sends the last value of the node again at every interval, even if it has not changed and the RBE filter is on. |
+| Interval (seconds) | Seconds between a periodic send and the next one. |
+
+## Receive tab
+
+|Property|Description|
+|--|--|
+| Read status on start | Reads the value when Node-RED starts and at every reconnection of the gateway: from the KNX bus, from the file with the last known values, or from the file and then from the bus. |
+| RBE filter | As above, for the messages the node sends to the flow: only when the value changes. |
+| React to write telegrams | Sends a message to the flow at every _write_ telegram. Usually it stays on. |
+| React to response telegrams | A response is the answer of a device to a read request, for example to the status reading on start. |
+| React to read telegrams | Another device asks for the value of this address. Enable it if Node-RED must answer with a value of its own. |
+| Auto send node value as response to the BUS | With the read telegrams on: Node-RED answers the read request with the value of the node. |
+| If value is undefined, send | The answer to send while the node does not have a value yet, for example 0 for false. |
+| Multiply | Multiplies or divides the received number. |
+| Decimals | Rounds the number. |
+| Negatives | Replaces a negative number with zero, or removes its minus sign. |
+
+> 💾 When the group address values used by **Read status on start** (read from file) are written to disk depends on the KNX gateway (Advanced tab, **Writing to disk**). With **Disable writing** they are kept in memory only, and are lost at every restart of Node-RED. See [Gateway configuration]({{ '/wiki/Gateway-configuration' | relative_url }}).
+
+## General tab
+
+|Property|Description|
+|--|--|
+| Topic | The topic of the output message. If empty, it is the group address. |
+| Input msg passthrough | Also sends the message received at the input to the output, as it is or inside `msg.inputmessage`. |
+
+### Manual button
+
+|Property|Description|
+|--|--|
+| Show manual command button in editor | Shows a button on the node in the flow, to send a command by hand without an Inject node. In universal mode the button is not shown. |
 | Button action | Choose what happens when you click the button. **Send KNX Read** issues a standard read telegram. **Toggle boolean** is available for datapoint type 1.x and alternates between _true_ and _false_ each time you click the button. **Write custom value** sends the value you provide (the value must be compatible with the configured datapoint). |
 | Initial toggle state | (Boolean datapoints only) Sets the starting value used by the toggle action. The state automatically keeps in sync with telegrams that the node receives from KNX. |
 | Custom value | The payload used by the custom value mode. You can enter any JSON literal: for example `42`, `true`, `"text"` or `{ "red": 255, "green": 0 }`. |
 
-The button is only displayed when the option is enabled. If the node works in universal mode the read action is disabled because the target group address would be unknown.
-
-## TAB Advanced options
-
-|Property|Description|
-|--|--|
-|| **General properties** |
-| Node name | Self explaining. |
-| Topic | The msg output topic. Leave it blank to have it set to your Group Address. |
-| Passthrough | If set, you can pass the input mgs to the output msg. |
-|| **From node's INPUT PIN to KNX BUS** |
-| Telegram type | _write_ to send write telegram (usually, you want that), otherwise you can choose the telegram's type to react to. |
-| RBE filter | _Report by change_ filter. If set, only the msg input (from the Flow) having different values each time, will be sent to the KNX bus. If you intend to send everytime the same value, turn it off. If enabled, "rbe" indication will be added to node's name.|
-| Periodic send stored value | When enabled, the node sends the last stored value to the KNX bus at the given interval (as a _write_ telegram). This bypasses output RBE on purpose. |
-| Periodic send interval | Interval in seconds for the periodic send. |
-|| **From KNX BUS to node's ouput PIN** |
-| Read status on start | Read group address status, every time Node-Red starts and at every reconnection to the KNX Gateway. The node stores all group address values to a file, so you can choose wether to read from file or from the KNX bus. |
-| RBE filter | _Report by change_ filter. If set, only the msg output (to KNX bus) having different values each time, will be sent to the msg output's flow. If you intend to send everytime the same value, leave it off. If enabled, "rbe" indication will be added to node's name. |
-| React to write telegrams | The node will react (will send a msg to the flow) each time it receives a _write_ telegram from the KNX bus. Usually, you want that. |
-| React to response telegrams | The node will react (will send a msg to the flow) each time it receives a _response_ telegram from the KNX bus. Usually, you want that for particular scenarios. |
-| React to read telegrams | The node will react (will send a msg to the flow) each time it receives a _read_ telegram from the KNX bus. Usually, you want that if you're want to send a custom value to the KNX BUS. |
-| Multiply | Multiplies or divides the payload value. Works only if the value is a number. |
-| Decimals | Round or handle decimals in any way. Works only if the value is a number. |
-| Negatives | Handles the negative values. Works only if the value is a number. |
-
-> 💾 When the group address values used by **Read status on start** (read from file) are written to disk depends on the **File Cache Control** of the KNX gateway. With **Disable writing** they are kept in memory only, and are lost at every restart of Node-RED. See [Gateway configuration]({{ '/wiki/Gateway-configuration' | relative_url }}).
-
-## TAB KNX Function
+## KNX Function tab
 
 You can use Javascript to modify the behaviour of the input msg coming from the flow and the output telegram sent to the KNX bus.\
 The embedded code editor provides useful objects and functions to retrieve the value of all group addresses, both with the imported ETS file and without (specifying the datapoint).\
@@ -67,8 +73,8 @@ If enabled, "f(x)" indication will be added to node's name.
 
 |Property|Description|
 |--|--|
-| Search GA | It's a helper only avaiable if the ETS file has been imported. Start typing and select the group address you wish to add to the code. Then copy the full field and paste it into the getGAValue function. 
- **getGAValue('0/0/1 table nord lamp')** |
+| Search GA | Only with the ETS addresses in the gateway. Search the group address, then press **Insert in the code**: it is added to the code, ready for `getGAValue`, for example `getGAValue('0/0/1 table nord lamp')`. |
+| Select a snippet to be inserted | Ready-made examples to insert in the code. |
 
 ### List of common object and functions you can use in the code
 
@@ -138,11 +144,9 @@ if (msg.payload === false && otherGA === false){
 }
 ```
 
-## TAB Payload sample
+## Payload sample
 
-|Property|Description|
-|--|--|
-| Sample | This will give it a hint on what to write in an external function node, if you want to control the node via a Node-Red function node. |
+The **Details** button next to the datapoint shows what to write in a function node to control this node.
 
 ### Inputs
 

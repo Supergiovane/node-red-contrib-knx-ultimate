@@ -1,6 +1,9 @@
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/htmlUtils.js"></script>
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxprojCrypto.js"></script>
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxprojImport.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/statusDateTime.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxEditorUI.js"></script>
+<link rel="stylesheet" href="resources/node-red-contrib-knx-ultimate/knxEditorUI.css">
 
 <script type="text/javascript">
     const optionalNumberValidator = function (value) {
@@ -155,10 +158,16 @@
                     const showCustom = mode === 'custom';
                     $("#knxUltimate-statusDateTimeCustom-row").toggle(showCustom);
                     $("#knxUltimate-statusDateTimeLocale-row").toggle(showCustom);
+                    $("#knxUltimate-status-preview").text('true (' + KNXUltimateStatusDateTime.formatStatusDateTime(new Date(), {
+                        format: mode,
+                        custom: String($("#node-config-input-statusDateTimeCustom").val() || '').trim(),
+                        locale: String($("#node-config-input-statusDateTimeLocale").val() || '').trim(),
+                        legacyDayLabel: true
+                    }) + ')');
                 } catch (e) { }
             }
 
-            $("#node-config-input-statusDateTimeFormat").on("change", syncStatusDateTimeRows);
+            $("#node-config-input-statusDateTimeFormat, #node-config-input-statusDateTimeCustom, #node-config-input-statusDateTimeLocale").on("change input", syncStatusDateTimeRows);
             syncStatusDateTimeRows();
 
             function updateProtocolSections() {
@@ -176,20 +185,28 @@
                 }
             }
 
-            // 22/07/2021 Main tab
-            // Initialize tabs strictly from saved config, not from keyring presence
-            $("#tabsMain").tabs({
-                active: (node.knxSecureSelected === true || node.knxSecureSelected === 'true') ? 1 : 0,
-                activate: function (event, ui) {
-                    node.knxSecureSelected = $(ui.newTab).index() === 1;
-                    try { updateTunnelIAVisibility(); updatePhysAddrVisibility(); updateSecureMulticastHint(); enforceProtocolFromIP(); } catch (e) { }
-                }
-            });
-            // Ensure the correct tab is enforced after all UI init
-            try {
-                const initialActive = (node.knxSecureSelected === true || node.knxSecureSelected === 'true') ? 1 : 0;
-                setTimeout(() => { $("#tabsMain").tabs("option", "active", initialActive); updateTunnelIAVisibility(); updatePhysAddrVisibility(); updateSecureMulticastHint(); enforceProtocolFromIP(); }, 0);
-            } catch (e) { }
+            // KNX Secure: the checkbox is hidden, the No/Yes buttons set it. Saved configurations can hold a string.
+            const $knxSecure = $("#node-config-input-knxSecureSelected");
+            $knxSecure.prop('checked', node.knxSecureSelected === true || node.knxSecureSelected === 'true');
+            const isSecureSelected = () => $knxSecure.prop('checked');
+            const refreshSecure = () => {
+                $("#knxUltimate-secure-fields").toggle(isSecureSelected());
+                try { if (node._keyringEditor) node._keyringEditor.resize(); } catch (e) { }
+                try { updateTunnelIAVisibility(); updateSecureMulticastHint(); enforceProtocolFromIP(); } catch (e) { }
+            };
+            $knxSecure.on('change', refreshSecure);
+            setTimeout(refreshSecure, 0); // After all the UI init
+
+            const bindYesNo = window.KNXUltimateEditorUI.bindChoice;
+            bindYesNo($("#knxUltimate-secure-buttons"), $knxSecure);
+            const $autoReconnect = $("#node-config-input-autoReconnect");
+            if (!$autoReconnect.val()) $autoReconnect.val('yes'); // Gateways saved by older versions
+            bindYesNo($("#knxUltimate-autoReconnect-buttons"), $autoReconnect);
+            const refreshAutoReconnectNote = () => $("#knxUltimate-autoReconnect-note").toggle($autoReconnect.val() === 'no');
+            $autoReconnect.on('change', refreshAutoReconnectNote);
+            refreshAutoReconnectNote();
+
+            window.KNXUltimateEditorUI.init($("#knxUltimate-config-template"), key => node._('knxUltimate-config.' + key));
 
             // Keyring ACE editor setup
             try {
@@ -216,13 +233,19 @@
             const $etsProject = $("#node-config-input-etsProject");
             const $knxprojStatus = $("#knxUltimate-knxproj-status");
             const etsText = (key, options) => node._("knxUltimate-config.ets." + key, options);
-            const showKnxprojStatus = (text, color) => $knxprojStatus.text(text).css('color', color || '');
+            // kind: success | info | error
+            const showKnxprojStatus = (lines, kind) => {
+                const list = [].concat(lines).filter(Boolean);
+                const icon = { success: 'fa-check-circle', error: 'fa-exclamation-circle' }[kind] || 'fa-info-circle';
+                const $lines = $('<div>').append(list.map((line, index) => $(index === 0 ? '<b>' : '<div>').text(line)));
+                $knxprojStatus.attr('class', 'knx-box knx-box-' + kind).empty().append($('<i>', { class: 'fa ' + icon }), $lines).toggle(list.length > 0);
+            };
             const refreshKnxprojStatus = () => {
                 let details = null;
                 try { details = JSON.parse($etsProject.val()); } catch (e) { }
                 $("#knxUltimate-knxproj-remove").toggle(!!details);
                 $("#knxUltimate-ets-list-from-project").toggle(!!details).text(details ? etsText('list_from_project', { project: details.project }) : '');
-                showKnxprojStatus(details ? etsText('knxproj_loaded', { project: details.project, devices: details.devices.length }) : '');
+                showKnxprojStatus(details ? etsText('knxproj_loaded', { project: details.project, devices: details.devices.length }) : '', 'success');
             };
             refreshKnxprojStatus();
             // Open the way in use: the list tab only for a gateway with a pasted list and no project
@@ -242,23 +265,24 @@
             const importKnxproj = async (file) => {
                 const password = $knxprojPassword.val();
                 const $button = $("#knxUltimate-knxproj-button, #knxUltimate-knxproj-open").prop('disabled', true);
-                showKnxprojStatus(etsText('knxproj_reading'));
+                showKnxprojStatus(etsText('knxproj_reading'), 'info');
                 try {
                     const result = await KNXUltimateKnxprojImport.importKnxproj(await file.arrayBuffer(), {
                         language: etsText('knxproj_language'), // The language of the texts in use: RED.i18n.lang() can differ
                         fileName: file.name,
                         password,
-                        onProgress: (step, total) => showKnxprojStatus(etsText('knxproj_reading') + ' ' + step + '/' + total)
+                        onProgress: (step, total) => showKnxprojStatus(etsText('knxproj_reading') + ' ' + step + '/' + total, 'info')
                     });
                     if (!node._csvEditor) return; // The editor has been closed in the meantime
                     node._csvEditor.setValue(result.csv);
                     $etsProject.val(JSON.stringify(result.details)).trigger('change');
                     refreshKnxprojStatus();
-                    const lines = [etsText('knxproj_done', result.summary)];
+                    const lines = [etsText('knxproj_done', result.summary), etsText('knxproj_confirm')];
                     if (result.summary.datapointsFromObjects > 0) lines.push(etsText('knxproj_datapoints_from_objects', { count: result.summary.datapointsFromObjects }));
                     if (result.summary.missingDatapoints > 0) lines.push(etsText('knxproj_missing_datapoints', { count: result.summary.missingDatapoints }));
                     if (result.summary.missingPrograms > 0) lines.push(etsText('knxproj_missing_programs', { count: result.summary.missingPrograms }));
-                    showKnxprojStatus(lines.join('\n'));
+                    showKnxprojStatus(lines, 'success');
+                    refreshSummary();
                     protectedProject = null;
                     $("#knxUltimate-knxproj-password-row").hide();
                     $knxprojPassword.val('');
@@ -269,7 +293,7 @@
                     $("#knxUltimate-knxproj-password-row").toggle(needsPassword);
                     if (needsPassword) $knxprojPassword.trigger('focus').trigger('select');
                     else console.error('KNXUltimate: .knxproj import', error);
-                    showKnxprojStatus(etsText('knxproj_error_' + code), code === 'password' ? '' : '#c0392b');
+                    showKnxprojStatus(etsText('knxproj_error_' + code), code === 'password' ? 'info' : 'error');
                 } finally {
                     $button.prop('disabled', false);
                 }
@@ -299,14 +323,6 @@
                     return (typeof sel === 'string' && sel.length > 0) ? sel : 'keyring';
                 } catch (e) {
                     return 'keyring';
-                }
-            }
-
-            function isSecureTabActive() {
-                try {
-                    return $("#tabsMain").tabs("option", "active") === 1;
-                } catch (e) {
-                    return !!(typeof node.knxSecureSelected !== 'undefined' ? node.knxSecureSelected : false);
                 }
             }
 
@@ -395,13 +411,12 @@
                     if (!ipTyped) return;
                     const octets = parseIPv4Address(ipTyped);
                     if (!octets || isMulticastIPv4(octets)) return;
-                    const autoProto = isSecureTabActive() ? 'TunnelTCP' : 'TunnelUDP';
+                    const autoProto = isSecureSelected() ? 'TunnelTCP' : 'TunnelUDP';
                     const $sel = $("#node-config-input-hostProtocol");
                     if ($sel.val() !== autoProto) {
                         $sel.val(autoProto);
                         updateTunnelIAVisibility();
                         updateSecureMulticastHint();
-                        updatePhysAddrVisibility();
                     }
                 } catch (e) { }
             }
@@ -441,8 +456,9 @@
 
             // Helper: show/hide Tunnel IA controls depending on mode
             function updateTunnelIAVisibility() {
+                refreshSummary(); // Called at every change of the connection
                 try {
-                    const isSecure = (node.knxSecureSelected === true || node.knxSecureSelected === 'true');
+                    const isSecure = isSecureSelected();
                     const hostProtocol = $("#node-config-input-hostProtocol").val();
                     const ip = $("#node-config-input-host").val();
                     const isMulticast = (hostProtocol === 'Multicast') || (ip === '224.0.23.12');
@@ -476,15 +492,11 @@
                     }
                 } catch (e) { }
             }
-            // Helper: ensure Physical Address row is visible (required also in multicast)
-            function updatePhysAddrVisibility() {
-                try { $("#rowPhysAddr").show(); } catch (e) { }
-            }
             // Helper: show contextual hint for Secure + Multicast (Data Secure senders requirement)
             let isSecureMulticastHintOpen = false;
             function updateSecureMulticastHint() {
                 try {
-                    const isSecure = (node.knxSecureSelected === true || node.knxSecureSelected === 'true');
+                    const isSecure = isSecureSelected();
                     const hostProtocol = $("#node-config-input-hostProtocol").val();
                     const ip = $("#node-config-input-host").val();
                     const isMulticast = (hostProtocol === 'Multicast') || (ip === '224.0.23.12');
@@ -553,9 +565,32 @@
                     }
                 } catch (e) { }
                 updateTunnelIAVisibility();
-                updatePhysAddrVisibility();
                 updateSecureMulticastHint();
             }
+
+            // Line under the name: the main choices, whatever tab is open
+            function refreshSummary() {
+                const text = (key, options) => node._('knxUltimate-config.ui.' + key, options);
+                const chip = (icon, label, active) => $('<span>', { class: 'knx-chip' + (active ? ' knx-chip-active' : '') }).append($('<i>', { class: 'fa ' + icon }), document.createTextNode(' ' + label));
+                const list = String(node._csvEditor ? node._csvEditor.getValue() : ($("#node-config-input-csv").val() || ''));
+                const count = list.split('\n').filter((line) => /(^|[^\d/])\d+\/\d+\/\d+([^\d/]|$)/.test(line)).length;
+                let devices = 0;
+                try { devices = JSON.parse($("#node-config-input-etsProject").val()).devices.length; } catch (e) { }
+                let ets = text('summary_no_ets');
+                if (count > 0) ets = text('summary_addresses', { count }) + (devices > 0 ? ', ' + text('summary_devices', { count: devices }) : '');
+                else if (list.trim() !== '') ets = text('summary_ets_file'); // Path of a file
+                $("#knxUltimate-summary").empty().append(
+                    chip('fa-server', String($("#node-config-input-host").val() || '').trim() || '-'),
+                    chip('fa-exchange', $("#node-config-input-hostProtocol option:selected").text() || '-'),
+                    chip('fa-shield', text(isSecureSelected() ? 'summary_secure' : 'summary_plain'), isSecureSelected()),
+                    chip('fa-list-ul', ets)
+                );
+            }
+            $("#knxUltimate-config-template").on('change input', '#node-config-input-host, #node-config-input-hostProtocol, #node-config-input-etsProject', refreshSummary);
+            try {
+                let summaryTimer;
+                node._csvEditor.getSession().on('change', () => { clearTimeout(summaryTimer); summaryTimer = setTimeout(() => { if (node._csvEditor) refreshSummary(); }, 300); });
+            } catch (e) { }
 
             // List of IA from keyring and loader
             let aTunnelIAs = [];
@@ -621,7 +656,6 @@
                 toggleTunnelIA();
                 updateTunnelIAVisibility();
                 updateSecureMulticastHint();
-                updatePhysAddrVisibility();
                 // Also refresh IA list when user edits keyring/pwd
                 $("#node-config-input-keyringFileXML").on('change', function () { if ($("#node-config-input-tunnelIASelection").val() === 'Manual') populateTunnelIAList(); });
                 $("#node-config-input-keyringFilePassword").on('change', function () { if ($("#node-config-input-tunnelIASelection").val() === 'Manual') populateTunnelIAList(); });
@@ -774,7 +808,6 @@
                         applySerialDefaults()
                         updateProtocolSections()
                         updateTunnelIAVisibility()
-                        updatePhysAddrVisibility()
                         updateSecureMulticastHint()
                         blinkBackgroundArray(["#node-config-input-host", "#node-config-input-name"])
                         return false
@@ -793,7 +826,6 @@
                     } catch (e) { }
                     updateProtocolSections()
                     updateTunnelIAVisibility()
-                    updatePhysAddrVisibility()
                     updateSecureMulticastHint()
                     const address = gateway.address
                     let prefix = ''
@@ -890,7 +922,6 @@
                 $("#node-config-input-hostProtocol").on('change', function () {
                     updateProtocolSections();
                     updateTunnelIAVisibility();
-                    updatePhysAddrVisibility();
                     updateSecureMulticastHint();
                     const isSerial = isSerialProtocolSelected();
                     if (isSerial) {
@@ -1032,7 +1063,7 @@
                         syncSerialPortPathFromHost();
                         return;
                     }
-                    const isSecure = isSecureTabActive();
+                    const isSecure = isSecureSelected();
                     const $sel = $("#node-config-input-hostProtocol");
                     // Abilita select
                     $sel.prop('disabled', false);
@@ -1047,7 +1078,6 @@
                     }
                     // Sync visibility when user types a multicast/unicast IP
                     updateTunnelIAVisibility();
-                    updatePhysAddrVisibility();
 
                     // Suggest physAddr when typing unicast IP and field is empty
                     try {
@@ -1072,10 +1102,13 @@
             try { updateSecureModeAvailability(); } catch (e) { }
 
 
-            // 06/07/2023 Tabs
-            // *****************************
-            $("#tabs").tabs();
-            // *****************************
+            $("#knxUltimate-config-tabs").tabs({
+                activate: function () {
+                    // An editor created in a hidden tab needs its size
+                    try { if (node._csvEditor) node._csvEditor.resize(); } catch (e) { }
+                    try { if (node._keyringEditor) node._keyringEditor.resize(); } catch (e) { }
+                }
+            });
 
             // Gateways saved by older versions lack these options: Node-RED then leaves
             // their fields empty, so show the defaults the runtime uses.
@@ -1083,10 +1116,15 @@
                 const $field = $("#node-config-input-" + field);
                 if ($field.val() === null || $field.val() === '') $field.val(value);
             };
+            applyMissingDefault('hostProtocol', 'Auto');
             applyMissingDefault('fileCacheMode', 'freshness');
             applyMissingDefault('fileCacheInterval', 10);
             applyMissingDefault('fileCacheIntervalUnit', 'm');
             applyMissingDefault('waitForTunnelingAck', 'auto');
+            applyMissingDefault('statusUpdateThrottle', '0');
+            applyMissingDefault('statusDateTimeFormat', 'legacy');
+            applyMissingDefault('statusDateTimeCustom', 'DD MMM HH:mm');
+            syncStatusDateTimeRows();
 
             // File Cache Control: show the custom interval and the "writing disabled" tip.
             const syncFileCacheRows = () => {
@@ -1157,90 +1195,62 @@
     });
 </script>
 <style>
-    .ui-tabs {
-        background: transparent;
-        border: none;
-    }
-
-    .ui-tabs .ui-widget-header {
-        background: transparent;
-        border: none;
-        border-bottom: 1px solid #c0c0c0;
-        -moz-border-radius: 0px;
-        -webkit-border-radius: 0px;
-        border-radius: 0px;
-    }
-
-    .ui-tabs .ui-tabs-nav .ui-state-default {
-        background: transparent;
-        border: none;
-    }
-
-    .ui-tabs .ui-tabs-nav .ui-state-active {
-        background: transparent no-repeat bottom center;
-        border: none;
-    }
-
-    .ui-tabs .ui-tabs-nav .ui-state-default a {
-        color: #878787;
-        outline: none;
-    }
-
-    .ui-tabs .ui-tabs-nav .ui-state-active a {
-        color: #377e00;
-        border-bottom: 1px solid#377e00;
-        outline: none;
-    }
-
-    #knxUltimate-config-template .form-row {
-        display: flex;
+    /* The port, on the same row of the protocol */
+    #knxUltimate-config-template #rowPort {
+        display: inline-flex;
         align-items: center;
-        gap: 10px;
-        margin-bottom: 6px;
+        gap: 8px;
     }
 
-    #knxUltimate-config-template .form-row>label {
-        flex: 0 0 230px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
+    #knxUltimate-config-template #rowPort label {
+        width: auto;
+        margin: 0 0 0 6px;
+    }
+
+    #knxUltimate-config-template #rowPort input {
+        width: 70px;
         margin: 0;
     }
 
-    #knxUltimate-config-template .form-row>label+input,
-    #knxUltimate-config-template .form-row>label+select,
-    #knxUltimate-config-template .form-row>label+textarea {
-        flex: 1 1 auto;
+    #knxUltimate-config-template #refresh-interfaces {
+        cursor: pointer;
+        color: #377e00;
     }
 
-    #knxUltimate-config-template .form-row.form-row-offset {
-        display: block;
-        margin-left: 230px;
+    #knxUltimate-config-template #hintSecureMulticastToggle {
+        cursor: pointer;
+        color: #c97f00;
     }
 
-    #knxUltimate-config-template .form-row.form-row-checkbox {
-        align-items: flex-start;
+    #knxUltimate-config-template #knxUltimate-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 12px 0;
     }
 
-    #knxUltimate-config-template .form-row.form-row-checkbox input[type="checkbox"] {
-        margin-top: 4px;
+    #knxUltimate-config-template .knx-preview {
+        padding: 8px 10px;
+        border-radius: 4px;
+        background: var(--red-ui-secondary-background-selected, #efefef);
+        font-size: 13px;
     }
 
-    #knxUltimate-config-template .form-row.form-row-checkbox label {
-        flex: 1 1 auto;
+    #knxUltimate-config-template .knx-preview-dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-left: 8px;
+        border-radius: 2px;
+        background: #5a8;
     }
 
-    #knxUltimate-config-template #hintSecureMulticast,
-    #knxUltimate-config-template .form-row .form-tips {
-        margin-left: 230px;
+    #node-config-input-keyringFileXML-editor {
+        height: 120px;
     }
 
-    #knxUltimate-config-template .form-row.form-row-no-label {
-        display: block;
-    }
-
-    #knxUltimate-config-template i.fa.fa-shield {
-        color: #0f5d16;
+    #node-config-input-csv-editor {
+        height: 300px;
     }
 
     #node-config-input-keyringFileXML-editor .monaco-editor .minimap,
@@ -1255,159 +1265,62 @@
     #node-config-input-keyringFileXML-editor .ace_scroller {
         left: 0 !important;
     }
-
-    #knxUltimate-config-template .form-section-heading {
-        margin-bottom: 12px;
-    }
 </style>
 
 
 <script type="text/html" data-template-name="knxUltimate-config">
-  <div class="form-row" style="margin-bottom:10px;">
-    <span style="color:#ff0000"><i class="fa fa-youtube"></i></span>&nbsp;<a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E"><b>KNX-Ultimate video tutorials (YouTube playlist)</b></a>
-  </div>
-    <div id="knxUltimate-config-template">
-        <div class="form-section-heading">
-            <b><span data-i18n="knxUltimate-config.properties.title"></span></b>
-        </div>
-   
-        <div class="form-row" id="rowName">
-            <label for="node-config-input-name">
-                <i class="fa fa-tag"></i> <span data-i18n="knxUltimate-config.properties.node-config-input-name"></span></label>
-            <input type="text" id="node-config-input-name" style="width: 200px">
-        </div>
-        <div class="form-row" id="rowHost">
-            <label for="node-config-input-host"><i class="fa fa-server"></i> <span data-i18n="knxUltimate-config.properties.host"></span></label>
-            <input type="text" id="node-config-input-host" style="width: 200px">
-            <i id="refresh-interfaces" class="fa fa-refresh" style="cursor:pointer; color:#377e00; margin-left:6px;" data-i18n="[title]knxUltimate-config.properties.refresh_interfaces"></i>
-        </div>
-        <div class="form-row form-row-offset" id="rowHostInfo">
-            <span id="interfaces-count" style="font-size: 12px; color:#377e00; margin-top: 2px;"></span>
-        </div>
-        <input type="hidden" id="node-config-input-serialPortPath">
-        <div class="form-row" id="rowPhysAddr">
-            <label for="node-config-input-physAddr">
-                <i class="fa fa-microchip"></i>
-                <span data-i18n="knxUltimate-config.advanced.knx_phy_addr"></span>
-            </label>
-            <input type="text" id="node-config-input-physAddr" style="width:100px">
-            <span id="hintSecureMulticastToggle" style="display:none; cursor:pointer; color:#c97f00; margin-left:10px;">
-                <i class="fa fa-exclamation-triangle"></i>
-                <span data-i18n="knxUltimate-config.properties.secure_multicast_physaddr_hint_toggle"></span>
-            </span>
-        </div>
-        <div id="hintSecureMulticast" class="form-tips" style="display:none; margin-top:6px;">
-            <i class="fa fa-shield"></i>
-            <span data-i18n="knxUltimate-config.properties.secure_multicast_physaddr_hint"></span>
-        </div>
-    
-    <!-- KNX Secure / Unsecure tabbed selector -->
-    <div id="tabsMain">
-        <ul>
-          <li><a href="#unsecureKNX"><i class="fa fa-circle-o"></i>&nbsp;<span data-i18n="knxUltimate-config.properties.unsecureKNX"></span></a></li>
-          <li><a href="#SecureKNX"><i class="fa fa-shield"></i>&nbsp;<span data-i18n="knxUltimate-config.properties.secureKNX"></span></a></li>
-        </ul>
-        <div id="unsecureKNX" style="margin: 5px 5px 5px 5px;">
-            <p></p>
-        </div>
-        <div id="SecureKNX" style="margin: 5px 5px 5px 5px;" >
-            <p>
-                <div class="form-row">
-                    <i style="color:red" class="fa fa-youtube"></i>
-                    <a href="https://youtu.be/OpR7ZQTlMRU" target="_blank">
-                    <span data-i18n="knxUltimate-config.ets.youtubeKeyring"></span>
-                    </a>
-                </div>
-                <div class="form-row">
-                    <label for="node-config-input-secureCredentialsMode"><i class="fa fa-shield"></i> <span data-i18n="knxUltimate-config.ets.secure_credentials_mode"></span></label>
-                    <select id="node-config-input-secureCredentialsMode" style="width:200px;">
-                        <option value="keyring" data-i18n="knxUltimate-config.ets.secure_credentials_mode_keyring"></option>
-                        <option value="manual" data-i18n="knxUltimate-config.ets.secure_credentials_mode_manual"></option>
-                        <option value="combined" data-i18n="knxUltimate-config.ets.secure_credentials_mode_combined"></option>
-                    </select>
-                </div>
-                <div id="secureKeyringFields">
-                <div class="form-row form-row-no-label">
-                    <div id="node-config-input-keyringFileXML-editor" class="node-text-editor" style="height:200px; min-height:140px; width:100%"></div>
-                    <input type="hidden" id="node-config-input-keyringFileXML" data-i18n="[placeholder]knxUltimate-config.ets.keyring" />
-                </div>
-                <div class="form-row">
-                    <label for="node-config-input-keyringFilePassword"><i class="fa fa-shield"></i> <span data-i18n="knxUltimate-config.ets.password"></span></label>
-                    <input type="password" id="node-config-input-keyringFilePassword" style="width:200px;">               
-                </div>
-                <div class="form-row" id="rowTunnelIASelection">
-                    <label for="node-config-input-tunnelIASelection"><i class="fa fa-exchange"></i> <span data-i18n="knxUltimate-config.properties.tunnel_ia_label"></span></label>
-                    <select id="node-config-input-tunnelIASelection" style="width: 150px;">
-                        <option value="Auto" data-i18n="knxUltimate-config.properties.tunnel_ia_mode_auto"></option>
-                        <option value="Manual" data-i18n="knxUltimate-config.properties.tunnel_ia_mode_manual"></option>
-                    </select>
-                </div>
-                <div class="form-row" id="divTunnelIA" style="display:none;">
-                    <label for="node-config-input-tunnelIA"><i class="fa fa-map-marker"></i> <span data-i18n="knxUltimate-config.properties.tunnel_ia_input_label"></span></label>
-                    <input type="text" id="node-config-input-tunnelIA" style="width:150px;" data-i18n="[placeholder]knxUltimate-config.properties.tunnel_ia_placeholder"/>
-                </div>
-                </div>
-                <div class="form-row" id="rowTunnelInterfaceIndividualAddress" style="display:none;">
-                    <label for="node-config-input-tunnelInterfaceIndividualAddress"><i class="fa fa-map-marker"></i> <span data-i18n="knxUltimate-config.ets.tunnel_interface_individual_address"></span></label>
-                    <input type="text" id="node-config-input-tunnelInterfaceIndividualAddress" style="width:150px;" data-i18n="[placeholder]knxUltimate-config.ets.tunnel_interface_individual_address_placeholder"/>
-                </div>
-                <div class="form-row" id="rowTunnelUserId" style="display:none;">
-                    <label for="node-config-input-tunnelUserId"><i class="fa fa-id-badge"></i> <span data-i18n="knxUltimate-config.ets.tunnel_user_id"></span></label>
-                    <input type="text" id="node-config-input-tunnelUserId" style="width:150px;" />
-                </div>
-                <div class="form-row" id="rowTunnelUserPassword" style="display:none;">
-                    <label for="node-config-input-tunnelUserPassword"><i class="fa fa-lock"></i> <span data-i18n="knxUltimate-config.ets.tunnel_user_password"></span></label>
-                    <input type="text" id="node-config-input-tunnelUserPassword" style="width:200px;" />
-                </div>
-            </p>   
-        </div>
+<div id="knxUltimate-config-template" class="knx-ui">
+    <div class="knx-video"><i class="fa fa-youtube-play knx-youtube"></i> <a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E">KNX-Ultimate video tutorials (YouTube playlist)</a></div>
+    <div class="form-row" id="rowName">
+        <label for="node-config-input-name"><i class="fa fa-tag"></i> <span data-i18n="knxUltimate-config.properties.node-config-input-name"></span></label>
+        <input type="text" id="node-config-input-name">
     </div>
-    
-      <br/>
-
-<div id="tabs">
-    <ul>
-        <li><a href="#tabs-1"><i class="fa fa-list-ol"></i> <span data-i18n="knxUltimate-config.tabs.configuration"></span></a></li>
-        <li><a href="#tabs-2"><i class="fa fa-braille"></i> <span data-i18n="knxUltimate-config.tabs.advanced"></span></a></li>
-        <li><a href="#tabs-3"><i class="fa fa-code"></i> <span data-i18n="knxUltimate-config.tabs.ets_import"></span></a></li>
-        <li><a href="#tabs-4"><i class="fa fa-hdd-o"></i> <span data-i18n="knxUltimate-config.tabs.file_cache"></span></a></li>
-    </ul>
-    <div id="tabs-1">
-        <p>
-
-            <div class="form-row" id="rowPort">
-                <label for="node-config-input-port">
-                   <span data-i18n="knxUltimate-config.properties.ip_port"></span>
-                </label>
-                <input type="text" id="node-config-input-port" style="width: 100px">
+    <div id="knxUltimate-summary"></div>
+    <div id="knxUltimate-config-tabs">
+        <ul>
+            <li><a href="#knxUltimate-tab-connection"><i class="fa fa-plug"></i> <span data-i18n="knxUltimate-config.ui.tab_connection"></span></a></li>
+            <li><a href="#knxUltimate-tab-ets"><i class="fa fa-list-ul"></i> <span data-i18n="knxUltimate-config.ui.tab_ets"></span></a></li>
+            <li><a href="#knxUltimate-tab-nodes"><i class="fa fa-spinner"></i> <span data-i18n="knxUltimate-config.ui.tab_nodes"></span></a></li>
+            <li><a href="#knxUltimate-tab-advanced"><i class="fa fa-sliders"></i> <span data-i18n="knxUltimate-config.ui.tab_advanced"></span></a></li>
+        </ul>
+        <div id="knxUltimate-tab-connection">
+            <h4><span data-i18n="knxUltimate-config.ui.section_gateway"></span></h4>
+            <div class="form-row" id="rowHost">
+                <label for="node-config-input-host"><i class="fa fa-server"></i> <span data-i18n="knxUltimate-config.properties.host"></span></label>
+                <input type="text" id="node-config-input-host">
+                <i id="refresh-interfaces" class="fa fa-refresh" data-i18n="[title]knxUltimate-config.properties.refresh_interfaces"></i>
             </div>
+            <div class="form-row form-row-offset" id="rowHostInfo"><span id="interfaces-count"></span></div>
+            <input type="hidden" id="node-config-input-serialPortPath">
             <div class="form-row">
-                <label for="node-config-input-hostProtocol">
-                   <span data-i18n="knxUltimate-config.properties.ip_protocol"></span>
-                </label>
-                <select id="node-config-input-hostProtocol" >
+                <label for="node-config-input-hostProtocol"><i class="fa fa-exchange"></i> <span data-i18n="knxUltimate-config.properties.ip_protocol"></span></label>
+                <select id="node-config-input-hostProtocol">
                     <option value="Auto" data-i18n="knxUltimate-config.properties.proto_auto"></option>
                     <option value="TunnelUDP" data-i18n="knxUltimate-config.properties.proto_tunnel_udp"></option>
                     <option value="Multicast" data-i18n="knxUltimate-config.properties.proto_multicast"></option>
                     <option value="TunnelTCP" data-i18n="knxUltimate-config.properties.proto_tunnel_tcp"></option>
                     <option value="SerialFT12" data-i18n="knxUltimate-config.properties.proto_serial_ft12"></option>
-                </select>   
+                </select>
+                <span id="rowPort">
+                    <label for="node-config-input-port"><span data-i18n="knxUltimate-config.properties.ip_port"></span></label>
+                    <input type="text" id="node-config-input-port">
+                </span>
             </div>
-            <div id="serialAdvancedContainer" style="display:none;">
+            <div id="serialAdvancedContainer" style="display:none">
                 <div class="form-row">
                     <label for="node-config-input-isKBERRY"><i class="fa fa-microchip"></i> <span data-i18n="knxUltimate-config.properties.serial_mode"></span></label>
-                    <select id="node-config-input-isKBERRY" style="width: 200px">
+                    <select id="node-config-input-isKBERRY">
                         <option value="true" data-i18n="knxUltimate-config.properties.serial_mode_kberry"></option>
                         <option value="false" data-i18n="knxUltimate-config.properties.serial_mode_standard"></option>
                     </select>
                 </div>
                 <div class="form-row">
                     <label for="node-config-input-serialBaudRate"><i class="fa fa-tachometer"></i> <span data-i18n="knxUltimate-config.properties.serial_baud"></span></label>
-                    <input type="number" id="node-config-input-serialBaudRate" style="width: 120px">
+                    <input type="number" id="node-config-input-serialBaudRate" class="knx-short">
                 </div>
                 <div class="form-row">
                     <label for="node-config-input-serialDataBits"><i class="fa fa-ellipsis-h"></i> <span data-i18n="knxUltimate-config.properties.serial_data_bits"></span></label>
-                    <select id="node-config-input-serialDataBits" style="width: 120px">
+                    <select id="node-config-input-serialDataBits" class="knx-short">
                         <option value="8">8</option>
                         <option value="7">7</option>
                         <option value="6">6</option>
@@ -1416,131 +1329,151 @@
                 </div>
                 <div class="form-row">
                     <label for="node-config-input-serialStopBits"><i class="fa fa-arrows-h"></i> <span data-i18n="knxUltimate-config.properties.serial_stop_bits"></span></label>
-                    <select id="node-config-input-serialStopBits" style="width: 120px">
+                    <select id="node-config-input-serialStopBits" class="knx-short">
                         <option value="1">1</option>
                         <option value="2">2</option>
                     </select>
                 </div>
                 <div class="form-row">
                     <label for="node-config-input-serialParity"><i class="fa fa-balance-scale"></i> <span data-i18n="knxUltimate-config.properties.serial_parity"></span></label>
-                    <select id="node-config-input-serialParity" style="width: 120px">
+                    <select id="node-config-input-serialParity" class="knx-short">
                         <option value="even" data-i18n="knxUltimate-config.properties.serial_parity_even"></option>
                         <option value="odd" data-i18n="knxUltimate-config.properties.serial_parity_odd"></option>
                         <option value="none" data-i18n="knxUltimate-config.properties.serial_parity_none"></option>
                     </select>
                 </div>
                 <div class="form-row form-row-checkbox">
-                    <input type="checkbox" id="node-config-input-serialRtscts" style="display:inline-block; width:auto; vertical-align:top;">
-                    <label for="node-config-input-serialRtscts"><i class="fa fa-random"></i> <span data-i18n="knxUltimate-config.properties.serial_rtscts"></span></label>
+                    <input type="checkbox" id="node-config-input-serialRtscts">
+                    <label for="node-config-input-serialRtscts"><span data-i18n="knxUltimate-config.properties.serial_rtscts"></span></label>
                 </div>
                 <div class="form-row form-row-checkbox">
-                    <input type="checkbox" id="node-config-input-serialDtr" style="display:inline-block; width:auto; vertical-align:top;">
-                    <label for="node-config-input-serialDtr"><i class="fa fa-battery-full"></i> <span data-i18n="knxUltimate-config.properties.serial_dtr"></span></label>
+                    <input type="checkbox" id="node-config-input-serialDtr">
+                    <label for="node-config-input-serialDtr"><span data-i18n="knxUltimate-config.properties.serial_dtr"></span></label>
                 </div>
                 <div class="form-row">
                     <label for="node-config-input-serialTimeout"><i class="fa fa-clock-o"></i> <span data-i18n="knxUltimate-config.properties.serial_timeout"></span></label>
-                    <input type="number" id="node-config-input-serialTimeout" style="width: 120px">
+                    <input type="number" id="node-config-input-serialTimeout" class="knx-short">
                 </div>
             </div>
-            
-
-            <div class="form-row" id="rowEthernetInterface">
-                <label for="node-config-input-KNXEthInterface">
-                    <i class="fa fa-wifi"></i>
-                    <span data-i18n="knxUltimate-config.properties.bind_local_int"></span>
-                </label>
+            <div class="form-row" id="rowPhysAddr" data-help="ui.help_physaddr">
+                <label for="node-config-input-physAddr"><i class="fa fa-microchip"></i> <span data-i18n="knxUltimate-config.advanced.knx_phy_addr"></span></label>
+                <input type="text" id="node-config-input-physAddr" class="knx-medium">
+                <span id="hintSecureMulticastToggle" style="display:none"><i class="fa fa-exclamation-triangle"></i> <span data-i18n="knxUltimate-config.properties.secure_multicast_physaddr_hint_toggle"></span></span>
+            </div>
+            <div id="hintSecureMulticast" class="form-tips knx-note" style="display:none"><i class="fa fa-shield"></i> <span data-i18n="knxUltimate-config.properties.secure_multicast_physaddr_hint"></span></div>
+            <div class="form-row" id="rowEthernetInterface" data-help="ui.help_interface">
+                <label for="node-config-input-KNXEthInterface"><i class="fa fa-wifi"></i> <span data-i18n="knxUltimate-config.properties.bind_local_int"></span></label>
                 <select id="node-config-input-KNXEthInterface"></select>
             </div>
-            <div class="form-row" id="divKNXEthInterfaceManuallyInput" style="display: none;">
-                <label for="node-config-input-KNXEthInterfaceManuallyInput"><span data-i18n="knxUltimate-config.properties.iface_name"></span></label>
-                <input type="text" id="node-config-input-KNXEthInterfaceManuallyInput"
-                    data-i18n="[placeholder]knxUltimate-config.properties.iface_name_placeholder">
+            <div class="form-row" id="divKNXEthInterfaceManuallyInput" style="display:none">
+                <label for="node-config-input-KNXEthInterfaceManuallyInput"><i class="fa fa-pencil"></i> <span data-i18n="knxUltimate-config.properties.iface_name"></span></label>
+                <input type="text" id="node-config-input-KNXEthInterfaceManuallyInput" data-i18n="[placeholder]knxUltimate-config.properties.iface_name_placeholder">
             </div>
             <div class="form-row">
-                <label for="node-config-input-autoReconnect">
-                    <i class="fa fa-plug"></i>
-                    <span data-i18n="knxUltimate-config.properties.autoReconnect"></span>
-                </label>
-                <select id="node-config-input-autoReconnect">
-                    <option value="yes" data-i18n="knxUltimate-config.properties.autoReconnect_yes"></option>
-                    <option value="no" data-i18n="knxUltimate-config.properties.autoReconnect_no"></option>
+                <label><i class="fa fa-plug"></i> <span data-i18n="knxUltimate-config.properties.autoReconnect"></span></label>
+                <span class="knx-yes-no" id="knxUltimate-autoReconnect-buttons" role="group"><button type="button" value="yes"><span data-i18n="knxUltimate-config.properties.autoReconnect_yes"></span></button><button type="button" value="no"><span data-i18n="knxUltimate-config.properties.autoReconnect_no"></span></button></span>
+                <select id="node-config-input-autoReconnect" style="display:none"><option value="yes"></option><option value="no"></option></select>
+            </div>
+            <div class="form-tips knx-note" id="knxUltimate-autoReconnect-note" style="display:none"><span data-i18n="knxUltimate-config.ui.autoReconnect_note"></span></div>
+            <h4><span data-i18n="knxUltimate-config.ui.section_security"></span></h4>
+            <div class="form-row" data-help="ui.help_secure">
+                <label><i class="fa fa-shield"></i> <span data-i18n="knxUltimate-config.ui.knx_secure"></span></label>
+                <span class="knx-yes-no" id="knxUltimate-secure-buttons" role="group"><button type="button" value="yes"><span data-i18n="knxUltimate-config.properties.autoReconnect_yes"></span></button><button type="button" value="no"><span data-i18n="knxUltimate-config.properties.autoReconnect_no"></span></button></span>
+                <input type="checkbox" id="node-config-input-knxSecureSelected" style="display:none">
+            </div>
+            <div id="knxUltimate-secure-fields" style="display:none">
+                <div class="form-row">
+                    <label for="node-config-input-secureCredentialsMode"><i class="fa fa-key"></i> <span data-i18n="knxUltimate-config.ets.secure_credentials_mode"></span></label>
+                    <select id="node-config-input-secureCredentialsMode">
+                        <option value="keyring" data-i18n="knxUltimate-config.ets.secure_credentials_mode_keyring"></option>
+                        <option value="manual" data-i18n="knxUltimate-config.ets.secure_credentials_mode_manual"></option>
+                        <option value="combined" data-i18n="knxUltimate-config.ets.secure_credentials_mode_combined"></option>
+                    </select>
+                </div>
+                <div id="secureKeyringFields">
+                    <div class="form-row form-row-top">
+                        <label><i class="fa fa-file-text-o"></i> <span data-i18n="knxUltimate-config.ets.keyring_file"></span></label>
+                        <div class="knx-editor">
+                            <div id="node-config-input-keyringFileXML-editor" class="node-text-editor"></div>
+                            <input type="hidden" id="node-config-input-keyringFileXML">
+                            <a href="https://youtu.be/OpR7ZQTlMRU" target="_blank"><i class="fa fa-youtube-play knx-youtube"></i> <span data-i18n="knxUltimate-config.ets.youtubeKeyring"></span></a>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label for="node-config-input-keyringFilePassword"><i class="fa fa-lock"></i> <span data-i18n="knxUltimate-config.ets.password"></span></label>
+                        <input type="password" id="node-config-input-keyringFilePassword" autocomplete="new-password"><button type="button" class="knx-show-password"><i class="fa fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="form-row" id="rowTunnelIASelection" data-help="ui.help_tunnel_ia">
+                    <label for="node-config-input-tunnelIASelection"><i class="fa fa-map-marker"></i> <span data-i18n="knxUltimate-config.properties.tunnel_ia_label"></span></label>
+                    <select id="node-config-input-tunnelIASelection" class="knx-medium">
+                        <option value="Auto" data-i18n="knxUltimate-config.properties.tunnel_ia_mode_auto"></option>
+                        <option value="Manual" data-i18n="knxUltimate-config.properties.tunnel_ia_mode_manual"></option>
+                    </select>
+                </div>
+                <div class="form-row" id="divTunnelIA" style="display:none">
+                    <label for="node-config-input-tunnelIA"><i class="fa fa-map-marker"></i> <span data-i18n="knxUltimate-config.properties.tunnel_ia_input_label"></span></label>
+                    <input type="text" id="node-config-input-tunnelIA" class="knx-medium" data-i18n="[placeholder]knxUltimate-config.properties.tunnel_ia_placeholder">
+                </div>
+                <div class="form-row" id="rowTunnelInterfaceIndividualAddress" data-help="ui.help_tunnel_ia" style="display:none">
+                    <label for="node-config-input-tunnelInterfaceIndividualAddress"><i class="fa fa-map-marker"></i> <span data-i18n="knxUltimate-config.ets.tunnel_interface_individual_address"></span></label>
+                    <input type="text" id="node-config-input-tunnelInterfaceIndividualAddress" class="knx-medium" data-i18n="[placeholder]knxUltimate-config.ets.tunnel_interface_individual_address_placeholder">
+                </div>
+                <div class="form-row" id="rowTunnelUserId" style="display:none">
+                    <label for="node-config-input-tunnelUserId"><i class="fa fa-id-badge"></i> <span data-i18n="knxUltimate-config.ets.tunnel_user_id"></span></label>
+                    <input type="text" id="node-config-input-tunnelUserId" class="knx-medium">
+                </div>
+                <div class="form-row" id="rowTunnelUserPassword" style="display:none">
+                    <label for="node-config-input-tunnelUserPassword"><i class="fa fa-lock"></i> <span data-i18n="knxUltimate-config.ets.tunnel_user_password"></span></label>
+                    <input type="password" id="node-config-input-tunnelUserPassword" autocomplete="new-password"><button type="button" class="knx-show-password"><i class="fa fa-eye"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="knxUltimate-tab-ets">
+            <div id="knxUltimate-ets-source" class="knx-switch">
+                <ul>
+                    <li><a href="#knxUltimate-ets-project"><i class="fa fa-upload"></i> <span data-i18n="knxUltimate-config.ets.knxproj_label"></span></a></li>
+                    <li><a href="#knxUltimate-ets-list"><i class="fa fa-th-list"></i> <span data-i18n="knxUltimate-config.ets.list_tab"></span></a></li>
+                </ul>
+                <div id="knxUltimate-ets-project">
+                    <p data-i18n="knxUltimate-config.ets.knxproj_description"></p>
+                    <div class="form-row">
+                        <button type="button" id="knxUltimate-knxproj-button" class="red-ui-button"><i class="fa fa-upload"></i> <span data-i18n="knxUltimate-config.ets.knxproj_button"></span></button>
+                        <button type="button" id="knxUltimate-knxproj-remove" class="red-ui-button" style="display:none"><span data-i18n="knxUltimate-config.ets.knxproj_remove"></span></button>
+                        <input type="file" id="knxUltimate-knxproj-file" accept=".knxproj" style="display:none">
+                        <input type="hidden" id="node-config-input-etsProject">
+                    </div>
+                    <div class="form-row" id="knxUltimate-knxproj-password-row" style="display:none">
+                        <label for="knxUltimate-knxproj-password"><i class="fa fa-lock"></i> <span data-i18n="knxUltimate-config.ets.knxproj_password"></span></label>
+                        <input type="password" id="knxUltimate-knxproj-password" autocomplete="new-password">
+                        <button type="button" id="knxUltimate-knxproj-open" class="red-ui-button"><span data-i18n="knxUltimate-config.ets.knxproj_open"></span></button>
+                    </div>
+                    <div id="knxUltimate-knxproj-status" role="status" style="display:none"></div>
+                </div>
+                <div id="knxUltimate-ets-list">
+                    <p data-i18n="knxUltimate-config.ets.description"></p>
+                    <p class="knx-video" data-i18n="[html]knxUltimate-config.ets.youtube"></p>
+                    <div class="form-tips" id="knxUltimate-ets-list-from-project" style="display:none"></div>
+                    <label for="node-config-input-csv" style="width:auto"><span data-i18n="knxUltimate-config.ets.ga_list_label"></span></label>
+                    <div id="node-config-input-csv-editor" class="node-text-editor"></div>
+                    <input type="hidden" id="node-config-input-csv" data-i18n="[placeholder]knxUltimate-config.ets.ga_list_help" />
+                </div>
+            </div>
+            <h4><span data-i18n="knxUltimate-config.ui.section_options"></span></h4>
+            <div class="form-row" data-help="ui.help_no_datapoint">
+                <label for="node-config-input-stopETSImportIfNoDatapoint"><i class="fa fa-question-circle"></i> <span data-i18n="knxUltimate-config.ets.help_ga"></span></label>
+                <select id="node-config-input-stopETSImportIfNoDatapoint">
+                    <option value="stop" data-i18n="knxUltimate-config.ets.import_select_stop"></option>
+                    <option value="fake" data-i18n="knxUltimate-config.ets.import_select_fake"></option>
+                    <option value="skip" data-i18n="knxUltimate-config.ets.import_select_skip"></option>
                 </select>
             </div>
-        </p>
-    </div>
-    <div id="tabs-2">
-        <p>
-            
-            <div class="form-row form-row-checkbox">
-                <input type="checkbox" id="node-config-input-ignoreTelegramsWithRepeatedFlag"
-                    style="display:inline-block; width:auto; vertical-align:top;">
-                <label for="node-config-input-ignoreTelegramsWithRepeatedFlag">
-                    <i class="fa fa-ban"></i>
-                    <span data-i18n="knxUltimate-config.advanced.ignoreTelegramsWithRepeatedFlag"></span>
-                </label>
-            </div>
-
-            <div class="form-row form-row-checkbox">
-                <input type="checkbox" id="node-config-input-suppressACKRequest"
-                    style="display:inline-block; width:auto; vertical-align:top;">
-                <label for="node-config-input-suppressACKRequest">
-                    <i class="fa fa-ban"></i>
-                    <span data-i18n="knxUltimate-config.advanced.suppress_ack"></span>
-                </label>
-            </div>
-            <div class="form-tips" data-i18n="knxUltimate-config.advanced.suppress_ack_help"></div>
-
-            <div class="form-row">
-                <label for="node-config-input-waitForTunnelingAck" style="width:auto;">
-                    <i class="fa fa-exchange"></i>
-                    <span data-i18n="knxUltimate-config.advanced.wait_tunneling_ack"></span>
-                </label>
-                <select id="node-config-input-waitForTunnelingAck" style="width:60%;">
-                    <option value="auto" data-i18n="knxUltimate-config.advanced.wait_tunneling_ack_auto"></option>
-                    <option value="yes" data-i18n="knxUltimate-config.advanced.wait_tunneling_ack_yes"></option>
-                    <option value="no" data-i18n="knxUltimate-config.advanced.wait_tunneling_ack_no"></option>
-                </select>
-            </div>
-            <div class="form-tips" data-i18n="knxUltimate-config.advanced.wait_tunneling_ack_help"></div>
-
-            <div class="form-row form-row-checkbox">
-                <input type="checkbox" id="node-config-input-enableFlowBubbles"
-                    style="display:inline-block; width:auto; vertical-align:top;">
-                <label for="node-config-input-enableFlowBubbles">
-                    <i class="fa fa-commenting-o"></i>
-                    <span data-i18n="knxUltimate-config.advanced.enable_flow_bubbles"></span>
-                </label>
-            </div>
-            <div class="form-tips" data-i18n="knxUltimate-config.advanced.enable_flow_bubbles_help"></div>
-
-
-            <div class="form-row">
-                <label for="node-config-input-delaybetweentelegrams">
-                    <i class="fa fa-hourglass-start"></i>
-                    <span data-i18n="knxUltimate-config.advanced.delaybetweentelegrams"></span>
-                </label>
-                <input type="number" id="node-config-input-delaybetweentelegrams" style="width:20%">
-            </div>
-
-            <div class="form-row">
-                <label for="node-config-input-initialReadDelay">
-                    <i class="fa fa-hourglass-start"></i>
-                    <span data-i18n="knxUltimate-config.advanced.initialReadDelay"></span>
-                </label>
-                <input type="number" min="0" max="5000" id="node-config-input-initialReadDelay" placeholder="100" style="width:20%">
-            </div>
-
-	            <div class="form-row">
-	                <label>          <span style="font-weight:bold">Node Status</span>
-	      </label>
-	            </div>
-
-	            <div class="form-row">
-	                <label for="node-config-input-statusUpdateThrottle">
-	                    <i class="fa fa-clock-o"></i>
-	                    <span data-i18n="knxUltimate-config.advanced.status_throttle"></span>
-	                </label>
-                <select id="node-config-input-statusUpdateThrottle" style="width:40%;">
+        </div>
+        <div id="knxUltimate-tab-nodes">
+            <h4><span data-i18n="knxUltimate-config.ui.section_status"></span></h4>
+            <div class="form-row" data-help="ui.help_throttle">
+                <label for="node-config-input-statusUpdateThrottle"><i class="fa fa-clock-o"></i> <span data-i18n="knxUltimate-config.advanced.status_throttle"></span></label>
+                <select id="node-config-input-statusUpdateThrottle">
                     <option value="0" data-i18n="knxUltimate-config.advanced.status_throttle_none"></option>
                     <option value="1" data-i18n="knxUltimate-config.advanced.status_throttle_1s"></option>
                     <option value="3" data-i18n="knxUltimate-config.advanced.status_throttle_3s"></option>
@@ -1549,96 +1482,84 @@
                     <option value="30" data-i18n="knxUltimate-config.advanced.status_throttle_30s"></option>
                 </select>
             </div>
-
             <div class="form-row">
-                <label for="node-config-input-statusDateTimeFormat">
-                    <i class="fa fa-calendar"></i>
-                    <span data-i18n="knxUltimate-config.advanced.status_datetime_format"></span>
-                </label>
-                <select id="node-config-input-statusDateTimeFormat" style="width:40%;">
+                <label for="node-config-input-statusDateTimeFormat"><i class="fa fa-calendar"></i> <span data-i18n="knxUltimate-config.advanced.status_datetime_format"></span></label>
+                <select id="node-config-input-statusDateTimeFormat">
                     <option value="legacy" data-i18n="knxUltimate-config.advanced.status_datetime_format_legacy"></option>
                     <option value="iso" data-i18n="knxUltimate-config.advanced.status_datetime_format_iso"></option>
                     <option value="isoNoSeconds" data-i18n="knxUltimate-config.advanced.status_datetime_format_iso_nosec"></option>
                     <option value="custom" data-i18n="knxUltimate-config.advanced.status_datetime_format_custom"></option>
                 </select>
             </div>
-
-            <div class="form-row" id="knxUltimate-statusDateTimeCustom-row">
-                <label for="node-config-input-statusDateTimeCustom">
-                    <i class="fa fa-pencil"></i>
-                    <span data-i18n="knxUltimate-config.advanced.status_datetime_custom"></span>
-                </label>
-                <input type="text" id="node-config-input-statusDateTimeCustom" style="width:70%" data-i18n="[placeholder]knxUltimate-config.advanced.status_datetime_custom_placeholder">
+            <div class="form-row" id="knxUltimate-statusDateTimeCustom-row" data-help="ui.help_datetime_custom">
+                <label for="node-config-input-statusDateTimeCustom"><i class="fa fa-pencil"></i> <span data-i18n="knxUltimate-config.advanced.status_datetime_custom"></span></label>
+                <input type="text" id="node-config-input-statusDateTimeCustom" data-i18n="[placeholder]knxUltimate-config.advanced.status_datetime_custom_placeholder">
             </div>
-
-            <div class="form-row" id="knxUltimate-statusDateTimeLocale-row">
-                <label for="node-config-input-statusDateTimeLocale">
-                    <i class="fa fa-globe"></i>
-                    <span data-i18n="knxUltimate-config.advanced.status_datetime_locale"></span>
-                </label>
-                <input type="text" id="node-config-input-statusDateTimeLocale" style="width:70%; min-width:220px" data-i18n="[placeholder]knxUltimate-config.advanced.status_datetime_locale_placeholder">
+            <div class="form-row" id="knxUltimate-statusDateTimeLocale-row" data-help="ui.help_datetime_locale">
+                <label for="node-config-input-statusDateTimeLocale"><i class="fa fa-globe"></i> <span data-i18n="knxUltimate-config.advanced.status_datetime_locale"></span></label>
+                <input type="text" id="node-config-input-statusDateTimeLocale" class="knx-medium" data-i18n="[placeholder]knxUltimate-config.advanced.status_datetime_locale_placeholder">
             </div>
-        </p>
-    </div>
-    <div id="tabs-3">
-        <p>
-            <div id="etsCSVListBox">
-                <h3><span data-i18n="knxUltimate-config.properties.ets_import"></span></h3>
-                <div>
-                    <!-- Two ways to import, one tab each: the ETS project file, or the pasted CSV/ESF list -->
-                    <div id="knxUltimate-ets-source">
-                        <ul>
-                            <li><a href="#knxUltimate-ets-project"><i class="fa fa-upload"></i> <span data-i18n="knxUltimate-config.ets.knxproj_label"></span></a></li>
-                            <li><a href="#knxUltimate-ets-list"><i class="fa fa-th-list"></i> <span data-i18n="knxUltimate-config.ets.list_tab"></span></a></li>
-                        </ul>
-                        <div id="knxUltimate-ets-project">
-                            <p data-i18n="knxUltimate-config.ets.knxproj_description"></p>
-                            <div class="form-row">
-                                <button type="button" id="knxUltimate-knxproj-button" class="red-ui-button"><i class="fa fa-upload"></i> <span data-i18n="knxUltimate-config.ets.knxproj_button"></span></button>
-                                <button type="button" id="knxUltimate-knxproj-remove" class="red-ui-button" style="display:none"><span data-i18n="knxUltimate-config.ets.knxproj_remove"></span></button>
-                                <input type="file" id="knxUltimate-knxproj-file" accept=".knxproj" style="display:none">
-                                <input type="hidden" id="node-config-input-etsProject">
-                            </div>
-                            <div class="form-row" id="knxUltimate-knxproj-password-row" style="display:none">
-                                <label for="knxUltimate-knxproj-password"><i class="fa fa-lock"></i> <span data-i18n="knxUltimate-config.ets.knxproj_password"></span></label>
-                                <input type="password" id="knxUltimate-knxproj-password" autocomplete="new-password">
-                                <button type="button" id="knxUltimate-knxproj-open" class="red-ui-button"><span data-i18n="knxUltimate-config.ets.knxproj_open"></span></button>
-                            </div>
-                            <div id="knxUltimate-knxproj-status" role="status" style="white-space:pre-line"></div>
-                        </div>
-                        <div id="knxUltimate-ets-list">
-                            <p data-i18n="knxUltimate-config.ets.description"></p>
-                            <p style="color:red" data-i18n="[html]knxUltimate-config.ets.youtube"></p>
-                            <div class="form-tips" id="knxUltimate-ets-list-from-project" style="display:none; margin:0 0 8px 0"></div>
-                            <label for="node-config-input-csv" style="width:auto"><span data-i18n="knxUltimate-config.ets.ga_list_label"></span></label>
-                            <div id="node-config-input-csv-editor" class="node-text-editor" style="height:300px; min-height:200px; width:100%"></div>
-                            <input type="hidden" id="node-config-input-csv" data-i18n="[placeholder]knxUltimate-config.ets.ga_list_help" />
-                        </div>
-                    </div>
-                    <div class="form-row" style="margin-top:12px">
-                        <label for="node-config-input-stopETSImportIfNoDatapoint">
-                            <i class="fa fa-question-circle"></i>
-                            <span data-i18n="knxUltimate-config.ets.help_ga"></span>
-                        </label>
-                        <select id="node-config-input-stopETSImportIfNoDatapoint" style="width:210px">
-                            <option value="stop" data-i18n="knxUltimate-config.ets.import_select_stop"></option>
-                            <option value="fake" data-i18n="knxUltimate-config.ets.import_select_fake"></option>
-                            <option value="skip" data-i18n="knxUltimate-config.ets.import_select_skip"></option>
-                        </select>
-                    </div>
-                </div>
-            </div>                       
-        </p>
-    </div>
-
-    <div id="tabs-4">
-        <p>
+            <div class="knx-preview"><span data-i18n="knxUltimate-config.ui.preview"></span> <span class="knx-preview-dot"></span> <span id="knxUltimate-status-preview"></span></div>
+            <h4><span data-i18n="knxUltimate-config.ui.section_editor"></span></h4>
+            <div class="form-row form-row-checkbox" data-help="advanced.enable_flow_bubbles_help">
+                <input type="checkbox" id="node-config-input-enableFlowBubbles">
+                <label for="node-config-input-enableFlowBubbles"><span data-i18n="knxUltimate-config.advanced.enable_flow_bubbles"></span></label>
+            </div>
+        </div>
+        <div id="knxUltimate-tab-advanced">
+            <h4><span data-i18n="knxUltimate-config.ui.section_telegrams"></span></h4>
+            <div class="form-row" data-help="ui.help_delay">
+                <label for="node-config-input-delaybetweentelegrams"><i class="fa fa-hourglass-start"></i> <span data-i18n="knxUltimate-config.advanced.delaybetweentelegrams"></span></label>
+                <input type="number" id="node-config-input-delaybetweentelegrams" class="knx-short">
+                <span class="knx-unit"><span data-i18n="knxUltimate-config.ui.unit_ms"></span></span>
+            </div>
+            <div class="form-row" data-help="ui.help_read_delay">
+                <label for="node-config-input-initialReadDelay"><i class="fa fa-hourglass-start"></i> <span data-i18n="knxUltimate-config.advanced.initialReadDelay"></span></label>
+                <input type="number" id="node-config-input-initialReadDelay" class="knx-short" min="0" max="5000" placeholder="100">
+                <span class="knx-unit"><span data-i18n="knxUltimate-config.ui.unit_ms_startup"></span></span>
+            </div>
+            <div class="form-row form-row-checkbox" data-help="ui.help_repeated">
+                <input type="checkbox" id="node-config-input-ignoreTelegramsWithRepeatedFlag">
+                <label for="node-config-input-ignoreTelegramsWithRepeatedFlag"><span data-i18n="knxUltimate-config.advanced.ignoreTelegramsWithRepeatedFlag"></span></label>
+            </div>
+            <h4><span data-i18n="knxUltimate-config.ui.section_ack"></span></h4>
+            <div class="form-row form-row-checkbox" data-help="advanced.suppress_ack_help">
+                <input type="checkbox" id="node-config-input-suppressACKRequest">
+                <label for="node-config-input-suppressACKRequest"><span data-i18n="knxUltimate-config.advanced.suppress_ack"></span></label>
+            </div>
+            <div class="form-row" data-help="advanced.wait_tunneling_ack_help">
+                <label for="node-config-input-waitForTunnelingAck"><i class="fa fa-exchange"></i> <span data-i18n="knxUltimate-config.advanced.wait_tunneling_ack"></span></label>
+                <select id="node-config-input-waitForTunnelingAck">
+                    <option value="auto" data-i18n="knxUltimate-config.advanced.wait_tunneling_ack_auto"></option>
+                    <option value="yes" data-i18n="knxUltimate-config.advanced.wait_tunneling_ack_yes"></option>
+                    <option value="no" data-i18n="knxUltimate-config.advanced.wait_tunneling_ack_no"></option>
+                </select>
+            </div>
+            <h4><span data-i18n="knxUltimate-config.ui.section_disk"></span></h4>
+            <div class="form-row" data-help="file_cache.description">
+                <label for="node-config-input-fileCacheMode"><i class="fa fa-hdd-o"></i> <span data-i18n="knxUltimate-config.file_cache.mode"></span></label>
+                <select id="node-config-input-fileCacheMode">
+                    <option value="freshness" data-i18n="knxUltimate-config.file_cache.mode_freshness"></option>
+                    <option value="balanced" data-i18n="knxUltimate-config.file_cache.mode_balanced"></option>
+                    <option value="disabled" data-i18n="knxUltimate-config.file_cache.mode_disabled"></option>
+                    <option value="custom" data-i18n="knxUltimate-config.file_cache.mode_custom"></option>
+                </select>
+            </div>
+            <div class="form-tips knx-note knx-file-cache-disabled-tip" id="knxUltimate-fileCacheDisabled-tip" style="display:none"></div>
+            <div class="form-row" id="knxUltimate-fileCacheInterval-row" style="display:none">
+                <label for="node-config-input-fileCacheInterval"><i class="fa fa-clock-o"></i> <span data-i18n="knxUltimate-config.file_cache.interval"></span></label>
+                <input type="number" id="node-config-input-fileCacheInterval" class="knx-short" min="1">
+                <select id="node-config-input-fileCacheIntervalUnit" class="knx-medium">
+                    <option value="s" data-i18n="knxUltimate-config.file_cache.unit_seconds"></option>
+                    <option value="m" data-i18n="knxUltimate-config.file_cache.unit_minutes"></option>
+                    <option value="h" data-i18n="knxUltimate-config.file_cache.unit_hours"></option>
+                    <option value="d" data-i18n="knxUltimate-config.file_cache.unit_days"></option>
+                </select>
+            </div>
+            <h4><span data-i18n="knxUltimate-config.ui.section_log"></span></h4>
             <div class="form-row">
-                <label for="node-config-input-loglevel">
-                    <i class="fa fa-question-circle"></i>
-                    <span data-i18n="knxUltimate-config.advanced.log_level"></span>
-                </label>
-                <select id="node-config-input-loglevel" style="width:40%;">
+                <label for="node-config-input-loglevel"><i class="fa fa-file-text-o"></i> <span data-i18n="knxUltimate-config.advanced.log_level"></span></label>
+                <select id="node-config-input-loglevel">
                     <option value="disable" data-i18n="knxUltimate-config.advanced.select_silent"></option>
                     <option value="error" data-i18n="knxUltimate-config.advanced.select_error"></option>
                     <option value="warn" data-i18n="knxUltimate-config.advanced.select_warning"></option>
@@ -1646,42 +1567,9 @@
                     <option value="debug" data-i18n="knxUltimate-config.advanced.select_debug"></option>
                 </select>
             </div>
-
-            <div class="form-row">
-                <label for="node-config-input-fileCacheMode">
-                    <i class="fa fa-hdd-o"></i>
-                    <span data-i18n="knxUltimate-config.file_cache.mode"></span>
-                </label>
-                <select id="node-config-input-fileCacheMode" style="width:60%;">
-                    <option value="freshness" data-i18n="knxUltimate-config.file_cache.mode_freshness"></option>
-                    <option value="balanced" data-i18n="knxUltimate-config.file_cache.mode_balanced"></option>
-                    <option value="disabled" data-i18n="knxUltimate-config.file_cache.mode_disabled"></option>
-                    <option value="custom" data-i18n="knxUltimate-config.file_cache.mode_custom"></option>
-                </select>
-            </div>
-            <div class="form-tips knx-file-cache-disabled-tip" id="knxUltimate-fileCacheDisabled-tip" style="display:none;"></div>
-
-            <div class="form-row" id="knxUltimate-fileCacheInterval-row" style="display:none;">
-                <label for="node-config-input-fileCacheInterval">
-                    <i class="fa fa-clock-o"></i>
-                    <span data-i18n="knxUltimate-config.file_cache.interval"></span>
-                </label>
-                <input type="number" id="node-config-input-fileCacheInterval" min="1" style="width:100px;">
-                <select id="node-config-input-fileCacheIntervalUnit" style="width:120px;">
-                    <option value="s" data-i18n="knxUltimate-config.file_cache.unit_seconds"></option>
-                    <option value="m" data-i18n="knxUltimate-config.file_cache.unit_minutes"></option>
-                    <option value="h" data-i18n="knxUltimate-config.file_cache.unit_hours"></option>
-                    <option value="d" data-i18n="knxUltimate-config.file_cache.unit_days"></option>
-                </select>
-            </div>
-
-            <div class="form-tips" data-i18n="[html]knxUltimate-config.file_cache.description"></div>
-        </p>
+        </div>
     </div>
-    </div>
-
-    </div>
-
+</div>
 </script>
 
 <script type="text/html" data-help-name="knxUltimate-config">

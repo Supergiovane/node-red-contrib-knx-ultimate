@@ -1,5 +1,12 @@
 {
   "knxUltimateIoTBridge": {
+    "ui": {
+      "tab_mqtt": "MQTT",
+      "tab_ga": "Group addresses",
+      "section_options": "Options",
+      "section_broker": "Broker",
+      "section_discovery": "Entities in Home Assistant"
+    },
     "title": "MQTT Home Assistant - IoT",
     "paletteLabel": "MQTT Home Assistant - IoT",
     "node-input-server": "KNX Gateway",

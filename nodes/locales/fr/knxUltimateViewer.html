@@ -19,7 +19,7 @@ Sélectionnez un Viewer, recherchez dans la liste ou parcourez les pages pour co
 
 Le nœud Viewer actif enregistre automatiquement l’historique dans des fichiers sous `userDir/knxultimatestorage/viewer`, séparément pour chaque Viewer et passerelle. Les changements datant de plus de 24 heures sont supprimés automatiquement. Après un redémarrage de Node-RED, le Viewer recharge l’historique encore compris dans cette période.
 
-> 💾 Le moment où les fichiers d'historique sont écrits sur le disque dépend du **contrôle du cache fichiers** de la passerelle KNX. Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED. Voir l'onglet **Contrôle du cache fichiers** de la passerelle KNX.
+> 💾 Le moment où les fichiers d'historique sont écrits sur le disque dépend de la passerelle KNX (onglet Avancé, **Écriture sur disque**). Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED.
 
 L’enregistrement commence lorsque le Viewer mis à jour est déployé et en fonctionnement. Il ne reconstitue pas le trafic antérieur du bus.
 
@@ -33,5 +33,5 @@ Le nœud conserve ses trois sorties existantes :
 
 Le moniteur web peut être utilisé sans connecter ces sorties.
 
-[KNX Viewer](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/fr-knxUltimateViewer)
+[KNX Viewer](https://www.maxsupervibe.com/fr/docs/knx-ultimate/knxultimateviewer/)
 </script>

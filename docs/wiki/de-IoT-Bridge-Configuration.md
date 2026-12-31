@@ -29,6 +29,8 @@ Der Node hat einen **Modus**-Schalter:
 
 Voraussetzungen: ein MQTT-Broker, der sowohl von Node-RED als auch von Home Assistant erreichbar ist, mit aktivierter MQTT-Integration in HA. Alle Entitäten werden unter einem einzigen HA-Gerät mit dem Namen des Nodes gruppiert.
 
+In diesem Modus sind die Einstellungen auf drei Tabs verteilt: **MQTT** (Broker und Entitäten), **Gruppenadressen** und **Rollläden & Thermostate**.
+
 | Feld | Zweck |
 | -- | -- |
 | **KNX-Bus-Verbindung** | *Eigenständig* (Standard): der Knoten kommuniziert direkt mit dem KNX-Gateway und zeigt keine Ein-/Ausgangs-Pins. *Flow-Nachrichten*: der Knoten zeigt einen Eingangs- und einen Ausgangs-Pin — verbinden Sie den Ausgang eines KNXUltimate-Knotens im **Universal**-Modus mit dem Eingangs-Pin (KNX-Bus → MQTT) und den Ausgangs-Pin mit dem Eingang eines weiteren KNXUltimate-Knotens im **Universal**-Modus (MQTT → KNX-Bus). |

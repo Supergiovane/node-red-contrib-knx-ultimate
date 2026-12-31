@@ -37,6 +37,8 @@ Home Assistant Translator ha un ingresso e un’uscita e non richiede un gateway
 
 Cambiare funzione nell’editor mostra le relative impostazioni in anteprima. **Annulla** mantiene la configurazione salvata in precedenza. I collegamenti nella tabella aprono impostazioni ed esempi della singola funzione; le pagine di riferimento descrivono queste funzioni di KNX Utility.
 
+Le impostazioni di ogni funzione sono raccolte in sezioni con un titolo, sempre visibili. Il pulsante **?** accanto a un'opzione ne apre la spiegazione; nel Controllo carichi ogni carico ha il suo riquadro.
+
 ## Aggiornare alla versione 8
 
 I vecchi nodi separati vengono convertiti dalla migrazione guidata quando passi alla versione 8. La conversione conserva ID, impostazioni e collegamenti e scarica un backup dei flow prima di modificare qualsiasi cosa.

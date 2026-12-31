@@ -1,5 +1,9 @@
 {
   "knxUltimateGlobalContext": {
+    "ui": {
+      "help_expose": "Vengono create due variabili: il nome con _READ contiene i valori degli indirizzi di gruppo, il nome con _WRITE li invia al bus. Se non devi scrivere sul bus, scegli la sola lettura.",
+      "help_interval": "Ogni quanto il nodo controlla la variabile _WRITE e ne invia il contenuto al bus."
+    },
     "paletteLabel": "Contesto globale KNX",
     "title": "Variabile Globale KNX",
     "node-input-name": "Nome variabile (no spazi, solo [a-z])",

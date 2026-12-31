@@ -1,4 +1,6 @@
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/htmlUtils.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxEditorUI.js"></script>
+<link rel="stylesheet" href="resources/node-red-contrib-knx-ultimate/knxEditorUI.css">
 
 <script type="text/javascript">
     RED.nodes.registerType('knxUltimateRouterFilter', {
@@ -47,6 +49,16 @@
             $("#node-input-rewriteGA").on("change", toggleRewrite);
             $("#node-input-rewriteSource").on("change", toggleRewrite);
             toggleRewrite();
+
+            // The patterns are used only when the filter is on
+            ["ga", "src"].forEach(name => {
+                const $mode = $("#node-input-" + name + "Mode");
+                const togglePatterns = () => $("#knx-router-filter-" + name + "-patterns-row").toggle(($mode.val() || "off") !== "off");
+                $mode.on("change", togglePatterns);
+                togglePatterns();
+                window.KNXUltimateEditorUI.bindChoice($("#knx-router-filter-" + name + "-buttons"), $mode);
+            });
+            window.KNXUltimateEditorUI.init($(".knx-ui"), key => this._('knxUltimateRouterFilter.' + key));
         },
         oneditsave: function () {
             try { RED.sidebar.show("info"); } catch (error) { }
@@ -58,81 +70,68 @@
 </script>
 
 <script type="text/html" data-template-name="knxUltimateRouterFilter">
-  <div class="form-row" style="margin-bottom:10px;">
-    <span style="color:#ff0000"><i class="fa fa-youtube"></i></span>&nbsp;<a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E"><b>KNX-Ultimate video tutorials (YouTube playlist)</b></a>
-  </div>
-    <div class="form-row">
-        <b><span data-i18n="knxUltimateRouterFilter.title"></span></b>&nbsp&nbsp<span style="color:red" &nbsp &nbsp<i class="fa fa-youtube"></i></span>&nbsp<a
-            target="_blank" href="https://youtu.be/fGT6BrkTkiM"><u><span data-i18n="common.youtube_sample"></span></u></a>
-        <br/><br/>
-    </div>
-
+<div class="knx-ui">
+    <div class="knx-video"><i class="fa fa-youtube-play knx-youtube"></i> <a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E">KNX-Ultimate video tutorials (YouTube playlist)</a> &nbsp; <a target="_blank" href="https://youtu.be/fGT6BrkTkiM"><span data-i18n="common.youtube_sample"></span></a></div>
     <div class="form-row">
         <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="knxUltimateRouterFilter.properties.name"></span></label>
-        <input type="text" id="node-input-name" data-i18n="[placeholder]knxUltimateRouterFilter.properties.name" style="flex:1 1 240px; min-width:240px; max-width:240px;">
+        <input type="text" id="node-input-name" data-i18n="[placeholder]knxUltimateRouterFilter.properties.name">
     </div>
-
-    <div class="form-row">
-        <b><span data-i18n="knxUltimateRouterFilter.sections.events"></span></b>
+    <h4><span data-i18n="knxUltimateRouterFilter.sections.events"></span></h4>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-allowWrite">
+        <label for="node-input-allowWrite"><span data-i18n="knxUltimateRouterFilter.properties.allowWrite"></span></label>
     </div>
-    <div class="form-row">
-        <input type="checkbox" id="node-input-allowWrite" style="display:inline-block; width:auto; vertical-align:top;">
-        <label style="width:auto" for="node-input-allowWrite">&nbsp;&nbsp;<span data-i18n="knxUltimateRouterFilter.properties.allowWrite"></span></label>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-allowResponse">
+        <label for="node-input-allowResponse"><span data-i18n="knxUltimateRouterFilter.properties.allowResponse"></span></label>
     </div>
-    <div class="form-row">
-        <input type="checkbox" id="node-input-allowResponse" style="display:inline-block; width:auto; vertical-align:top;">
-        <label style="width:auto" for="node-input-allowResponse">&nbsp;&nbsp;<span data-i18n="knxUltimateRouterFilter.properties.allowResponse"></span></label>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-allowRead">
+        <label for="node-input-allowRead"><span data-i18n="knxUltimateRouterFilter.properties.allowRead"></span></label>
     </div>
+    <h4><span data-i18n="knxUltimateRouterFilter.sections.ga"></span></h4>
     <div class="form-row">
-        <input type="checkbox" id="node-input-allowRead" style="display:inline-block; width:auto; vertical-align:top;">
-        <label style="width:auto" for="node-input-allowRead">&nbsp;&nbsp;<span data-i18n="knxUltimateRouterFilter.properties.allowRead"></span></label>
-    </div>
-
-    <div class="form-row">
-        <b><span data-i18n="knxUltimateRouterFilter.sections.ga"></span></b>
-    </div>
-    <div class="form-row">
-        <label style="width:120px" for="node-input-gaMode"><span data-i18n="knxUltimateRouterFilter.properties.mode"></span></label>
-        <select style="width:calc(100% - 130px)" id="node-input-gaMode">
+        <label><i class="fa fa-filter"></i> <span data-i18n="knxUltimateRouterFilter.properties.mode"></span></label>
+        <span class="knx-yes-no knx-choice" id="knx-router-filter-ga-buttons" role="group"><button type="button" value="off"><span data-i18n="knxUltimateRouterFilter.selectlists.mode.off"></span></button><button type="button" value="allow"><span data-i18n="knxUltimateRouterFilter.selectlists.mode.allow"></span></button><button type="button" value="block"><span data-i18n="knxUltimateRouterFilter.selectlists.mode.block"></span></button></span>
+        <select id="node-input-gaMode" style="display:none">
             <option value="off" data-i18n="knxUltimateRouterFilter.selectlists.mode.off"></option>
             <option value="allow" data-i18n="knxUltimateRouterFilter.selectlists.mode.allow"></option>
             <option value="block" data-i18n="knxUltimateRouterFilter.selectlists.mode.block"></option>
         </select>
     </div>
-    <div class="form-row">
-        <label for="node-input-gaPatterns"><i class="fa fa-filter"></i> <span data-i18n="knxUltimateRouterFilter.properties.gaPatterns"></span></label>
-        <textarea style="width:100%; height:80px;" id="node-input-gaPatterns" data-i18n="[placeholder]knxUltimateRouterFilter.placeholder.gaPatterns"></textarea>
+    <div class="form-row form-row-top" id="knx-router-filter-ga-patterns-row" data-help="ui.help_ga_patterns">
+        <label for="node-input-gaPatterns"><i class="fa fa-list"></i> <span data-i18n="knxUltimateRouterFilter.properties.gaPatterns"></span></label>
+        <textarea id="node-input-gaPatterns" rows="4" data-i18n="[placeholder]knxUltimateRouterFilter.placeholder.gaPatterns"></textarea>
     </div>
-    <div class="form-row">
-        <input type="checkbox" id="node-input-rewriteGA" style="display:inline-block; width:auto; vertical-align:top;">
-        <label style="width:auto" for="node-input-rewriteGA">&nbsp;&nbsp;<span data-i18n="knxUltimateRouterFilter.properties.rewriteGA"></span></label>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-rewriteGA">
+        <label for="node-input-rewriteGA"><span data-i18n="knxUltimateRouterFilter.properties.rewriteGA"></span></label>
     </div>
-    <div class="form-row" id="knx-router-filter-ga-rewrite-row">
+    <div class="form-row form-row-top" id="knx-router-filter-ga-rewrite-row" data-help="ui.help_rewrite">
         <label for="node-input-gaRewriteRules"><i class="fa fa-random"></i> <span data-i18n="knxUltimateRouterFilter.properties.gaRewriteRules"></span></label>
-        <textarea style="width:100%; height:90px;" id="node-input-gaRewriteRules" data-i18n="[placeholder]knxUltimateRouterFilter.placeholder.gaRewriteRules"></textarea>
+        <textarea id="node-input-gaRewriteRules" rows="4" data-i18n="[placeholder]knxUltimateRouterFilter.placeholder.gaRewriteRules"></textarea>
     </div>
-
+    <h4><span data-i18n="knxUltimateRouterFilter.sections.src"></span></h4>
     <div class="form-row">
-        <b><span data-i18n="knxUltimateRouterFilter.sections.src"></span></b>
-    </div>
-    <div class="form-row">
-        <label style="width:120px" for="node-input-srcMode"><span data-i18n="knxUltimateRouterFilter.properties.mode"></span></label>
-        <select style="width:calc(100% - 130px)" id="node-input-srcMode">
+        <label><i class="fa fa-filter"></i> <span data-i18n="knxUltimateRouterFilter.properties.mode"></span></label>
+        <span class="knx-yes-no knx-choice" id="knx-router-filter-src-buttons" role="group"><button type="button" value="off"><span data-i18n="knxUltimateRouterFilter.selectlists.mode.off"></span></button><button type="button" value="allow"><span data-i18n="knxUltimateRouterFilter.selectlists.mode.allow"></span></button><button type="button" value="block"><span data-i18n="knxUltimateRouterFilter.selectlists.mode.block"></span></button></span>
+        <select id="node-input-srcMode" style="display:none">
             <option value="off" data-i18n="knxUltimateRouterFilter.selectlists.mode.off"></option>
             <option value="allow" data-i18n="knxUltimateRouterFilter.selectlists.mode.allow"></option>
             <option value="block" data-i18n="knxUltimateRouterFilter.selectlists.mode.block"></option>
         </select>
     </div>
-    <div class="form-row">
-        <label for="node-input-srcPatterns"><i class="fa fa-filter"></i> <span data-i18n="knxUltimateRouterFilter.properties.srcPatterns"></span></label>
-        <textarea style="width:100%; height:80px;" id="node-input-srcPatterns" data-i18n="[placeholder]knxUltimateRouterFilter.placeholder.srcPatterns"></textarea>
+    <div class="form-row form-row-top" id="knx-router-filter-src-patterns-row" data-help="ui.help_src_patterns">
+        <label for="node-input-srcPatterns"><i class="fa fa-list"></i> <span data-i18n="knxUltimateRouterFilter.properties.srcPatterns"></span></label>
+        <textarea id="node-input-srcPatterns" rows="4" data-i18n="[placeholder]knxUltimateRouterFilter.placeholder.srcPatterns"></textarea>
     </div>
-    <div class="form-row">
-        <input type="checkbox" id="node-input-rewriteSource" style="display:inline-block; width:auto; vertical-align:top;">
-        <label style="width:auto" for="node-input-rewriteSource">&nbsp;&nbsp;<span data-i18n="knxUltimateRouterFilter.properties.rewriteSource"></span></label>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-rewriteSource">
+        <label for="node-input-rewriteSource"><span data-i18n="knxUltimateRouterFilter.properties.rewriteSource"></span></label>
     </div>
-    <div class="form-row" id="knx-router-filter-src-rewrite-row">
+    <div class="form-row form-row-top" id="knx-router-filter-src-rewrite-row" data-help="ui.help_rewrite">
         <label for="node-input-srcRewriteRules"><i class="fa fa-random"></i> <span data-i18n="knxUltimateRouterFilter.properties.srcRewriteRules"></span></label>
-        <textarea style="width:100%; height:90px;" id="node-input-srcRewriteRules" data-i18n="[placeholder]knxUltimateRouterFilter.placeholder.srcRewriteRules"></textarea>
+        <textarea id="node-input-srcRewriteRules" rows="4" data-i18n="[placeholder]knxUltimateRouterFilter.placeholder.srcRewriteRules"></textarea>
     </div>
+</div>
 </script>

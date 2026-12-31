@@ -1,5 +1,8 @@
 {
   "knxUltimateStaircase": {
+    "ui": {
+      "section_timer": "Timer"
+    },
     "title": "Staircase light",
     "paletteLabel": "Staircase",
     "node-input-server": "KNX Gateway",

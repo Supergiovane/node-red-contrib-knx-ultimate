@@ -1,5 +1,12 @@
 {
     "knxUltimateAlerter": {
+        "ui": {
+            "section_cycle": "提醒周期",
+            "list_description": "每行是一个设备：组地址（或用于输入消息的名称）、短名称和长名称。",
+            "ph_ga": "1/1/1 或名称",
+            "ph_name": "名称（最多 14 个字符）",
+            "ph_long": "长名称"
+        },
         "paletteLabel": "KNX 警报器",
         "title": "KNX 警报节点",
       
@@ -11,7 +18,7 @@
             "node-input-initialread": "在连接/重新连接时读取每个设备的值",
             "node-input-initialread0": "不使用",
             "node-input-initialread1": "从KNX总线读取",
-            "node-input-initialreadGAInRules": "Read states at start/reconnection"
+            "node-input-initialreadGAInRules": "启动/重新连接时读取状态"
         },
         "selectlists": {
             "manualstart": "通过传入消息手动启动警报周期",

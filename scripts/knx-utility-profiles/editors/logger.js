@@ -52,13 +52,6 @@ RED.nodes.registerType('knxUltimateLogger', {
       RED.sidebar.show('help')
     } catch (error) { }
 
-    $('#mlxETSFileAccordion').accordion({
-      header: 'h3',
-      heightStyle: 'content',
-      collapsible: true,
-      active: false
-    })
-
     const nodeId = this.id
     const resolveAdminRoot = () => {
       const raw = (RED.settings && typeof RED.settings.httpAdminRoot === 'string') ? RED.settings.httpAdminRoot : '/'

@@ -54,13 +54,6 @@ RED.nodes.registerType('knxUltimateWatchDog', {
       RED.sidebar.show('help')
     } catch (error) { }
 
-    $('#advancedOptionsAccordion').accordion({
-      header: 'h3',
-      heightStyle: 'content',
-      collapsible: true,
-      active: false
-    })
-
     const KNX_GA_CACHE = node._knxGaCache || (node._knxGaCache = new Map())
 
     const resolveKnxServerValue = () => {

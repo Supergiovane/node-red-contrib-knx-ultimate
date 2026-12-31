@@ -7,6 +7,8 @@ Il pulsante di conversione trasforma tutti e undici i tipi legacy compatibili in
 
 Dopo la conferma e prima di modificare i nodi, il browser avvia automaticamente il download di un backup JSON con data e ora di tutti i flow attualmente nell’editor, inclusi schede, subflow, nodi di configurazione, gruppi e collegamenti. Il file usa il formato di esportazione standard di Node-RED e può essere reimportato. Le credenziali dichiarate dai nodi sono escluse, come nell’esportazione standard. Il browser può chiedere dove salvare il file. Se non è possibile preparare il backup o avviarne il download, nessun nodo viene convertito.
 
+Le impostazioni di ogni funzione sono raccolte in sezioni con un titolo, sempre visibili. Il pulsante **?** accanto a un'opzione ne apre la spiegazione; nel Controllo carichi ogni carico ha il suo riquadro.
+
 <a id="knx-utility-help-alerter"></a>
 
 ## Alerter
@@ -153,7 +155,7 @@ msg = {
 
 ## Esempio
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleAlerter">FAI CLIC QUI PER L'ESEMPIO</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/samplealerter/">FAI CLIC QUI PER L'ESEMPIO</a>
 
 <br/>
 <br/>
@@ -163,7 +165,7 @@ msg = {
 
 ## AutoResponder
 
-> 💾 Il momento in cui i valori memorizzati vengono scritti su disco dipende dal **File Cache Control** del gateway KNX. Con **Disattiva scrittura** restano solo in memoria e vengono persi ad ogni riavvio di Node-RED. Vedi il tab **File Cache Control** del gateway KNX.
+> 💾 Il momento in cui i valori memorizzati vengono scritti su disco dipende dal gateway KNX (scheda Avanzate, **Scrittura su disco**). Con **Disattiva scrittura** restano solo in memoria e vengono persi ad ogni riavvio di Node-RED.
 
 Questo nodo risponde alle richieste di lettura del bus KNX.</p>
 
@@ -304,7 +306,7 @@ Il WatchDog è molto utile per notificare errori e problemi di connessione: puoi
 
 <img src="https://raw.githubusercontent.com/Supergiovane/node-red-contrib-knx-ultimate/master/img/wiki/WatchDogEthernetKNXTPLevel.png" width="90%"><br/>
 
-#### Opzioni avanzate
+#### Controllo della connessione
 
 | Proprietà | Descrizione |
 |--|--|
@@ -317,7 +319,7 @@ Il WatchDog emette sempre i propri messaggi di controllo del BUS e di comando. Q
 
 **In caso di problema di connessione rilevato dal WatchDog**
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/WatchDog-Configuration" target="_blank">Vedi qui.</a>
+<a href="https://www.maxsupervibe.com/it/docs/knx-ultimate/watchdog-configuration/" target="_blank">Vedi qui.</a>
 
 ```javascript
 
@@ -445,7 +447,7 @@ return msg;
 
 #### Vedi anche
 
-[Sample WatchDog](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---WatchDog)
+[Sample WatchDog](https://www.maxsupervibe.com/docs/knx-ultimate/sample-watchdog/)
 
 <a id="knx-utility-help-globalcontext"></a>
 
@@ -519,20 +521,20 @@ global.set("KNXContextBanana_WRITE", toSend);
 
 #### Esempio completo
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleGlobalContextNode" target="_blank"><i class="fa fa-info-circle"></i> Vedi questo esempio</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/sampleglobalcontextnode/" target="_blank"><i class="fa fa-info-circle"></i> Vedi questo esempio</a>
 
 <a id="knx-utility-help-logger"></a>
 
 ## Logger
 
-> 💾 Il momento in cui i dati del file XML di **Emetti il payload e salva su file** vengono scritti su disco dipende dal **File Cache Control** del gateway KNX. Con **Disattiva scrittura** restano solo in memoria e vengono persi ad ogni riavvio di Node-RED. Vedi il tab **File Cache Control** del gateway KNX.
+> 💾 Il momento in cui i dati del file XML di **Emetti il payload e salva su file** vengono scritti su disco dipende dal gateway KNX (scheda Avanzate, **Scrittura su disco**). Con **Disattiva scrittura** restano solo in memoria e vengono persi ad ogni riavvio di Node-RED.
 
 ### Logger
 
 Il nodo Logger registra tutti i telegrammi e produce un file compatibile con l'XML del bus monitor ETS.
 
 Puoi salvarlo su disco (nodo file) oppure inviarlo, ad esempio, a un server FTP. Il file può essere letto in ETS per diagnosi o per il replay dei telegrammi.
-Il nodo può anche contare i telegrammi al secondo (o con l'intervallo che preferisci). <br/> <a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample" target="_blank">Esempi qui.</a>
+Il nodo può anche contare i telegrammi al secondo (o con l'intervallo che preferisci). <br/> <a href="https://www.maxsupervibe.com/it/docs/knx-ultimate/logger-sample/" target="_blank">Esempi qui.</a>
 
 #### Impostazioni
 
@@ -646,7 +648,7 @@ return msg;
 
 #### Vedi anche
 
-- [Sample Logger](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample)
+- [Sample Logger](https://www.maxsupervibe.com/it/docs/knx-ultimate/logger-sample/)
 
 <a id="knx-utility-help-staircase"></a>
 
@@ -792,7 +794,7 @@ return msg;
 
 ## Controllo scene
 
-> 💾 Il momento in cui i dati delle scene salvate vengono scritti su disco dipende dal **File Cache Control** del gateway KNX. Con **Disattiva scrittura** restano solo in memoria e vengono persi ad ogni riavvio di Node-RED. Vedi il tab **File Cache Control** del gateway KNX.
+> 💾 Il momento in cui i dati delle scene salvate vengono scritti su disco dipende dal gateway KNX (scheda Avanzate, **Scrittura su disco**). Con **Disattiva scrittura** restano solo in memoria e vengono persi ad ogni riavvio di Node-RED.
 
 ### Scene Controller
 
@@ -885,7 +887,7 @@ return msg;
 
 #### Vedi anche
 
-[Sample Scene Controller](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Sample-Scene-Node)
+[Sample Scene Controller](https://www.maxsupervibe.com/docs/knx-ultimate/sample-scene-node/)
 
 <a id="knx-utility-help-loadcontrol"></a>
 
@@ -952,7 +954,7 @@ msg = {
 
 ### Esempio
 
-<a href = "https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleLoadControl"> fai clic qui per l'esempio </a>
+<a href = "https://www.maxsupervibe.com/docs/knx-ultimate/sampleloadcontrol/"> fai clic qui per l'esempio </a>
 
 <br/>
 

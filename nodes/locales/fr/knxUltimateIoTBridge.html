@@ -11,6 +11,8 @@ Créez des ponts bidirectionnels entre des adresses de groupe KNX et des canaux 
 
 Une passerelle MQTT native avec découverte Home Assistant. Nécessite un broker MQTT accessible à la fois par Node-RED et Home Assistant, avec l'intégration MQTT activée dans HA. Toutes les entités apparaissent sous un seul appareil portant le nom de ce nœud.
 
+Dans ce mode, les réglages sont dans trois onglets : **MQTT** (broker et entités), **Adresses de groupe** et **Volets et thermostats**.
+
 - **Connexion au bus KNX** — comment le nœud échange les télégrammes avec KNX :
     - *Autonome* (par défaut) — le nœud communique directement avec la passerelle KNX et n'a pas de broches d'entrée/sortie.
     - *Messages de flux* — le nœud affiche une broche d'entrée et une de sortie. Reliez la sortie d'un nœud KNXUltimate en mode **Universel** à la broche d'entrée (bus KNX → MQTT) et la broche de sortie à l'entrée d'un autre nœud KNXUltimate en mode **Universel** (MQTT → bus KNX).

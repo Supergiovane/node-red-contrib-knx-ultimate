@@ -1,5 +1,11 @@
 {
   "knxUltimateWatchDog": {
+    "ui": {
+      "section_check": "Controllo della connessione",
+      "section_options": "Opzioni",
+      "help_level": "<b>Ethernet</b> controlla solo l'interfaccia KNX/IP. <b>Ethernet + KNX</b> controlla anche il cavo del bus: il nodo chiede a un dispositivo reale il valore di un indirizzo di gruppo e aspetta la risposta.",
+      "help_errors": "Invia un messaggio anche quando un altro nodo KNX dello stesso gateway va in errore."
+    },
     "paletteLabel": "WatchDog KNX",
     "title": "Watchdog",
     "properties": {

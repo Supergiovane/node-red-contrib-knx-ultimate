@@ -1,5 +1,13 @@
 {
   "knxUltimateMultiRouting": {
+    "ui": {
+      "section_loops": "Opzioni di instradamento",
+      "help_mode": "<b>Gateway</b>: il nodo riceve e invia i telegrammi di un gateway KNX. <b>Server</b>: il nodo è lui stesso un'interfaccia KNX/IP, alla quale si collegano altri programmi.",
+      "help_drop": "Evita che un telegramma giri in tondo quando colleghi più gateway tra loro.",
+      "help_respect": "Ogni telegramma KNX ha un contatore dei router che può ancora attraversare. A 0 il telegramma non viene inoltrato.",
+      "help_decrement": "Il nodo abbassa il contatore di uno, come fa un router KNX. Quando arriva a 0, il telegramma viene scartato.",
+      "help_advertise": "L'indirizzo IP che i client devono usare per inviare i dati a questo server. Compilalo se un client risulta connesso ma non arrivano telegrammi, per esempio con Docker, una macchina virtuale o più schede di rete."
+    },
     "title": "KNX Multi Routing",
     "properties": {
       "mode": "Modalità",

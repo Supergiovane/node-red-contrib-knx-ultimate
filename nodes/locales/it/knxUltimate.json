@@ -1,5 +1,25 @@
 {
     "knxUltimate": {
+        "ui": {
+            "tab_send": "Invio",
+            "tab_receive": "Ricezione",
+            "tab_general": "Generale",
+            "tab_function": "Funzione KNX",
+            "section_telegrams": "Telegrammi",
+            "section_format": "Valori numerici",
+            "section_message": "Messaggio in uscita",
+            "section_button": "Pulsante manuale",
+            "select_ga": "Scrivi o scegli un indirizzo di gruppo",
+            "import_ets": "Per usare la ricerca, importa gli indirizzi ETS nel gateway",
+            "insert": "Inserisci nel codice",
+            "function_description": "JavaScript facoltativo che modifica i messaggi inviati al bus o ricevuti dal bus. Se lo lasci vuoto, il nodo funziona senza.",
+            "help_ga": "<b>3-Livelli</b>: scrivi l'indirizzo o il suo nome, oppure sceglilo dalla lista ETS. <b>Flow</b>, <b>Globale</b> e <b>$Env</b>: scrivi il nome della variabile che contiene l'indirizzo; viene letta all'avvio. <b>Modalità universale</b>: il nodo lavora con tutti gli indirizzi di gruppo.",
+            "help_outputtype": "Il telegramma inviato quando arriva un messaggio all'ingresso. Per comandare un dispositivo serve Scrittura.",
+            "help_periodic": "Invia di nuovo l'ultimo valore del nodo a ogni intervallo, anche se non è cambiato e il filtro RBE è attivo.",
+            "help_response": "Una risposta è ciò che un dispositivo invia dopo una richiesta di lettura, per esempio quella fatta all'avvio.",
+            "help_read": "Un altro dispositivo chiede il valore di questo indirizzo. Attivalo se deve essere Node-RED a rispondere con un suo valore.",
+            "help_button": "Mostra un pulsante sul nodo nel flow, per inviare un comando a mano senza un nodo Inject. In modalità universale il pulsante non compare."
+        },
         "paletteLabel": "DISPOSITIVO KNX",
         "deployfirst": "PRIMA DI PROCEDERE DEVI CREARE IL TUO PRIMO GATEWAY.",
         "title": "Dispositivo KNX",
@@ -35,7 +55,7 @@
             "leaveempty": "Lascia vuoto per usare l'indirizzo di gruppo",
             "search": "Inizia a digitare per cercare",
             "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "Es: 0 per false, 1 per true, altrimenti qualsiasi valore",
-            "noETSWarning": "Non hai importato il file ETS. <br/> Il nodo tenterà di codificare/decodificare i telegrammi. <a href=\"https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/it-Device\" target='_blank'>Clicca qui per vedere l'help.</a>."
+            "noETSWarning": "Non hai importato il file ETS. <br/> Il nodo tenterà di codificare/decodificare i telegrammi. <a href=\"https://www.maxsupervibe.com/it/docs/knx-ultimate/device/\" target='_blank'>Clicca qui per vedere l'help.</a>."
         },
         "button": {
             "enable": "Mostra il pulsante manuale nell'editor",
@@ -70,13 +90,13 @@
             "OUTPUT": "OUTPUT (invio datagrammi sul bus KNX)",
             "INPUT": "INPUT (ricezione datagrammi dal bus KNX)",
             "NUMERICVALUES": "VALORI NUMERICI (le operazioni vengono eseguite in questo ordine)",
-            "notify-DPT3007": "Hai selezionato un DIM relativo. Per favore <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---Dimming'>clicca qui per vedere un esempio</a> e capire come gestire il relativo payload.",
-            "notify-DPT18001": "Hai selezionato un datapoint scena. Per favore <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---Control-a-scene-actuator'>clicca qui per vedere un esempio</a> per capire come gestire il relativo payload.",
+            "notify-DPT3007": "Hai selezionato un DIM relativo. Per favore <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-dimming/'>clicca qui per vedere un esempio</a> e capire come gestire il relativo payload.",
+            "notify-DPT18001": "Hai selezionato un datapoint scena. Per favore <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-control-a-scene-actuator/'>clicca qui per vedere un esempio</a> per capire come gestire il relativo payload.",
             "notify-NoETSFile": "La modalità universale richiede un file ETS valido per poter decodificare i tipi di dati e generare i nomi dei dispositivi. Incolla il file ETS nel nodo di configurazione. Se non usi il file ETS, il nodo funzionerà come ricevitore cieco (con decoding automatico dei datagrammi) ma è necessario passare il tipo di dati (oltre al valore) nel messaggio di input, per poter inviare qualcosa al BUS KNX.",
-            "notify-DPT232600": "Hai selezionato un datapoint RGB. Per favore <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---RGB-Color'>clicca qui per vedere un esempio</a> per capire come gestire il relativo payload.",
-            "notify-DPT251600": "Hai selezionato un datapoint RGBW. Per favore <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---RGBW-Color-plus-White'>clicca qui per vedere un esempio</a> per capire come gestire il relativo payload.",
-            "notify-DPT222": "Hai selezionato un datapoint 3x16 Bit. Per favore <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---DPT222'>clicca qui per vedere un esempio</a> per capire come gestire il relativo payload.",
-            "divVediEsempi": "<a href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-SamplesHome' target='_blank'><i class='fa fa-code'></i>&nbsp PER FAVORE PRENDITI 5 MINUTI PER VEDERE QUALCHE ESEMPIO QUI.</a>",
+            "notify-DPT232600": "Hai selezionato un datapoint RGB. Per favore <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-rgb-color/'>clicca qui per vedere un esempio</a> per capire come gestire il relativo payload.",
+            "notify-DPT251600": "Hai selezionato un datapoint RGBW. Per favore <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-rgbw-color-plus-white/'>clicca qui per vedere un esempio</a> per capire come gestire il relativo payload.",
+            "notify-DPT222": "Hai selezionato un datapoint 3x16 Bit. Per favore <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-dpt222/'>clicca qui per vedere un esempio</a> per capire come gestire il relativo payload.",
+            "divVediEsempi": "<a href='https://www.maxsupervibe.com/it/docs/knx-ultimate/sampleshome/' target='_blank'><i class='fa fa-code'></i>&nbsp PER FAVORE PRENDITI 5 MINUTI PER VEDERE QUALCHE ESEMPIO QUI.</a>",
             "Sample": "Esempio del payload del datapoint selezionato"
         },
         "selectlists": {

@@ -29,6 +29,8 @@ Bridge 节点将 KNX 电报标准化为适用于 IoT 传输（MQTT、REST、Modb
 
 要求：一个 Node-RED 和 Home Assistant 都能访问的 MQTT broker，并在 HA 中启用 MQTT 集成。所有实体都归在以该节点命名的同一个 HA 设备下。
 
+在此模式下，设置分布在三个选项卡中：**MQTT**（Broker 和实体）、**组地址** 和 **卷帘与温控器**。
+
 | 字段 | 用途 |
 | -- | -- |
 | **KNX 总线连接** | *独立*（默认）：节点直接与 KNX 网关通信，不显示输入/输出端口。*流消息*：节点显示一个输入端口和一个输出端口——将一个**通用**模式 KNXUltimate 节点的输出连接到输入端口（KNX 总线 → MQTT），并将输出端口连接到另一个**通用**模式 KNXUltimate 节点的输入（MQTT → KNX 总线）。 |

@@ -1,5 +1,16 @@
 {
     "knxUltimateLoadControl": {
+        "ui": {
+            "section_consumption": "Total consumption",
+            "section_loads": "Loads",
+            "loads_description": "When the limit is exceeded, the loads are switched off in this order, from the first to the last.",
+            "command": "Command",
+            "ph_name": "Name",
+            "help_mode": "<b>Automatic</b>: the node compares the consumption with the limit and switches the loads by itself. <b>Manual</b>: the loads change only when a message with <code>msg.shedding</code> arrives.",
+            "help_monitor": "The group address with the total consumption of the building, in watts.",
+            "help_limit": "The highest consumption that your meter allows. Above it, the node starts to switch off the loads.",
+            "help_inuse": "Optional: the group address with the consumption of this load. If the load is not in use, the node switches off the next one at the same time."
+        },
         "paletteLabel": "KNX Load Control",
         "title": "Load control",
         "primoaldistacco": "(this is the first to be switched off)",

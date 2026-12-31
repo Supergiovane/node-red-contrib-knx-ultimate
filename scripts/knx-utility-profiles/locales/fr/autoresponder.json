@@ -1,5 +1,8 @@
 {
   "knxUltimateAutoResponder": {
+    "ui": {
+      "help_respond": "Les adresses pour lesquelles ce nœud répond, en JSON. Exemple : <code>[{\"ga\":\"3/1/1..22\",\"dpt\":\"1.001\",\"default\":false}]</code>. dpt est facultatif si les adresses ETS sont dans la passerelle ; default est la valeur envoyée tant qu'aucune vraie valeur n'est connue."
+    },
     "paletteLabel": "Répondant automatique KNX",
     "respondTo": "Répondre à"
   }

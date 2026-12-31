@@ -22,7 +22,7 @@ Requires Node.js 20.18.1 or newer and Node-RED 3.1.1 or newer.
 
 4. Connect an **Inject** node with a boolean `msg.payload` (`true` or `false`) to KNX Device. Connect KNX Device to **Debug** to inspect received telegrams.
 
-5. Review the chosen address and press **Deploy**. Use Inject to send the command. Enable **React to response** to see replies to read requests.
+5. Review the chosen address and press **Deploy**. Use Inject to send the command. Enable **React to response telegrams** (Receive tab) to see replies to read requests.
 
 ## Your first flow, step by step
 
@@ -39,7 +39,7 @@ When the node shows **Connected. On duty.**, every telegram sent to `1/1/0` on t
 
 ## Read a value from the bus
 
-Enable the manual button in KNX Device. Its actions are **Toggle boolean**, **Send KNX Read** (second item) and **Write custom value**. Choose Read and click the button to request the configured address. This button action is not available in universal mode. From a flow, you can also send `msg.readstatus = true`.
+Enable the manual button in KNX Device (General tab). Its actions are **Toggle boolean**, **Send KNX Read** (second item) and **Write custom value**. Choose Read and click the button to request the configured address. This button action is not available in universal mode. From a flow, you can also send `msg.readstatus = true`.
 
 [KNX Device]({{ '/wiki/Device' | relative_url }}) · [KNX Gateway]({{ '/wiki/Gateway-configuration' | relative_url }}) · [Examples]({{ '/wiki/-SamplesHome' | relative_url }})
 

@@ -1,5 +1,9 @@
 {
   "knxUltimateGlobalContext": {
+    "ui": {
+      "help_expose": "会创建两个变量：名称加 _READ 保存组地址的值，名称加 _WRITE 将值发送到总线。如果无需写入总线，请选择只读。",
+      "help_interval": "节点检查 _WRITE 变量并将其内容发送到总线的频率。"
+    },
     "paletteLabel": "KNX 全局上下文",
     "title": "KNX 全局变量节点",
     "node-input-name": "变量名 (不能有空格，只能用小写字母)",

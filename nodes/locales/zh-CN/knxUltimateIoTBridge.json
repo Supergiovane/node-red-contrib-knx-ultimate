@@ -1,5 +1,12 @@
 {
   "knxUltimateIoTBridge": {
+    "ui": {
+      "tab_mqtt": "MQTT",
+      "tab_ga": "组地址",
+      "section_options": "选项",
+      "section_broker": "Broker",
+      "section_discovery": "Home Assistant 实体"
+    },
     "title": "MQTT Home Assistant - IoT",
     "paletteLabel": "MQTT Home Assistant - IoT",
     "node-input-server": "KNX 网关",

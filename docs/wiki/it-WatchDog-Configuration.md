@@ -51,7 +51,7 @@ Il WatchDog è molto utile per notificare errori e problemi di connessione: puoi
 
 <img src="https://raw.githubusercontent.com/Supergiovane/node-red-contrib-knx-ultimate/master/img/wiki/WatchDogEthernetKNXTPLevel.png" width="90%">
 
-## Opzioni avanzate
+## Controllo della connessione
 
 | Proprietà | Descrizione |
 |--|--|

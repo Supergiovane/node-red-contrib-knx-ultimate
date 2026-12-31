@@ -51,7 +51,7 @@ WatchDog 提供两级检测：
 
 <img src="https://raw.githubusercontent.com/Supergiovane/node-red-contrib-knx-ultimate/master/img/wiki/WatchDogEthernetKNXTPLevel.png" width="90%">
 
-## 高级选项
+## 连接检查
 
 | 属性 | 说明 |
 |--|--|

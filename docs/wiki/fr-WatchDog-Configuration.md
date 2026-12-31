@@ -58,7 +58,7 @@ La connexion de la paire tordue est opérationnelle.
 
 width = "90%"> 
 
-## Options avancées
+## Contrôle de la connexion
 
 |Propriété |Description |
 |-------- |----------- |

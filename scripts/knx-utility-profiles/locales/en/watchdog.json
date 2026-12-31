@@ -1,5 +1,11 @@
 {
   "knxUltimateWatchDog": {
+    "ui": {
+      "section_check": "Connection check",
+      "section_options": "Options",
+      "help_level": "<b>Ethernet</b> checks only the KNX/IP interface. <b>Ethernet + KNX</b> also checks the bus cable: the node asks a real device for the value of a group address and waits for its answer.",
+      "help_errors": "Sends a message also when another KNX node of the same gateway goes into error."
+    },
     "paletteLabel": "KNX WatchDog",
     "title": "Watchdog",
     "properties": {

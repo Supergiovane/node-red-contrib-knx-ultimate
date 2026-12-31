@@ -1,5 +1,10 @@
 {
   "knxUltimateRouterFilter": {
+    "ui": {
+      "help_ga_patterns": "One per line. <code>0/0/*</code> means all the addresses in 0/0; <code>0</code> means <code>0/*/*</code>. With <code>re:</code> at the beginning, the line is a regular expression.",
+      "help_src_patterns": "One per line. <code>1.1.*</code> means all the devices of area 1, line 1; <code>1</code> means <code>1.*.*</code>. With <code>re:</code> at the beginning, the line is a regular expression.",
+      "help_rewrite": "One rule per line, old => new. The part matched by * is kept. The rules are read from the top, and the first one that matches is used."
+    },
     "title": "KNX Router Filter",
     "sections": {
       "events": "Events",

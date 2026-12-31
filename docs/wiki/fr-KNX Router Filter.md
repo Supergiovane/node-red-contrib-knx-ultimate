@@ -18,8 +18,10 @@ Filtre des objets de télégrammes RAW (généralement produits par **KNX Multi 
 
 ## Mode (GA / Source)
 - **Off** : pas de filtrage
-- **Allow only matching** : autorise uniquement ce qui correspond
-- **Block matching** : bloque ce qui correspond
+- **Autoriser seulement les correspondances** : autorise uniquement ce qui correspond
+- **Bloquer les correspondances** : bloque ce qui correspond
+
+Les motifs ne s'affichent que si le filtre n'est pas sur **Off**.
 
 ## Sorties
 1. **Passés** (à transmettre)

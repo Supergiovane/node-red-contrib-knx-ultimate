@@ -1,5 +1,16 @@
 {
   "knxUltimateLoadControl": {
+    "ui": {
+      "section_consumption": "Consumo total",
+      "section_loads": "Cargas",
+      "loads_description": "Cuando se supera el límite, las cargas se apagan en este orden, de la primera a la última.",
+      "command": "Comando",
+      "ph_name": "Nombre",
+      "help_mode": "<b>Automático</b>: el nodo compara el consumo con el límite y controla las cargas por sí mismo. <b>Manual</b>: las cargas solo cambian cuando llega un mensaje con <code>msg.shedding</code>.",
+      "help_monitor": "La dirección de grupo con el consumo total del edificio, en vatios.",
+      "help_limit": "El consumo máximo que permite tu contador. Por encima, el nodo empieza a apagar cargas.",
+      "help_inuse": "Opcional: la dirección de grupo con el consumo de esta carga. Si la carga no está en uso, el nodo apaga a la vez también la siguiente."
+    },
     "paletteLabel": "Control de carga KNX",
     "title": "Control de carga",
     "primoaldistacco": "(Este es el primero en apagarse)",

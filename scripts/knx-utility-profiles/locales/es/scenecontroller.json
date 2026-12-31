@@ -1,5 +1,15 @@
 {
   "knxUltimateSceneController": {
+    "ui": {
+      "section_commands": "Comandos de la escena",
+      "section_message": "Mensaje de salida",
+      "list_description": "Cada fila es un dispositivo: dirección de grupo, datapoint, valor y nombre. Con <code>1/1/1, 1/4/1</code> la segunda dirección es el estado, que se lee al guardar la escena. Para una pausa escribe <code>wait</code> y el tiempo como valor, por ejemplo <code>2000</code> o <code>12s</code>.",
+      "ph_ga": "1/1/1 o wait",
+      "ph_value": "Valor",
+      "ph_name": "Nombre del dispositivo",
+      "help_recall": "Cuando esta dirección recibe el valor de activación, el nodo envía los valores de la escena.",
+      "help_save": "Cuando esta dirección recibe el valor de activación, el nodo guarda los valores actuales de los dispositivos como nueva escena."
+    },
     "paletteLabel": "Controlador de escena KNX",
     "title": "Controlador de escena",
     "properties": {

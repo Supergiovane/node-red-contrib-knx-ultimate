@@ -1,5 +1,16 @@
 {
     "knxUltimateLoadControl": {
+        "ui": {
+            "section_consumption": "Consumo totale",
+            "section_loads": "Carichi",
+            "loads_description": "Quando il limite viene superato, i carichi vengono spenti in questo ordine, dal primo all'ultimo.",
+            "command": "Comando",
+            "ph_name": "Nome",
+            "help_mode": "<b>Automatico</b>: il nodo confronta il consumo con il limite e comanda i carichi da solo. <b>Manuale</b>: i carichi cambiano solo quando arriva un messaggio con <code>msg.shedding</code>.",
+            "help_monitor": "L'indirizzo di gruppo con il consumo totale dell'edificio, in watt.",
+            "help_limit": "Il consumo massimo che il tuo contatore permette. Oltre, il nodo inizia a spegnere i carichi.",
+            "help_inuse": "Facoltativo: l'indirizzo di gruppo con il consumo di questo carico. Se il carico non è in uso, il nodo spegne insieme anche il successivo."
+        },
         "paletteLabel": "Controllo carichi KNX",
         "title": "Controllo Carichi",
         "primoaldistacco": "(è il primo che verrà staccato)",

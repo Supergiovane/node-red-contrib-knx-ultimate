@@ -1,5 +1,10 @@
 {
   "knxUltimateRouterFilter": {
+    "ui": {
+      "help_ga_patterns": "Uno per riga. <code>0/0/*</code> indica tutti gli indirizzi in 0/0; <code>0</code> vale <code>0/*/*</code>. Con <code>re:</code> all'inizio, la riga è un'espressione regolare.",
+      "help_src_patterns": "Uno per riga. <code>1.1.*</code> indica tutti i dispositivi dell'area 1, linea 1; <code>1</code> vale <code>1.*.*</code>. Con <code>re:</code> all'inizio, la riga è un'espressione regolare.",
+      "help_rewrite": "Una regola per riga, vecchio => nuovo. La parte indicata da * viene mantenuta. Le regole si leggono dall'alto e vale la prima che corrisponde."
+    },
     "title": "KNX Router Filter",
     "sections": {
       "events": "Eventi",

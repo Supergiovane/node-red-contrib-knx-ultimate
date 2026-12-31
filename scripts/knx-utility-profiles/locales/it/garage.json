@@ -30,7 +30,7 @@
       "intro": "Gestisce un portone garage KNX con comandi diretti, impulso, sensori di sicurezza e richiusura automatica.",
       "commands": "Comandi",
       "command_ga": "La GA comando esegue apertura (true) o chiusura (false). Il nodo la usa anche per la richiusura automatica.",
-      "impulse_ga": "La GA impulso commuta il portone. I fronti attivi aggiornano lo stato interno e vengono usati se non è disponibile un comando diretto.",
+      "impulse_ga": "Un impulso su questo indirizzo apre o chiude il portone. Viene usato anche quando non c'è una GA comando.",
       "holdopen_ga": "La GA blocco richiusura mantiene il portone aperto e annulla il timer finché torna a false.",
       "disable_ga": "La GA disabilitazione sospende qualsiasi automatismo del nodo (utile in manutenzione).",
       "safety": "Sicurezze e stati",

@@ -1,5 +1,12 @@
 {
     "knxUltimateAlerter": {
+        "ui": {
+            "section_cycle": "Ciclo degli avvisi",
+            "list_description": "Ogni riga è un dispositivo: indirizzo di gruppo (o un nome, da usare con i messaggi in ingresso), nome breve e nome lungo.",
+            "ph_ga": "1/1/1 o nome",
+            "ph_name": "Nome (max 14 caratteri)",
+            "ph_long": "Nome lungo"
+        },
         "paletteLabel": "Allertatore KNX",
         "title": "Nodo Alerter",
       

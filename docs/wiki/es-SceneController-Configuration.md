@@ -10,7 +10,7 @@ translation_key: "SceneController-Configuration"
 >
 > [KNX Utility]({{ '/wiki/es-KNX-Utility' | relative_url }}) · [Actualizar a la versión 8]({{ '/wiki/es-Migration-8' | relative_url }})
 
-> 💾 El momento en que las escenas guardadas se escriben en el disco depende del **control de caché de archivos** de la pasarela KNX. Con **Desactivar escritura** permanecen solo en memoria y se pierden en cada reinicio de Node-RED. Consulta [Configuración de la pasarela]({{ '/wiki/es-Gateway-configuration' | relative_url }}).
+> 💾 El momento en que las escenas guardadas se escriben en el disco depende de la pasarela KNX (pestaña Avanzado, **Escritura en disco**). Con **Desactivar escritura** permanecen solo en memoria y se pierden en cada reinicio de Node-RED. Consulta [Configuración de la pasarela]({{ '/wiki/es-Gateway-configuration' | relative_url }}).
 
 
 El nodo de control de la escena se comporta exactamente como un dispositivo KNX de controlador de escena.Es capaz de guardar y recordar una escena. 

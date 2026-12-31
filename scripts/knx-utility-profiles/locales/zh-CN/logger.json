@@ -1,5 +1,9 @@
 {
   "knxUltimateLogger": {
+    "ui": {
+      "help_rows": "达到上限时，删除最旧的行。",
+      "download": "下载文件"
+    },
     "paletteLabel": "KNX 日志",
     "title": "KNX 日志节点",
     "properties": {

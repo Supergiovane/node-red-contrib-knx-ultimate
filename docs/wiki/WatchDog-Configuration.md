@@ -60,7 +60,7 @@ Twisted Pair connection is up and running.
 <img src="https://raw.githubusercontent.com/Supergiovane/node-red-contrib-knx-ultimate/master/img/wiki/WatchDogEthernetKNXTPLevel.png"
  width="90%">
 
-## ADVANCED OPTIONS
+## Connection check
 
 | Property | Description |
 | -------- | ----------- |

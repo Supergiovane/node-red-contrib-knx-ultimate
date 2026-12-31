@@ -7,6 +7,8 @@ The conversion button migrates all eleven compatible legacy types in every flow 
 
 After confirmation and before any nodes are changed, the browser automatically starts downloading a dated JSON backup of all current editor flows, including tabs, subflows, configuration nodes, groups and wires. The file uses the standard Node-RED export format and can be reimported. Credentials declared by nodes are excluded, as in the standard export. Your browser may ask where to save the file. If the backup cannot be prepared or its download cannot be started, no nodes are converted.
 
+The settings of each function are grouped in titled sections, always visible. The **?** button next to an option opens its explanation; in Load Control every load has its own box.
+
 <a id="knx-utility-help-alerter"></a>
 
 ## Alerter
@@ -158,7 +160,7 @@ msg = {
 
 ## SAMPLE
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleAlerter">CLICK HERE FOR THE EXAMPLE</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/samplealerter/">CLICK HERE FOR THE EXAMPLE</a>
 
 <br/>
 <br/>
@@ -168,7 +170,7 @@ msg = {
 
 ## AutoResponder
 
-> 💾 When the stored values are written to disk depends on the **File Cache Control** of the KNX gateway. With **Disable writing** they are kept in memory only, and are lost at every restart of Node-RED. See the **File Cache Control** tab of the KNX gateway.
+> 💾 When the stored values are written to disk depends on the KNX gateway (Advanced tab, **Writing to disk**). With **Disable writing** they are kept in memory only, and are lost at every restart of Node-RED.
 
 This node will respond to read requests from the KNX BUS.  
 
@@ -316,7 +318,7 @@ Twisted Pair connection is up and running.
 <img src="https://raw.githubusercontent.com/Supergiovane/node-red-contrib-knx-ultimate/master/img/wiki/WatchDogEthernetKNXTPLevel.png"
  width="90%"><br />
 
-#### ADVANCED OPTIONS
+#### Connection check
 
 | Property | Description |
 | -------- | ----------- |
@@ -329,7 +331,7 @@ The WatchDog always outputs its own bus-check and control messages. When **Liste
 
 **In case of Watchdog self connection problem**
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/WatchDog-Configuration"
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/watchdog-configuration/"
  target="_blank">Please see here.</a>
 
 ```javascript
@@ -498,7 +500,7 @@ return msg;
 
 #### SEE ALSO
 
-[Sample WatchDog](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---WatchDog)
+[Sample WatchDog](https://www.maxsupervibe.com/docs/knx-ultimate/sample-watchdog/)
 
 <a id="knx-utility-help-globalcontext"></a>
 
@@ -615,13 +617,13 @@ global.set("KNXContextBanana_WRITE",GroupAddressesSend);
 
 ### SAMPLE
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleGlobalContextNode" target="_blank"><i class="fa fa-info-circle"></i>See this Sample</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/sampleglobalcontextnode/" target="_blank"><i class="fa fa-info-circle"></i>See this Sample</a>
 
 <a id="knx-utility-help-logger"></a>
 
 ## Logger
 
-> 💾 When the XML file of **Emit payload and save to file** are written to disk depends on the **File Cache Control** of the KNX gateway. With **Disable writing** they are kept in memory only, and are lost at every restart of Node-RED. See the **File Cache Control** tab of the KNX gateway.
+> 💾 When the XML file of **Emit payload and save to file** are written to disk depends on the KNX gateway (Advanced tab, **Writing to disk**). With **Disable writing** they are kept in memory only, and are lost at every restart of Node-RED.
 
 ### Logger
 
@@ -630,7 +632,7 @@ global.set("KNXContextBanana_WRITE",GroupAddressesSend);
 You can save the file on disk or send it to an FTP server, for example. The file can be then read by your ETS, for example for diagnostic or for a replay of the telegrams.
 <br/>
 The node can also count telegrams per second (or any interval you want).
-<br/> <a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample" target="_blank">Examples are here.</a>
+<br/> <a href="https://www.maxsupervibe.com/docs/knx-ultimate/logger-sample/" target="_blank">Examples are here.</a>
 
 <br/>
 
@@ -771,7 +773,7 @@ return msg;
 #### SEE ALSO
 
 - _SAMPLES_
-  - [Sample Logger](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample)
+  - [Sample Logger](https://www.maxsupervibe.com/docs/knx-ultimate/logger-sample/)
 
 <a id="knx-utility-help-staircase"></a>
 
@@ -917,7 +919,7 @@ return msg;
 
 ## Scene Controller
 
-> 💾 When the saved scenes are written to disk depends on the **File Cache Control** of the KNX gateway. With **Disable writing** they are kept in memory only, and are lost at every restart of Node-RED. See the **File Cache Control** tab of the KNX gateway.
+> 💾 When the saved scenes are written to disk depends on the KNX gateway (Advanced tab, **Writing to disk**). With **Disable writing** they are kept in memory only, and are lost at every restart of Node-RED.
 
 <p>The scene controllre node, behaves exactly as a scene controller KNX device. It's capable of saving and recalling a scene.</p>
 
@@ -1026,7 +1028,7 @@ return msg;
 
 #### SEE ALSO
 
-[Sample Scene Controller](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Sample-Scene-Node)
+[Sample Scene Controller](https://www.maxsupervibe.com/docs/knx-ultimate/sample-scene-node/)
 
 <a id="knx-utility-help-loadcontrol"></a>
 
@@ -1093,7 +1095,7 @@ msg = {
 
 ### Sample
 
-<a href="https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleLoadControl">CLICK HERE FOR THE EXAMPLE</a>
+<a href="https://www.maxsupervibe.com/docs/knx-ultimate/sampleloadcontrol/">CLICK HERE FOR THE EXAMPLE</a>
 
 <br/>
 

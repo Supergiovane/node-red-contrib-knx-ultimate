@@ -1,5 +1,16 @@
 {
   "knxUltimateLoadControl": {
+    "ui": {
+      "section_consumption": "Consommation totale",
+      "section_loads": "Charges",
+      "loads_description": "Quand la limite est dépassée, les charges sont coupées dans cet ordre, de la première à la dernière.",
+      "command": "Commande",
+      "ph_name": "Nom",
+      "help_mode": "<b>Automatique</b> : le nœud compare la consommation à la limite et commande lui-même les charges. <b>Manuel</b> : les charges ne changent que lorsqu'un message avec <code>msg.shedding</code> arrive.",
+      "help_monitor": "L'adresse de groupe avec la consommation totale du bâtiment, en watts.",
+      "help_limit": "La consommation maximale que votre compteur permet. Au-delà, le nœud commence à couper les charges.",
+      "help_inuse": "Facultatif : l'adresse de groupe avec la consommation de cette charge. Si la charge n'est pas utilisée, le nœud coupe aussi la suivante en même temps."
+    },
     "paletteLabel": "Contrôle de charge KNX",
     "title": "Contrôle de la charge",
     "primoaldistacco": "(c'est le premier à être éteint)",
@@ -9,7 +20,7 @@
       "node-input-controlMode": "Mode",
       "node-input-dpt": "DPT",
       "node-input-topic": "Surveiller W",
-      "node-input-controlGA": "Charger",
+      "node-input-controlGA": "Charge",
       "node-input-monitorGA": "Utilisé",
       "node-input-wattLimit": "Limiter w",
       "node-input-sheddingCheckInterval": "Retarder l'éteint (s)",

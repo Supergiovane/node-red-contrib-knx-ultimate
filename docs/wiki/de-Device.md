@@ -13,57 +13,66 @@ Dieser Node steuert eine KNX-Gruppenadresse und ist der am häufigsten verwendet
 
 **Konfiguration**
 
-|Eigenschaft|Beschreibung|
-|--|--|
-| Gateway | Zu verwendendes KNX-Gateway auswählen |
-| GA-Typ (Dropdown) | Typ der Gruppenadresse. **3-Ebenen** ist Standard (Eingabe der 3-stufigen GA oder GA-Bezeichnung, sofern ETS importiert). **Global** liest die GA beim Start aus einer globalen Variablen, **Flow** analog auf Flow-Ebene. **$Env variable** liest die GA aus einer Umgebungsvariable. **Universeller Modus (alle GAs abhören)** reagiert auf ALLE Gruppenadressen. |
-| Gruppenadresse | Zu steuernde Gruppenadresse. Bei importierter ETS öffnet ein Klick oder Fokus auf dieses Feld die vollständige Liste, auch wenn bereits eine GA ausgewählt ist; durch Tippen werden die Einträge gefiltert. Kann leer bleiben, wenn du sie per `msg.setConfig` setzt. |
-| Datenpunkt | Der zum Node gehörende Datapoint. |
-
-### Manueller Befehlsbutton
-
-Im Editor kann pro Node ein kleiner Button angezeigt werden, über den du KNX-Telegramme ohne zusätzlichen Inject-Knoten auslösen kannst.
+Oben stehen Gateway, Gruppenadresse, Datenpunkt und Name. Die übrigen Optionen sind auf vier Tabs verteilt: **Senden**, **Empfangen**, **Allgemein** und **KNX-Funktion**. Die Schaltfläche **?** neben einer Option öffnet ihre Erklärung.
 
 |Eigenschaft|Beschreibung|
 |--|--|
-| Manuellen Button anzeigen | Blendet den Button im Workspace und in der Knotenliste ein bzw. aus. |
+| Gateway | Das zu verwendende KNX-Gateway. |
+| Gruppenadresse | **3-stufig**: die Adresse oder ihren Namen eingeben oder aus der ETS-Liste auswählen. **Flow**, **Global** und **$Env**: den Namen der Variable eingeben, die die Adresse enthält; sie wird beim Start gelesen. **Universalmodus**: Der Knoten arbeitet mit allen Gruppenadressen. Sind die ETS-Adressen im Gateway, öffnet ein Klick auf das Feld die Liste: Tippe, um sie nach Adresse, Name oder Gerät zu filtern. Du kannst das Feld auch leer lassen und es per `msg.setConfig` setzen. |
+| Datenpunkt | Der Datenpunkt der Gruppenadresse. **Details** zeigt, wie seine Werte geschrieben werden. |
+| Node Name | Der im Flow angezeigte Name. |
+
+## Tab Senden
+
+|Eigenschaft|Beschreibung|
+|--|--|
+| Ausgabetyp | Das Telegramm, das gesendet wird, wenn am Eingang eine Nachricht ankommt. Zum Steuern eines Geräts wird Schreiben benötigt. |
+| RBE-Filter | Report by change: Der Node sendet nur Werte an den Bus, die sich vom letzten unterscheiden. Deaktiviere ihn, um auch gleiche Werte zu senden. Ist er aktiv, wird dem Namen des Nodes "rbe" hinzugefügt. |
+| Gespeicherten Wert periodisch an KNX senden (zyklisches Write) | Sendet den letzten Wert des Knotens in jedem Intervall erneut, auch wenn er sich nicht geändert hat und der RBE-Filter aktiv ist. |
+| Intervall (Sekunden) | Sekunden zwischen zwei periodischen Sendungen. |
+
+## Tab Empfangen
+
+|Eigenschaft|Beschreibung|
+|--|--|
+| Bei Verbindung/Wiederverbindung der Wert lesen | Liest den Wert beim Start von Node-RED und bei jeder Wiederverbindung des Gateways: vom KNX-Bus, aus der Datei mit den letzten bekannten Werten oder aus der Datei und dann vom Bus. |
+| RBE-Filter | Wie oben, für die Nachrichten des Nodes an den Flow: nur wenn sich der Wert ändert. |
+| Auf das Schreiben einer Gruppenadresse reagieren | Sendet bei jedem _Write_-Telegramm eine Nachricht an den Flow. Bleibt normalerweise aktiv. |
+| Auf die Antwort einer Gruppenadresse reagieren | Eine Antwort ist das, was ein Gerät auf eine Leseanfrage sendet, zum Beispiel auf das Lesen des Status beim Start. |
+| Auf das Lesen von Gruppenadressen reagieren | Ein anderes Gerät fragt den Wert dieser Adresse ab. Aktivieren, wenn Node-RED mit einem eigenen Wert antworten soll. |
+| Node Werte automatisch als Antwort auf den KNX-Bus senden | Bei aktiver Reaktion auf Lese-Telegramme: Node-RED beantwortet die Anfrage mit dem Wert des Nodes. |
+| Wenn der Wert nicht definiert ist, senden | Die Antwort, solange der Node noch keinen Wert hat, z. B. 0 für false. |
+| Multiplizieren | Multipliziert oder dividiert die empfangene Zahl. |
+| Dezimalstellen | Rundet die Zahl. |
+| Negativ | Ersetzt eine negative Zahl durch null oder entfernt das Minuszeichen. |
+
+> 💾 Wann die von **Bei Verbindung/Wiederverbindung der Wert lesen** (aus Datei) genutzten GA-Werte auf den Datenträger geschrieben werden, bestimmt das KNX-Gateway (Tab Erweitert, **Schreiben auf den Datenträger**). Mit **Schreiben deaktivieren** bleiben sie nur im Speicher und gehen bei jedem Neustart von Node-RED verloren. Siehe [Gateway-Konfiguration]({{ '/wiki/de-Gateway-configuration' | relative_url }}).
+
+## Tab Allgemein
+
+|Eigenschaft|Beschreibung|
+|--|--|
+| Topic | Das Topic der Ausgangsnachricht. Ist es leer, wird die Gruppenadresse verwendet. |
+| Passthrough eingang msg | Gibt auch die am Eingang empfangene Nachricht am Ausgang aus, unverändert oder in `msg.inputmessage`. |
+
+### Manuelle Taste
+
+|Eigenschaft|Beschreibung|
+|--|--|
+| Schaltfläche für manuelle Befehle im Editor anzeigen | Zeigt am Knoten im Flow eine Taste, um einen Befehl ohne Inject-Knoten von Hand zu senden. Im Universalmodus wird die Taste nicht angezeigt. |
 | Schaltflächenaktion | Legt fest, was beim Klick geschieht. **KNX Read senden** erzeugt ein normales Read-Telegramm. **Toggle boolean** steht bei DPT 1.x zur Verfügung und wechselt zwischen _true_ und _false_. **Benutzerdefinierten Wert schreiben** sendet den angegebenen Wert (muss zum eingestellten Datapoint passen). |
 | Initialer Toggle-Status | (Nur für boolesche Datapoints) Startwert der Toggle-Funktion. Der Zustand bleibt mit den ankommenden KNX-Telegrammen synchron. |
 | Benutzerdefinierter Wert | Wert für den Modus „Benutzerdefinierten Wert schreiben“. Erlaubt sind JSON-Literale wie `42`, `true`, `"Text"` oder `{ "red": 255 }`. |
 
-Der Button wird nur eingeblendet, wenn die Option aktiv ist. Im Universalmodus ist die Leseaktion deaktiviert, da keine feste Gruppenadresse vorhanden ist.
-
-## TAB Erweiterte Optionen
-
-|Eigenschaft|Beschreibung|
-|--|--|
-|| **Allgemein** |
-| Node-Name | Anzeigename. |
-| Topic | Topic der Ausgabe. Leer lassen, um die Gruppenadresse zu verwenden. |
-| Passthrough | Leitet die Eingangs-Nachricht an den Ausgang weiter. |
-|| **Vom Node-EINGANG zum KNX-BUS** |
-| Telegrammtyp | `write` zum Senden eines Schreib-Telegramms (üblich), alternativ Reaktion auf andere Typen. |
-| RBE-Filter | "Report by change". Wenn aktiv, sendet nur geänderte Werte zum BUS. Für identische Wiederholungen deaktivieren. Bei Aktivierung wird "rbe" dem Nodename hinzugefügt. |
-| Periodisches Senden (gespeicherter Wert) | Wenn aktiv, sendet der Node den zuletzt gespeicherten Wert in festen Intervallen als _write_-Telegramm auf den KNX-Bus. Diese Option umgeht absichtlich den Output-RBE. |
-| Intervall periodisches Senden | Intervall in Sekunden für das periodische Senden. |
-|| **Vom KNX-BUS zum Node-AUSGANG** |
-| Status beim Start lesen | Liest den GA-Status bei Editorstart und jeder Wiederverbindung. Werte werden in einer Datei gepuffert, Quelle wählbar (Datei/BUS). |
-| RBE-Filter | Wie oben, aber für Ausgaben zum Flow. |
-| Auf Schreib-Telegramme reagieren | Sendet bei eingehendem Write eine Nachricht an den Flow. |
-| Auf Response-Telegramme reagieren | Sendet bei Response eine Nachricht an den Flow. |
-| Auf Lese-Telegramme reagieren | Sendet bei Read eine Nachricht an den Flow (z. B. um eigene Werte zu liefern). |
-| Multiply/Decimals/Negatives | Skaliert, rundet und behandelt negative Werte (nur numerische Werte). |
-
-> 💾 Wann die von **Bei Verbindung/Wiederverbindung der Wert lesen** (aus Datei) genutzten GA-Werte auf den Datenträger geschrieben werden, bestimmt die **Datei-Cache-Steuerung** des KNX-Gateways. Mit **Schreiben deaktivieren** bleiben sie nur im Speicher und gehen bei jedem Neustart von Node-RED verloren. Siehe [Gateway-Konfiguration]({{ '/wiki/de-Gateway-configuration' | relative_url }}).
-
-## TAB KNX Function
+## Tab KNX-Funktion
 
 Mit JavaScript kannst du das Verhalten eingehender Nachrichten (vom Flow) und ausgehender Telegramme (zum BUS) anpassen. Der Editor stellt Hilfsobjekte und -funktionen bereit, um GA-Werte zu lesen - mit ETS (ohne DPT) oder ohne ETS (mit DPT).
 Der Code läuft bei jeder Eingangs-Nachricht und bei jedem BUS-Telegramm. Bei Aktivierung erscheint "f(x)" im Nodename.
 
 |Eigenschaft|Beschreibung|
 |--|--|
-| Search GA | Nur mit importierter ETS: tippen, GA wählen und das Feld in `getGAValue` einfügen. |
+| GA suchen | Nur mit den ETS-Adressen im Gateway. Suche die Gruppenadresse und drücke **In den Code einfügen**: Sie wird in den Code eingefügt, bereit für `getGAValue`, z. B. `getGAValue('0/0/1 table nord lamp')`. |
+| Snippet zum Einfügen auswählen | Fertige Beispiele zum Einfügen in den Code. |
 
 ### Verfügbare Objekte/Funktionen
 

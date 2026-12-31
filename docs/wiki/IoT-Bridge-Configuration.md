@@ -24,6 +24,8 @@ The node has a **Mode** selector:
 ## MQTT / Home Assistant mode
 Requirements: an MQTT broker reachable by both Node-RED and Home Assistant, with the MQTT integration enabled in HA. All entities are grouped under a single HA device named after the node.
 
+In this mode the settings are in three tabs: **MQTT** (broker and entities), **Group addresses** and **Covers & Thermostats**.
+
 | Field | Purpose |
 | -- | -- |
 | **KNX bus connection** | *Stand-alone* (default): the node talks to the KNX gateway directly and shows no input/output pins. *Flow messages*: the node exposes an input pin and an output pin — wire the output of a KNXUltimate node in **Universal** mode to the input (KNX bus → MQTT) and the output pin to the input of another KNXUltimate node in **Universal** mode (MQTT → KNX bus). |

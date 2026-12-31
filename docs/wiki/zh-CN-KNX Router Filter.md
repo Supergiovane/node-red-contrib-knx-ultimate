@@ -18,8 +18,10 @@ translation_key: "KNX Router Filter"
 
 ## 模式（GA / Source）
 - **Off**：不启用过滤
-- **Allow only matching**：仅放行匹配项
-- **Block matching**：阻止匹配项
+- **仅允许匹配项**：仅放行匹配项
+- **阻止匹配项**：阻止匹配项
+
+仅当过滤器不是**Off**时才显示 pattern。
 
 ## 输出
 1. **通过**（用于转发）

@@ -1,5 +1,8 @@
 {
   "knxUltimateAutoResponder": {
+    "ui": {
+      "help_respond": "Gli indirizzi per i quali questo nodo risponde, in JSON. Esempio: <code>[{\"ga\":\"3/1/1..22\",\"dpt\":\"1.001\",\"default\":false}]</code>. Il dpt è facoltativo se gli indirizzi ETS sono nel gateway; default è il valore inviato finché non ne è noto uno vero."
+    },
     "paletteLabel": "KNX Auto Responder",
     "respondTo": "Rispondi a"
   }

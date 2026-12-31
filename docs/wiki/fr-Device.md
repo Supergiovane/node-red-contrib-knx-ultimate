@@ -5,7 +5,7 @@ lang: fr
 permalink: /wiki/fr-Device
 translation_key: "Device"
 ---
-## Paramètres de nœud de périphérique KNX-ultimate
+## Réglages du nœud KNX Device
 
  Ce nœud vous permet de contrôler une adresse de groupe KNX, c'est le nœud le plus utilisé.
 
@@ -13,69 +13,75 @@ translation_key: "Device"
 
 **Configuration**
 
-| Propriété | Description |
-|-|-|
-| Porte | Sélectionnez la passerelle KNX à utiliser |
-| Liste déroulante de type GA | Le type d'adresse de groupe. **3 niveaux** est la valeur par défaut, où vous pouvez saisir l'adresse du groupe de niveau _3 ou le _group name_ (si vous avez téléchargé le fichier ETS), ou **global**, pour lire le GA au démarrage à partir d'une variable globale, ou **flux** qui font la même chose que le _Global_, mais au niveau du flux. Sélectionnez **$Env variable** pour lire l'adresse de groupe à partir d'une variable d'environnement. Sélectionnez **Mode universel (écoutez toutes les adresses de groupe)** pour réagir à toutes les adresses de groupe. |
-| Groupe addr. | L'adresse du groupe KNX que vous souhaitez contrôler. Si vous avez importé le fichier d'adresses de groupe ETS, cliquer sur ce champ ou lui donner le focus ouvre la liste complète, même lorsqu'une GA est déjà sélectionnée ; la saisie filtre les entrées. Vous pouvez le laisser vide si vous souhaitez le définir avec le message d'entrée _msg.setConfig_. |
-| Point de données | Le point de données appartenant à votre nœud. |
+En haut se trouvent la passerelle, l'adresse de groupe, le datapoint et le nom. Les autres options sont dans quatre onglets : **Envoi**, **Réception**, **Général** et **Fonction KNX**. Le bouton **?** à côté d'une option ouvre son explication.
 
-### Bouton de commande manuelle
-
-L’éditeur peut afficher, pour chaque nœud, un petit bouton permettant d’envoyer un télégramme KNX sans ajouter de nœud Inject supplémentaire.
-
-| Propriété | Description |
+|Propriété|Description|
 |--|--|
-| Afficher le bouton manuel | Affiche ou masque le bouton dans l’espace de travail et dans la palette de nœuds. |
+| Passerelle | La passerelle KNX à utiliser. |
+| Adresse de groupe | **3 niveaux** : saisissez l'adresse ou son nom, ou choisissez-la dans la liste ETS. **Flow**, **Global** et **$Env** : saisissez le nom de la variable qui contient l'adresse ; elle est lue au démarrage. **Mode universel** : le nœud travaille avec toutes les adresses de groupe. Si les adresses ETS sont dans la passerelle, un clic sur le champ ouvre la liste : saisissez du texte pour la filtrer par adresse, nom ou appareil. Vous pouvez aussi laisser le champ vide et le définir avec `msg.setConfig`. |
+| Datapoint | Le datapoint de l'adresse de groupe. **Détails** montre comment écrire ses valeurs. |
+| Nom | Le nom affiché dans le flow. |
+
+## Onglet Envoi
+
+|Propriété|Description|
+|--|--|
+| Type de télégramme | Le télégramme envoyé quand un message arrive à l'entrée. Pour commander un appareil, il faut Écriture. |
+| Filtre RBE | Report by change : le nœud n'envoie au bus qu'une valeur différente de la précédente. Désactivez-le pour envoyer aussi des valeurs identiques. S'il est actif, « rbe » est ajouté au nom du nœud. |
+| Envoyer périodiquement la valeur mémorisée à KNX (écriture cyclique) | Renvoie la dernière valeur du nœud à chaque intervalle, même si elle n'a pas changé et que le filtre RBE est actif. |
+| Intervalle (secondes) | Secondes entre un envoi périodique et le suivant. |
+
+## Onglet Réception
+
+|Propriété|Description|
+|--|--|
+| Lire l'état au démarrage | Lit la valeur au démarrage de Node-RED et à chaque reconnexion de la passerelle : sur le bus KNX, dans le fichier des dernières valeurs connues, ou dans le fichier puis sur le bus. |
+| Filtre RBE | Comme ci-dessus, pour les messages que le nœud envoie au flow : seulement quand la valeur change. |
+| Réagir aux télégrammes d'écriture | Envoie un message au flow à chaque télégramme d'écriture (_write_). Reste normalement activé. |
+| Réagir aux télégrammes de réponse | Une réponse est ce qu'un appareil envoie après une demande de lecture, par exemple celle du démarrage. |
+| Réagir aux télégrammes de lecture | Un autre appareil demande la valeur de cette adresse. Activez-le si c'est Node-RED qui doit répondre avec sa propre valeur. |
+| Envoyer automatiquement la valeur du nœud en réponse au bus | Avec la réaction à la lecture activée : Node-RED répond à la demande avec la valeur du nœud. |
+| Si la valeur est inconnue, envoyer | La réponse à envoyer tant que le nœud n'a pas encore de valeur, par exemple 0 pour false. |
+| Multiplier | Multiplie ou divise le nombre reçu. |
+| Décimales | Arrondit le nombre. |
+| Négatifs | Remplace un nombre négatif par zéro, ou enlève son signe moins. |
+
+> 💾 Le moment où les valeurs des GA utilisées par **Lire l'état du début** (lecture depuis le fichier) sont écrits sur le disque dépend de la passerelle KNX (onglet Avancé, **Écriture sur disque**). Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED. Voir [Configuration de la passerelle]({{ '/wiki/fr-Gateway-configuration' | relative_url }}).
+
+## Onglet Général
+
+|Propriété|Description|
+|--|--|
+| Topic | Le topic du message de sortie. S'il est vide, c'est l'adresse de groupe. |
+| Transmettre le msg d'entrée | Envoie aussi à la sortie le message reçu à l'entrée, tel quel ou dans `msg.inputmessage`. |
+
+### Bouton manuel
+
+|Propriété|Description|
+|--|--|
+| Afficher le bouton manuel dans l’éditeur | Affiche un bouton sur le nœud dans le flow, pour envoyer une commande à la main sans nœud Inject. En mode universel, le bouton n'est pas affiché. |
 | Action du bouton | Définit l’opération effectuée au clic. **Envoyer KNX Read** envoie un télégramme de lecture standard. **Toggle boolean** est disponible pour les datapoints 1.x et alterne les valeurs _true_/_false_. **Écrire une valeur personnalisée** envoie la valeur saisie (elle doit être compatible avec le datapoint configuré). |
 | État initial du basculement | (Datapoints booléens uniquement) Définit la valeur initiale utilisée par le mode bascule. L’état est automatiquement synchronisé avec les télégrammes reçus du BUS. |
 | Valeur personnalisée | Payload utilisé par le mode « Écrire une valeur personnalisée ». Vous pouvez saisir n’importe quel littéral JSON, par exemple `42`, `true`, `"texte"` ou `{ "red": 255 }`. |
 
-Le bouton n’est visible que si l’option est activée. En mode universel, l’action de lecture est désactivée car l’adresse de groupe ne serait pas connue.
-
-## OPP OPTIONS AVANCES
-
-| Propriété | Description |
-|-|-|
-|| **Propriétés générales** |
-| Nom du nœud | Explication de soi. |
-| Sujet | Le sujet de sortie MSG. Laissez-le vide pour le faire régler sur l'adresse de votre groupe. |
-| Passthrough | Si vous êtes défini, vous pouvez passer les MG d'entrée au msg de sortie. |
-|| **De la broche d'entrée du nœud au bus KNX** |
-| Type de télégramme | _WRITE_ Pour envoyer un télégramme d'écriture (généralement, vous le souhaitez), sinon vous pouvez choisir le type du télégramme auquel réagir. |
-| Filtre RBE | _Report par filtre change_. S'il est défini, seule l'entrée MSG (du débit) ayant des valeurs différentes à chaque fois, sera envoyée au bus KNX. Si vous avez l'intention d'envoyer à chaque fois la même valeur, éteignez-la. Si vous êtes activé, l'indication "RBE" sera ajoutée au nom du nœud. |
-| Envoi périodique de la valeur mémorisée | Si activé, le nœud envoie sur le bus KNX la dernière valeur mémorisée à intervalles réguliers (télégramme _write_). Cette option contourne volontairement le RBE de sortie. |
-| Intervalle d'envoi périodique | Intervalle en secondes de l'envoi périodique. |
-|| **De KNX BUS à la broche ouput de Node** |
-| Lire l'état au début | Lisez l'état de l'adresse du groupe, chaque fois que le Node-Red démarre et à chaque reconnexion à la passerelle KNX. Le nœud stocke toutes les valeurs d'adresse de groupe dans un fichier, afin que vous puissiez choisir wether à lire dans le fichier ou dans le bus KNX. |
-| Filtre RBE | _Report par filtre change_. S'il est défini, seule la sortie MSG (dans le bus KNX) ayant des valeurs différentes à chaque fois, sera envoyée au flux de la sortie MSG. Si vous avez l'intention d'envoyer à chaque fois la même valeur, laissez-la éteindre. Si vous êtes activé, l'indication "RBE" sera ajoutée au nom du nœud. |
-| Réagir aux télégrammes d'écriture | Le nœud réagira (enverra un msg au flux) chaque fois qu'il reçoit un télégramme _Write_ du bus KNX. Habituellement, vous voulez cela. |
-| Réagir aux télégrammes de réponse | Le nœud réagira (enverra un msg au flux) chaque fois qu'il reçoit un télégramme _Response_ du bus KNX. Habituellement, vous voulez cela pour des scénarios particuliers. |
-| Réagir aux télégrammes de lecture | Le nœud réagira (enverra un msg au flux) chaque fois qu'il reçoit un télégramme _read_ du bus KNX. Habituellement, vous voulez cela si vous souhaitez envoyer une valeur personnalisée au bus KNX. |
-| Multiplier | Multiplie ou divise la valeur de charge utile. Ne fonctionne que si la valeur est un nombre. |
-| Décimales | Des décimales rondes ou manipulées de quelque manière que ce soit. Ne fonctionne que si la valeur est un nombre. |
-| Négatifs | Gère les valeurs négatives. Ne fonctionne que si la valeur est un nombre. |
-
-> 💾 Le moment où les valeurs des GA utilisées par **Lire l'état du début** (lecture depuis le fichier) sont écrits sur le disque dépend du **contrôle du cache fichiers** de la passerelle KNX. Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED. Voir [Configuration de la passerelle]({{ '/wiki/fr-Gateway-configuration' | relative_url }}).
-
-Fonction ## Tab KNX
+## Onglet Fonction KNX
 
 Vous pouvez utiliser JavaScript pour modifier le comportement du msg d'entrée provenant du flux et du télégramme de sortie envoyé au bus KNX. \
 L'éditeur de code intégré fournit des objets et des fonctions utiles pour récupérer la valeur de toutes les adresses de groupe, à la fois avec le fichier ETS importé et sans (spécifiant le point de données). \
 Le script s'appelle à chaque fois que le nœud reçoit un msg du flux ou un télégramme du bus KNX. \
 S'il est activé, l'indication "f (x)" sera ajoutée au nom du nœud.
 
-| Propriété | Description |
-|-|-|
-| Recherche GA | C'est un assistant uniquement si le fichier ETS a été importé. Commencez à taper et sélectionnez l'adresse de groupe que vous souhaitez ajouter au code. Copiez ensuite le champ complet et collez-le dans la fonction GetGavalue. 
- **getGavalue ('0/0/1 Table Nord Lamp')** |
+|Propriété|Description|
+|--|--|
+| Rechercher GA | Seulement avec les adresses ETS dans la passerelle. Cherchez l'adresse de groupe et appuyez sur **Insérer dans le code** : elle est ajoutée au code, prête pour `getGAValue`, par exemple `getGAValue('0/0/1 table nord lamp')`. |
+| Sélectionnez un extrait à insérer | Des exemples prêts à insérer dans le code. |
 
 ### Liste d'objets et de fonctions communes que vous pouvez utiliser dans le code
 
 | Objet ou fonction | Description |
 |-|-|
 | msg (objet) | L'objet MSG actuel reçu par le nœud. |
-| getGavalue (String GA, String DPT facultatif, bool readIfMissing facultatif) | Obtenez la valeur de la GA spécifiée, par exemple **'1/0/1'** ou **'1/0/1 Light'** (le texte après un espace est ignoré). Avec le fichier ETS importé, vous pouvez également copier et coller le nom GA et GA directement dans le champ **Recherche GA**. **DPT** est facultatif avec ETS; sinon vous devez le spécifier (par exemple `'1.001'`). Par défaut, si la valeur n'est pas en cache, la fonction envoie un `GroupValue_Read` et attend la réponse. Passez `false` comme troisième paramètre, ou comme deuxième si aucun DPT n'est nécessaire, pour utiliser le mode cache uniquement et retourner `undefined` si la valeur n'est pas disponible localement. `getGAValue` est asynchrone: utilisez donc `await getGAValue(...)` quand vous avez besoin de la vraie valeur. Même en mode cache uniquement, gardez `await` : sans `await`, vous obtenez une Promise et non la valeur de la GA. |
+| getGAValue(String GA, String DPT facultatif, bool readIfMissing facultatif) | Obtenez la valeur de la GA spécifiée, par exemple **'1/0/1'** ou **'1/0/1 Light'** (le texte après un espace est ignoré). Avec le fichier ETS importé, vous pouvez également copier et coller le nom GA et GA directement dans le champ **Recherche GA**. **DPT** est facultatif avec ETS; sinon vous devez le spécifier (par exemple `'1.001'`). Par défaut, si la valeur n'est pas en cache, la fonction envoie un `GroupValue_Read` et attend la réponse. Passez `false` comme troisième paramètre, ou comme deuxième si aucun DPT n'est nécessaire, pour utiliser le mode cache uniquement et retourner `undefined` si la valeur n'est pas disponible localement. `getGAValue` est asynchrone: utilisez donc `await getGAValue(...)` quand vous avez besoin de la vraie valeur. Même en mode cache uniquement, gardez `await` : sans `await`, vous obtenez une Promise et non la valeur de la GA. |
 | setGavalue (String ga, n'importe quelle valeur, chaîne facultative dpt) | Définissez la valeur de GA spécifiée, par exemple **'1/0/1'** ou **'1/0/1 Light'** (le texte après un espace est ignoré). Avec le fichier ETS importé, vous pouvez également copier et coller le nom GA et GA directement depuis le champ **Recherche GA**. La valeur est obligatoire; **dpt** est facultatif avec ETS. |
 | self (toute valeur) | Définissez la valeur du nœud Currend et envoie également la valeur au bus KNX. Par exemple, _self (false) _. ATTENTION UTILISATION ** Self** Fonction dans le code Pin_ de sortie du bus KNX _From pour le nœud, car le code sera exécuté à chaque fois qu'un télégramme KNX est reçu, vous avez donc Coud ayant des boucles de récurrence. |
 | basculer (rien) | Basculez la valeur du nœud Currend et envoie également la valeur au bus KNX. Par exemple, _toggle () _. ATTENTION en utilisant ** Toggle** Fonction dans le code Pin_ de sortie du bus KNX _From à la sortie du nœud, car le code sera exécuté à chaque fois qu'un télégramme KNX est reçu, de sorte que vous avez des boucles de récurrence. |
@@ -138,11 +144,9 @@ if (msg.payload === false && otherGA === false){
 }
 ```
 
-## onglet Échantillon de charge utile
+## Exemple de payload
 
-| Propriété | Description |
-|-|-|
-| Échantillon | Cela lui donnera un indice sur ce qu'il faut écrire dans un nœud de fonction externe, si vous souhaitez contrôler le nœud via un nœud de fonction Node-Red. |
+Le bouton **Détails** à côté du datapoint montre ce qu'il faut écrire dans un nœud function pour commander ce nœud.
 
 ### entrées
 

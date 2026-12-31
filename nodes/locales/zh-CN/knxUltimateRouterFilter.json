@@ -1,36 +1,41 @@
 {
   "knxUltimateRouterFilter": {
+    "ui": {
+      "help_ga_patterns": "每行一个。<code>0/0/*</code> 表示 0/0 中的所有地址；<code>0</code> 等于 <code>0/*/*</code>。以 <code>re:</code> 开头的行是正则表达式。",
+      "help_src_patterns": "每行一个。<code>1.1.*</code> 表示区域 1、线路 1 的所有设备；<code>1</code> 等于 <code>1.*.*</code>。以 <code>re:</code> 开头的行是正则表达式。",
+      "help_rewrite": "每行一条规则，旧 => 新。* 匹配的部分会保留。规则自上而下读取，使用第一条匹配的规则。"
+    },
     "title": "KNX Router Filter",
     "sections": {
       "events": "Events",
-      "ga": "Group Address filter",
-      "src": "Source (physical) filter"
+      "ga": "组地址过滤器",
+      "src": "来源过滤器（物理地址）"
     },
     "properties": {
       "name": "Name",
-      "allowWrite": "Allow GroupValue_Write",
-      "allowResponse": "Allow GroupValue_Response",
-      "allowRead": "Allow GroupValue_Read",
-      "mode": "Mode",
-      "gaPatterns": "GA patterns",
-      "srcPatterns": "Source patterns",
-      "rewriteGA": "Rewrite Group Address (destination)",
-      "gaRewriteRules": "GA rewrite rules",
-      "rewriteSource": "Rewrite Source (physical address)",
-      "srcRewriteRules": "Source rewrite rules"
+      "allowWrite": "允许 GroupValue_Write",
+      "allowResponse": "允许 GroupValue_Response",
+      "allowRead": "允许 GroupValue_Read",
+      "mode": "模式",
+      "gaPatterns": "组地址模式",
+      "srcPatterns": "来源模式",
+      "rewriteGA": "改写组地址（目标）",
+      "gaRewriteRules": "组地址改写规则",
+      "rewriteSource": "改写来源（物理地址）",
+      "srcRewriteRules": "来源改写规则"
     },
     "selectlists": {
       "mode": {
         "off": "Off",
-        "allow": "Allow only matching",
-        "block": "Block matching"
+        "allow": "仅允许匹配项",
+        "block": "阻止匹配项"
       }
     },
     "placeholder": {
-      "gaPatterns": "Examples: 0/0/*, 1/2/3, 0 (means 0/*/*), re:^1/2/\\d+$",
-      "srcPatterns": "Examples: 1.1.*, 1.2.10, 1 (means 1.*.*), re:^1\\.1\\.(10|11)$",
-      "gaRewriteRules": "Examples: 0/0/* => 2/0/*  |  re:^1/2/(\\d+)$ => 3/2/$1",
-      "srcRewriteRules": "Examples: 1.1.* => 1.2.*  |  re:^1\\.1\\.(\\d+)$ => 1.2.$1"
+      "gaPatterns": "示例：0/0/*, 1/2/3, 0 (表示 0/*/*), re:^1/2/\\d+$",
+      "srcPatterns": "示例：1.1.*, 1.2.10, 1 (表示 1.*.*), re:^1\\.1\\.(10|11)$",
+      "gaRewriteRules": "示例：0/0/* => 2/0/*  |  re:^1/2/(\\d+)$ => 3/2/$1",
+      "srcRewriteRules": "示例：1.1.* => 1.2.*  |  re:^1\\.1\\.(\\d+)$ => 1.2.$1"
     },
     "outputs": {
       "passed": "Passed",

@@ -1,20 +1,31 @@
 {
     "knxUltimateLoadControl": {
+        "ui": {
+            "section_consumption": "总用电量",
+            "section_loads": "负载",
+            "loads_description": "超过限值时，按此顺序从第一个到最后一个关闭负载。",
+            "command": "命令",
+            "ph_name": "名称",
+            "help_mode": "<b>自动</b>：节点将用电量与限值比较并自行控制负载。<b>手动</b>：仅当收到带 <code>msg.shedding</code> 的消息时才改变负载。",
+            "help_monitor": "建筑总用电量（瓦）的组地址。",
+            "help_limit": "电表允许的最大用电量。超过后节点开始关闭负载。",
+            "help_inuse": "可选：此负载用电量的组地址。如果该负载未在使用，节点会同时关闭下一个负载。"
+        },
         "paletteLabel": "KNX 负载控制",
-        "title": "Load control",
-        "primoaldistacco": "(this is the first to be switched off)",
+        "title": "负载控制",
+        "primoaldistacco": "（最先关闭）",
         "properties": {
             "node-input-server": "Gateway",
             "node-input-name": "Name",
             "node-input-controlMode": "模式",
             "node-input-dpt": "DPT",
             "node-input-topic": "Monitor W",
-            "node-input-controlGA": "Load",
-            "node-input-monitorGA": "In use",
+            "node-input-controlGA": "负载",
+            "node-input-monitorGA": "使用中",
             "node-input-wattLimit": "Limit W",
-            "node-input-sheddingCheckInterval": "Delay switch off (s)",
-            "node-input-sheddingRestoreDelay": "Delay switch on (s)",
-            "node-input-autoRestore": "Automatic recovery"
+            "node-input-sheddingCheckInterval": "关闭延迟（秒）",
+            "node-input-sheddingRestoreDelay": "开启延迟（秒）",
+            "node-input-autoRestore": "自动恢复"
         },
         "selectlists": {
             "controlModeAuto": "自动（内部）",

@@ -1,5 +1,11 @@
 {
   "knxUltimateWatchDog": {
+    "ui": {
+      "section_check": "Verbindungsprüfung",
+      "section_options": "Optionen",
+      "help_level": "<b>Ethernet</b> prüft nur die KNX/IP-Schnittstelle. <b>Ethernet + KNX</b> prüft auch die Busleitung: Der Knoten fragt ein echtes Gerät nach dem Wert einer Gruppenadresse und wartet auf die Antwort.",
+      "help_errors": "Sendet auch dann eine Nachricht, wenn ein anderer KNX-Knoten desselben Gateways einen Fehler meldet."
+    },
     "paletteLabel": "KNX WatchDog",
     "title": "Watchdog",
     "properties": {

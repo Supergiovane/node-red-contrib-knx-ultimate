@@ -1,36 +1,41 @@
 {
   "knxUltimateRouterFilter": {
+    "ui": {
+      "help_ga_patterns": "Eines pro Zeile. <code>0/0/*</code> steht für alle Adressen in 0/0; <code>0</code> bedeutet <code>0/*/*</code>. Mit <code>re:</code> am Anfang ist die Zeile ein regulärer Ausdruck.",
+      "help_src_patterns": "Eines pro Zeile. <code>1.1.*</code> steht für alle Geräte in Bereich 1, Linie 1; <code>1</code> bedeutet <code>1.*.*</code>. Mit <code>re:</code> am Anfang ist die Zeile ein regulärer Ausdruck.",
+      "help_rewrite": "Eine Regel pro Zeile, alt => neu. Der durch * erfasste Teil bleibt erhalten. Die Regeln werden von oben gelesen, und die erste passende gilt."
+    },
     "title": "KNX Router Filter",
     "sections": {
       "events": "Events",
-      "ga": "Group Address filter",
-      "src": "Source (physical) filter"
+      "ga": "Gruppenadressen-Filter",
+      "src": "Quellenfilter (physikalische Adresse)"
     },
     "properties": {
       "name": "Name",
-      "allowWrite": "Allow GroupValue_Write",
-      "allowResponse": "Allow GroupValue_Response",
-      "allowRead": "Allow GroupValue_Read",
-      "mode": "Mode",
-      "gaPatterns": "GA patterns",
-      "srcPatterns": "Source patterns",
-      "rewriteGA": "Rewrite Group Address (destination)",
-      "gaRewriteRules": "GA rewrite rules",
-      "rewriteSource": "Rewrite Source (physical address)",
-      "srcRewriteRules": "Source rewrite rules"
+      "allowWrite": "GroupValue_Write zulassen",
+      "allowResponse": "GroupValue_Response zulassen",
+      "allowRead": "GroupValue_Read zulassen",
+      "mode": "Modus",
+      "gaPatterns": "GA-Muster",
+      "srcPatterns": "Quellmuster",
+      "rewriteGA": "Gruppenadresse umschreiben (Ziel)",
+      "gaRewriteRules": "GA-Umschreiberegeln",
+      "rewriteSource": "Quelle umschreiben (physikalische Adresse)",
+      "srcRewriteRules": "Quell-Umschreiberegeln"
     },
     "selectlists": {
       "mode": {
         "off": "Off",
-        "allow": "Allow only matching",
-        "block": "Block matching"
+        "allow": "Nur passende zulassen",
+        "block": "Passende blockieren"
       }
     },
     "placeholder": {
-      "gaPatterns": "Examples: 0/0/*, 1/2/3, 0 (means 0/*/*), re:^1/2/\\d+$",
-      "srcPatterns": "Examples: 1.1.*, 1.2.10, 1 (means 1.*.*), re:^1\\.1\\.(10|11)$",
-      "gaRewriteRules": "Examples: 0/0/* => 2/0/*  |  re:^1/2/(\\d+)$ => 3/2/$1",
-      "srcRewriteRules": "Examples: 1.1.* => 1.2.*  |  re:^1\\.1\\.(\\d+)$ => 1.2.$1"
+      "gaPatterns": "Beispiele: 0/0/*, 1/2/3, 0 (bedeutet 0/*/*), re:^1/2/\\d+$",
+      "srcPatterns": "Beispiele: 1.1.*, 1.2.10, 1 (bedeutet 1.*.*), re:^1\\.1\\.(10|11)$",
+      "gaRewriteRules": "Beispiele: 0/0/* => 2/0/*  |  re:^1/2/(\\d+)$ => 3/2/$1",
+      "srcRewriteRules": "Beispiele: 1.1.* => 1.2.*  |  re:^1\\.1\\.(\\d+)$ => 1.2.$1"
     },
     "outputs": {
       "passed": "Passed",

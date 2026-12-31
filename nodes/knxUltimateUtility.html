@@ -1,4 +1,6 @@
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/htmlUtils.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxEditorUI.js"></script>
+<link rel="stylesheet" href="resources/node-red-contrib-knx-ultimate/knxEditorUI.css">
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxUtilityProfiles.js"></script>
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/flowMigrationBackup.js"></script>
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxUtilityMigration.js"></script>
@@ -94,7 +96,8 @@
         const key = match ? match[2] : spec;
         const value = profiles.translate(type, key, RED);
         if (value && value !== key) {
-          if (match) element.attr(match[1], value);
+          if (match && match[1] === 'html') element.html(value);
+          else if (match) element.attr(match[1], value);
           else element.text(value);
           element.removeAttr('data-i18n');
         }
@@ -204,6 +207,7 @@
           $('#knx-utility-pin-description').text(text('pins.' + type));
           $('#node-input-name').attr('placeholder', isGlobalContext ? mounted.defaults.name.value : 'KNX Utility · ' + text('types.' + type));
           if (typeof mounted.oneditprepare === 'function') mounted.oneditprepare.call(context);
+          window.KNXUltimateEditorUI?.init(container, (key) => profiles.translate(type, key, RED));
           $('#node-input-saveMode').on('change.knxFileCacheTip', refreshFileCacheTip);
           refreshFileCacheTip();
           // These controls are mounted after Node-RED attaches its initial
@@ -285,48 +289,45 @@
 </script>
 
 <style>
-  #node-input-utilityType { max-width: calc(100% - 160px); }
-  #dialog-form:has(#knx-utility-profile-editor) > .form-row > label { width: 150px; }
-  #knx-utility-profile-editor .form-row > label { width: 180px; }
-  #knx-utility-profile-editor .form-row { box-sizing: border-box; }
-  #knx-utility-profile-editor input { min-width: 0; }
   #knx-utility-migration-row .red-ui-button { background: #d97706; border-color: #b45309; color: white; }
 </style>
 
 <script type="text/html" data-template-name="knxUltimateUtility">
-  <div class="form-row" id="knx-utility-migration-row" style="display:none">
-    <button type="button" class="red-ui-button knx-utility-migrate-flow" data-i18n="[title]knxUltimateUtility.migration_button_title"><i class="fa fa-exchange"></i> <span data-i18n="knxUltimateUtility.migration_button"></span></button>
-  </div>
-  <div class="form-row">
-    <label for="node-input-utilityType"><i class="fa fa-cogs"></i> <span data-i18n="knxUltimateUtility.function"></span></label>
-    <select id="node-input-utilityType" style="width:70%">
-      <option value="alerter" data-i18n="knxUltimateUtility.types.alerter"></option>
-      <option value="autoresponder" data-i18n="knxUltimateUtility.types.autoresponder"></option>
-      <option value="datetime" data-i18n="knxUltimateUtility.types.datetime"></option>
-      <option value="watchdog" data-i18n="knxUltimateUtility.types.watchdog"></option>
-      <option value="globalcontext" data-i18n="knxUltimateUtility.types.globalcontext"></option>
-      <option value="logger" data-i18n="knxUltimateUtility.types.logger"></option>
-      <option value="staircase" data-i18n="knxUltimateUtility.types.staircase"></option>
-      <option value="garage" data-i18n="knxUltimateUtility.types.garage"></option>
-      <option value="scenecontroller" data-i18n="knxUltimateUtility.types.scenecontroller"></option>
-      <option value="loadcontrol" data-i18n="knxUltimateUtility.types.loadcontrol"></option>
-      <option value="hatranslator" data-i18n="knxUltimateUtility.types.hatranslator"></option>
-    </select>
-  </div>
-  <div class="form-row" id="knx-utility-gateway-row">
-    <label for="node-input-server"><i class="fa fa-circle-o"></i> <span data-i18n="knxUltimateUtility.gateway"></span></label>
-    <input type="text" id="node-input-server">
-  </div>
-  <div class="form-tips" id="knx-utility-file-cache-tip" style="display:none"></div>
-  <div class="form-row">
-    <label for="node-input-name"><i class="fa fa-tag"></i> <span id="knx-utility-name-label" data-i18n="knxUltimateUtility.name"></span></label>
-    <input type="text" id="node-input-name">
-  </div>
-  <div class="form-row" id="knx-utility-name-description" style="display:none" data-i18n="knxUltimateUtility.variable_name_description"></div>
-  <div class="form-row" id="knx-utility-pin-description" style="opacity:.8"></div>
-  <div class="form-tips" id="knx-utility-invalid-function" style="display:none" data-i18n="knxUltimateUtility.invalid_function"></div>
-  <input type="hidden" id="node-input-inputs">
-  <input type="hidden" id="node-input-outputs">
-  <hr>
-  <div id="knx-utility-profile-editor"></div>
+<div class="knx-ui">
+    <div class="knx-video"><i class="fa fa-youtube-play knx-youtube"></i> <a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E">KNX-Ultimate video tutorials (YouTube playlist)</a></div>
+    <div class="form-row" id="knx-utility-migration-row" style="display:none">
+        <button type="button" class="red-ui-button knx-utility-migrate-flow" data-i18n="[title]knxUltimateUtility.migration_button_title"><i class="fa fa-exchange"></i> <span data-i18n="knxUltimateUtility.migration_button"></span></button>
+    </div>
+    <div class="form-row">
+        <label for="node-input-utilityType"><i class="fa fa-cogs"></i> <span data-i18n="knxUltimateUtility.function"></span></label>
+        <select id="node-input-utilityType">
+            <option value="alerter" data-i18n="knxUltimateUtility.types.alerter"></option>
+            <option value="autoresponder" data-i18n="knxUltimateUtility.types.autoresponder"></option>
+            <option value="datetime" data-i18n="knxUltimateUtility.types.datetime"></option>
+            <option value="watchdog" data-i18n="knxUltimateUtility.types.watchdog"></option>
+            <option value="globalcontext" data-i18n="knxUltimateUtility.types.globalcontext"></option>
+            <option value="logger" data-i18n="knxUltimateUtility.types.logger"></option>
+            <option value="staircase" data-i18n="knxUltimateUtility.types.staircase"></option>
+            <option value="garage" data-i18n="knxUltimateUtility.types.garage"></option>
+            <option value="scenecontroller" data-i18n="knxUltimateUtility.types.scenecontroller"></option>
+            <option value="loadcontrol" data-i18n="knxUltimateUtility.types.loadcontrol"></option>
+            <option value="hatranslator" data-i18n="knxUltimateUtility.types.hatranslator"></option>
+        </select>
+    </div>
+    <div class="form-row knx-gateway-row" id="knx-utility-gateway-row">
+        <label for="node-input-server"><i class="fa fa-server"></i> <span data-i18n="knxUltimateUtility.gateway"></span></label>
+        <input type="text" id="node-input-server">
+    </div>
+    <div class="form-tips knx-note" id="knx-utility-file-cache-tip" style="display:none"></div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span id="knx-utility-name-label" data-i18n="knxUltimateUtility.name"></span></label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-tips knx-note" id="knx-utility-name-description" style="display:none" data-i18n="knxUltimateUtility.variable_name_description"></div>
+    <p class="knx-description" id="knx-utility-pin-description"></p>
+    <div class="form-tips" id="knx-utility-invalid-function" style="display:none" data-i18n="knxUltimateUtility.invalid_function"></div>
+    <input type="hidden" id="node-input-inputs">
+    <input type="hidden" id="node-input-outputs">
+    <div id="knx-utility-profile-editor"></div>
+</div>
 </script>

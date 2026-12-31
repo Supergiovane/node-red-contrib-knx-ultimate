@@ -1,4 +1,6 @@
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/htmlUtils.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxEditorUI.js"></script>
+<link rel="stylesheet" href="resources/node-red-contrib-knx-ultimate/knxEditorUI.css">
 
 <script type="text/javascript">
     function knxUltimateIoTBridgeHasValue(value) {
@@ -201,7 +203,7 @@
             };
             const scheduleFlexValidation = () => setTimeout(validateAllFlexRows, 0);
 
-            container.css('min-height', '320px').css('min-width', '640px').editableList({
+            container.css('min-height', '320px').editableList({
                 sortable: true,
                 removable: true,
                 removeItem: scheduleFlexValidation,
@@ -255,7 +257,7 @@
                     const midRow = $('<div/>').addClass('form-row').css({ display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }).appendTo(block);
                     const bottomRow = $('<div/>').addClass('form-row').css({ display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }).appendTo(block);
 
-                    const checkboxWrapper = $('<label/>', { class: 'bridge-enabled-wrapper', style: 'display:flex; align-items:center; gap:6px; padding:4px 8px 4px 6px; border:1px solid #ced4da; border-radius:4px; background:#fff; cursor:pointer;' }).appendTo(topRow);
+                    const checkboxWrapper = $('<label/>', { class: 'bridge-enabled-wrapper', style: 'flex:0 0 auto; display:flex; align-items:center; gap:6px; padding:4px 8px 4px 6px; border:1px solid var(--red-ui-form-input-border-color, #ced4da); border-radius:4px; cursor:pointer;' }).appendTo(topRow);
                     const enabled = $('<input/>', { type: 'checkbox', class: 'bridge-enabled', style: 'margin:0;' }).appendTo(checkboxWrapper);
                     $('<span/>', { text: node._('knxUltimateIoTBridge.mapping.enabled'), style: 'font-size:12px; font-weight:500;' }).appendTo(checkboxWrapper);
                     enabled.prop('checked', mapping.enabled !== false);
@@ -560,7 +562,11 @@
                 $('#node-input-nodeMode').on('change', refreshMode);
                 $('#node-input-haBusMode').on('change', refreshMode);
                 refreshMode();
+                window.KNXUltimateEditorUI.bindChoice($('#knx-iot-mode-buttons'), $('#node-input-nodeMode'));
             } catch (error) { }
+
+            $('#knx-iot-ha-tabs').tabs();
+            window.KNXUltimateEditorUI.init($('.knx-ui'), key => node._('knxUltimateIoTBridge.' + key));
 
             // Home Assistant: selectable list of group addresses to expose as simple entities.
             try {
@@ -629,7 +635,7 @@
                             // Use a <div> (not <label>) so Node-RED's ".form-row label" width rule
                             // doesn't squash the columns; keep everything on a single line.
                             // The ETS devices, when known, go in the lines below.
-                            const box = $('<div/>').addClass('mqtt-ga-row').css({ padding: '3px 2px', cursor: 'pointer', borderBottom: '1px solid #f3f3f3' }).appendTo(list);
+                            const box = $('<div/>').addClass('mqtt-ga-row').css({ padding: '3px 2px', cursor: 'pointer', borderBottom: '1px solid var(--red-ui-secondary-border-color, #f3f3f3)' }).appendTo(list);
                             const row = $('<div/>').css({
                                 display: 'flex', gap: '8px', alignItems: 'center', width: '100%', whiteSpace: 'nowrap'
                             }).appendTo(box);
@@ -639,7 +645,7 @@
                             $('<span/>').css({ flex: '0 0 auto', fontFamily: 'monospace', minWidth: '64px' }).text(item.ga).appendTo(row);
                             // Keep the raw ETS name + GA on the element so applyGaNameFormat() can
                             // re-label it live when the "Entity name format" select changes.
-                            $('<span/>').addClass('mqtt-ga-name').css({ flex: '1 1 auto', minWidth: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: '#444' }).data('raw', item.devicename || '').data('ga', item.ga).appendTo(row);
+                            $('<span/>').addClass('mqtt-ga-name').css({ flex: '1 1 auto', minWidth: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }).data('raw', item.devicename || '').data('ga', item.ga).appendTo(row);
                             $('<span/>').css({ flex: '0 0 auto', color: '#888', fontSize: '11px' }).text('DPT' + (item.dpt || '')).appendTo(row);
                             // Read-only toggle: expose the GA to HA but never accept commands back to KNX.
                             const roLabel = $('<label/>').css({ flex: '0 0 auto', display: 'flex', alignItems: 'center', gap: '3px', margin: '0', fontSize: '11px', color: '#888', cursor: 'pointer' }).appendTo(row);
@@ -719,38 +725,38 @@
                 }
 
                 function gaRow(parent, key, value) {
-                    const row = $('<div/>').addClass('form-row').css({ margin: '2px 0' }).appendTo(parent);
-                    $('<label/>').css({ width: '160px' }).text(T('ce_' + key)).appendTo(row);
-                    const input = $('<input/>', { type: 'text', class: 'ce-' + key })
-                        .attr('placeholder', '1/2/3').css({ width: '130px' }).val(value || '').appendTo(row);
+                    const row = $('<div/>').addClass('form-row').appendTo(parent);
+                    $('<label/>').text(T('ce_' + key)).appendTo(row);
+                    const input = $('<input/>', { type: 'text', class: 'knx-medium ce-' + key })
+                        .attr('placeholder', '1/2/3').val(value || '').appendTo(row);
                     attachGaAutocomplete(input, gaDptFilter[key]);
                     return input;
                 }
                 function numRow(parent, key, value) {
-                    const row = $('<div/>').addClass('form-row').css({ margin: '2px 0' }).appendTo(parent);
-                    $('<label/>').css({ width: '160px' }).text(T('ce_' + key)).appendTo(row);
-                    return $('<input/>', { type: 'number', class: 'ce-' + key, step: 'any' })
-                        .css({ width: '90px' }).val(value).appendTo(row);
+                    const row = $('<div/>').addClass('form-row').appendTo(parent);
+                    $('<label/>').text(T('ce_' + key)).appendTo(row);
+                    return $('<input/>', { type: 'number', class: 'knx-short ce-' + key, step: 'any' })
+                        .val(value).appendTo(row);
                 }
 
-                $('#node-input-mqttentities-container').css('min-width', '560px').editableList({
+                $('#node-input-mqttentities-container').editableList({
                     sortable: true,
                     removable: true,
                     addItem: function (rowEl, index, data) {
                         const e = data.entity || {};
                         const block = $('<div/>').css({ padding: '4px 2px' }).appendTo(rowEl);
                         const head = $('<div/>').addClass('form-row').css({ display: 'flex', gap: '10px', alignItems: 'center', margin: '2px 0' }).appendTo(block);
-                        const typeSel = $('<select/>', { class: 'ce-type' }).css({ width: '120px' }).appendTo(head);
+                        const typeSel = $('<select/>', { class: 'ce-type knx-medium' }).appendTo(head);
                         typeSel.append($('<option/>', { value: 'cover', text: T('ce_type_cover') }));
                         typeSel.append($('<option/>', { value: 'climate', text: T('ce_type_climate') }));
                         typeSel.val(e.type === 'climate' ? 'climate' : 'cover');
                         $('<input/>', { type: 'text', class: 'ce-name' })
-                            .attr('placeholder', T('ce_name')).css({ flex: '1 1 180px' }).val(e.name || '').appendTo(head);
+                            .attr('placeholder', T('ce_name')).val(e.name || '').appendTo(head);
 
                         const coverBox = $('<div/>', { class: 'ce-cover-box' }).appendTo(block);
                         coverFields.forEach((f) => gaRow(coverBox, f, e[f]));
-                        const invRow = $('<div/>').addClass('form-row').css({ margin: '2px 0' }).appendTo(coverBox);
-                        const invLabel = $('<label/>', { style: 'width:auto; display:flex; align-items:center; gap:6px; cursor:pointer;' }).appendTo(invRow);
+                        const invRow = $('<div/>').addClass('form-row').appendTo(coverBox);
+                        const invLabel = $('<label/>', { style: 'flex:1; width:auto; display:flex; align-items:center; gap:6px; cursor:pointer;' }).appendTo(invRow);
                         const inv = $('<input/>', { type: 'checkbox', class: 'ce-invertPosition', style: 'margin:0; width:auto;' }).appendTo(invLabel);
                         $('<span/>').text(T('ce_invertPosition')).appendTo(invLabel);
                         inv.prop('checked', e.invertPosition !== false);
@@ -933,128 +939,139 @@
             $('#node-dialog-ok').prop('disabled', false).removeClass('disabled');
         },
         oneditresize: function (size) {
-            const rows = $('#dialog-form>div:not(.node-input-mapping-container-row)');
-            let height = size.height;
-            for (let i = 0; i < rows.length; i++) {
-                height -= $(rows[i]).outerHeight(true);
-            }
-            const editorRow = $('#dialog-form>div.node-input-mapping-container-row');
-            height -= (parseInt(editorRow.css('marginTop')) + parseInt(editorRow.css('marginBottom')));
-            height += 16;
-            $('#node-input-mapping-container').editableList('height', height);
+            // The list takes the height left below the other fields. It is hidden in Home Assistant mode.
+            const list = $('#node-input-mapping-container');
+            if (!list.is(':visible')) return;
+            const height = Math.max(320, size.height - (list.offset().top - $('#dialog-form').offset().top) - 45);
+            list.editableList('height', height);
         }
     });
 </script>
 
+<style>
+    #mqtt-ga-list {
+        max-height: 340px;
+        overflow: auto;
+        padding: 6px;
+        border: 1px solid var(--red-ui-form-input-border-color, #ccc);
+        border-radius: 4px;
+    }
+</style>
+
 <script type="text/html" data-template-name="knxUltimateIoTBridge">
-  <div class="form-row" style="margin-bottom:10px;">
-    <span style="color:#ff0000"><i class="fa fa-youtube"></i></span>&nbsp;<a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E"><b>KNX-Ultimate video tutorials (YouTube playlist)</b></a>
-  </div>
-    <div class="form-row">
-        <label for="node-input-server" data-i18n="knxUltimateIoTBridge.node-input-server"></label>
-        <input type="text" id="node-input-server" />
+<div class="knx-ui">
+    <div class="knx-video"><i class="fa fa-youtube-play knx-youtube"></i> <a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E">KNX-Ultimate video tutorials (YouTube playlist)</a></div>
+    <div class="form-row knx-gateway-row">
+        <label for="node-input-server"><i class="fa fa-server"></i> <span data-i18n="knxUltimateIoTBridge.node-input-server"></span></label>
+        <input type="text" id="node-input-server">
     </div>
     <div class="form-row">
-        <label for="node-input-name" data-i18n="knxUltimateIoTBridge.node-input-name"></label>
-        <input type="text" id="node-input-name" />
+        <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="knxUltimateIoTBridge.node-input-name"></span></label>
+        <input type="text" id="node-input-name">
     </div>
     <div class="form-row">
-        <label for="node-input-nodeMode" data-i18n="knxUltimateIoTBridge.node-input-nodeMode"></label>
-        <select id="node-input-nodeMode" style="width:auto;">
+        <label><i class="fa fa-exchange"></i> <span data-i18n="knxUltimateIoTBridge.node-input-nodeMode"></span></label>
+        <span class="knx-yes-no knx-choice" id="knx-iot-mode-buttons" role="group"><button type="button" value="iot"><span data-i18n="knxUltimateIoTBridge.mode.iot"></span></button><button type="button" value="homeassistant"><span data-i18n="knxUltimateIoTBridge.mode.homeassistant"></span></button></span>
+        <select id="node-input-nodeMode" style="display:none">
             <option value="iot" data-i18n="knxUltimateIoTBridge.mode.iot"></option>
             <option value="homeassistant" data-i18n="knxUltimateIoTBridge.mode.homeassistant"></option>
         </select>
     </div>
-
-    <!-- IoT (classic) mode fields -->
-    <div class="form-row iot-mode-row">
-        <label for="node-input-outputtopic" data-i18n="knxUltimateIoTBridge.node-input-outputtopic"></label>
-        <input type="text" id="node-input-outputtopic" />
-    </div>
-    <div class="form-row iot-mode-row" style="display:flex; align-items:flex-start; gap:8px;">
-        <input type="checkbox" id="node-input-emitOnChangeOnly" style="width:auto; margin-top:4px;" />
-        <label for="node-input-emitOnChangeOnly" style="flex:1; margin:0;" data-i18n="knxUltimateIoTBridge.node-input-emitOnChangeOnly"></label>
-    </div>
-    <div class="form-row iot-mode-row" style="display:flex; align-items:flex-start; gap:8px;">
-        <input type="checkbox" id="node-input-readOnDeploy" style="width:auto; margin-top:4px;" />
-        <label for="node-input-readOnDeploy" style="flex:1; margin:0;" data-i18n="knxUltimateIoTBridge.node-input-readOnDeploy"></label>
-    </div>
-    <div class="form-row iot-mode-row" style="display:flex; align-items:flex-start; gap:8px;">
-        <input type="checkbox" id="node-input-acceptFlowInput" style="width:auto; margin-top:4px;" />
-        <label for="node-input-acceptFlowInput" style="flex:1; margin:0;" data-i18n="knxUltimateIoTBridge.node-input-acceptFlowInput"></label>
-    </div>
-    <div class="form-row node-input-mapping-container-row iot-mode-row">
-        <label style="width:auto;" data-i18n="knxUltimateIoTBridge.section_mappings"></label>
+    <!-- IoT mode -->
+    <div class="iot-mode-row">
+        <h4><span data-i18n="knxUltimateIoTBridge.ui.section_options"></span></h4>
+        <div class="form-row">
+            <label for="node-input-outputtopic"><i class="fa fa-tasks"></i> <span data-i18n="knxUltimateIoTBridge.node-input-outputtopic"></span></label>
+            <input type="text" id="node-input-outputtopic">
+        </div>
+        <div class="form-row form-row-checkbox">
+            <input type="checkbox" id="node-input-emitOnChangeOnly">
+            <label for="node-input-emitOnChangeOnly"><span data-i18n="knxUltimateIoTBridge.node-input-emitOnChangeOnly"></span></label>
+        </div>
+        <div class="form-row form-row-checkbox">
+            <input type="checkbox" id="node-input-readOnDeploy">
+            <label for="node-input-readOnDeploy"><span data-i18n="knxUltimateIoTBridge.node-input-readOnDeploy"></span></label>
+        </div>
+        <div class="form-row form-row-checkbox">
+            <input type="checkbox" id="node-input-acceptFlowInput">
+            <label for="node-input-acceptFlowInput"><span data-i18n="knxUltimateIoTBridge.node-input-acceptFlowInput"></span></label>
+        </div>
+        <h4><span data-i18n="knxUltimateIoTBridge.section_mappings"></span></h4>
         <ol id="node-input-mapping-container"></ol>
     </div>
-
-    <!-- Home Assistant (MQTT) mode fields -->
-    <div class="form-row ha-mode-row">
-        <label for="node-input-haBusMode" data-i18n="knxUltimateIoTBridge.ha.bus_mode"></label>
-        <select id="node-input-haBusMode" style="width:auto;">
-            <option value="standalone" data-i18n="knxUltimateIoTBridge.ha.bus_standalone"></option>
-            <option value="flow" data-i18n="knxUltimateIoTBridge.ha.bus_flow"></option>
-        </select>
-    </div>
-    <div class="form-row ha-mode-row ha-flow-hint" style="margin-top:-4px;">
-        <label style="width:auto;">&nbsp;</label>
-        <span style="font-size:11px; color:#888;" data-i18n="knxUltimateIoTBridge.ha.bus_flow_hint"></span>
-    </div>
-    <div class="form-row ha-mode-row">
-        <label for="node-input-mqttUrl" data-i18n="knxUltimateIoTBridge.ha.broker_url"></label>
-        <input type="text" id="node-input-mqttUrl" placeholder="mqtt://localhost:1883" />
-    </div>
-    <div class="form-row ha-mode-row">
-        <label for="node-input-mqttUsername" data-i18n="knxUltimateIoTBridge.ha.username"></label>
-        <input type="text" id="node-input-mqttUsername" data-i18n="[placeholder]knxUltimateIoTBridge.ha.optional" />
-    </div>
-    <div class="form-row ha-mode-row">
-        <label for="node-input-mqttPassword" data-i18n="knxUltimateIoTBridge.ha.password"></label>
-        <input type="password" id="node-input-mqttPassword" data-i18n="[placeholder]knxUltimateIoTBridge.ha.optional" />
-    </div>
-    <div class="form-row ha-mode-row">
-        <label for="node-input-mqttBaseTopic" data-i18n="knxUltimateIoTBridge.ha.base_topic"></label>
-        <input type="text" id="node-input-mqttBaseTopic" placeholder="knx-ultimate" />
-    </div>
-    <div class="form-row ha-mode-row" style="display:flex; align-items:flex-start; gap:8px;">
-        <input type="checkbox" id="node-input-mqttDiscovery" style="width:auto; margin-top:4px;" />
-        <label for="node-input-mqttDiscovery" style="flex:1; margin:0;" data-i18n="knxUltimateIoTBridge.ha.discovery"></label>
-    </div>
-    <div class="form-row ha-mode-row">
-        <label for="node-input-mqttDiscoveryPrefix" data-i18n="knxUltimateIoTBridge.ha.discovery_prefix"></label>
-        <input type="text" id="node-input-mqttDiscoveryPrefix" placeholder="homeassistant" />
-    </div>
-    <div class="form-row ha-mode-row">
-        <label for="node-input-mqttNameFormat" data-i18n="knxUltimateIoTBridge.ha.name_format"></label>
-        <select id="node-input-mqttNameFormat" style="width:70%;">
-            <option value="full" data-i18n="knxUltimateIoTBridge.ha.name_format_full"></option>
-            <option value="name-first" data-i18n="knxUltimateIoTBridge.ha.name_format_name_first"></option>
-            <option value="name-only" data-i18n="knxUltimateIoTBridge.ha.name_format_name_only"></option>
-            <option value="name-ga" data-i18n="knxUltimateIoTBridge.ha.name_format_name_ga"></option>
-        </select>
-    </div>
-    <div class="form-row ha-mode-row" style="margin-top:-4px;">
-        <label style="width:auto;">&nbsp;</label>
-        <span style="font-size:11px; color:#888;" data-i18n="knxUltimateIoTBridge.ha.name_format_hint"></span>
-    </div>
-    <div class="form-row ha-mode-row" id="rowMqttGaSelect">
-        <label style="width:auto; font-weight:600;" data-i18n="knxUltimateIoTBridge.ha.exposed_gas"></label>
-        <div style="margin:4px 0; display:flex; gap:6px; align-items:center;">
-            <input type="text" id="mqtt-ga-filter" data-i18n="[placeholder]knxUltimateIoTBridge.ha.filter_placeholder" style="flex:1 1 auto;">
-            <button type="button" id="mqtt-ga-all" class="ui-button ui-corner-all ui-widget" style="width:auto;" data-i18n="knxUltimateIoTBridge.ha.select_all"></button>
-            <button type="button" id="mqtt-ga-none" class="ui-button ui-corner-all ui-widget" style="width:auto;" data-i18n="knxUltimateIoTBridge.ha.select_none"></button>
-            <span style="border-left:1px solid #ccc; align-self:stretch;"></span>
-            <button type="button" id="mqtt-ga-ro-all" class="ui-button ui-corner-all ui-widget" style="width:auto;" data-i18n="[title]knxUltimateIoTBridge.ha.read_only_bulk;knxUltimateIoTBridge.ha.read_only_all"></button>
-            <button type="button" id="mqtt-ga-ro-none" class="ui-button ui-corner-all ui-widget" style="width:auto;" data-i18n="[title]knxUltimateIoTBridge.ha.read_only_bulk;knxUltimateIoTBridge.ha.read_only_none"></button>
+    <!-- Home Assistant (MQTT) mode -->
+    <div class="ha-mode-row">
+        <div id="knx-iot-ha-tabs">
+            <ul>
+                <li><a href="#knx-iot-tab-mqtt"><i class="fa fa-exchange"></i> <span data-i18n="knxUltimateIoTBridge.ui.tab_mqtt"></span></a></li>
+                <li><a href="#knx-iot-tab-ga"><i class="fa fa-list-ul"></i> <span data-i18n="knxUltimateIoTBridge.ui.tab_ga"></span></a></li>
+                <li><a href="#knx-iot-tab-entities"><i class="fa fa-thermometer-half"></i> <span data-i18n="knxUltimateIoTBridge.ha.custom_entities"></span></a></li>
+            </ul>
+            <div id="knx-iot-tab-mqtt">
+                <div class="form-row">
+                    <label for="node-input-haBusMode"><i class="fa fa-random"></i> <span data-i18n="knxUltimateIoTBridge.ha.bus_mode"></span></label>
+                    <select id="node-input-haBusMode">
+                        <option value="standalone" data-i18n="knxUltimateIoTBridge.ha.bus_standalone"></option>
+                        <option value="flow" data-i18n="knxUltimateIoTBridge.ha.bus_flow"></option>
+                    </select>
+                </div>
+                <div class="form-tips knx-note ha-flow-hint" data-i18n="knxUltimateIoTBridge.ha.bus_flow_hint"></div>
+                <h4><span data-i18n="knxUltimateIoTBridge.ui.section_broker"></span></h4>
+                <div class="form-row" data-help="ha.hint">
+                    <label for="node-input-mqttUrl"><i class="fa fa-server"></i> <span data-i18n="knxUltimateIoTBridge.ha.broker_url"></span></label>
+                    <input type="text" id="node-input-mqttUrl" placeholder="mqtt://localhost:1883">
+                </div>
+                <div class="form-row">
+                    <label for="node-input-mqttUsername"><i class="fa fa-user"></i> <span data-i18n="knxUltimateIoTBridge.ha.username"></span></label>
+                    <input type="text" id="node-input-mqttUsername" data-i18n="[placeholder]knxUltimateIoTBridge.ha.optional">
+                </div>
+                <div class="form-row">
+                    <label for="node-input-mqttPassword"><i class="fa fa-lock"></i> <span data-i18n="knxUltimateIoTBridge.ha.password"></span></label>
+                    <input type="password" id="node-input-mqttPassword" data-i18n="[placeholder]knxUltimateIoTBridge.ha.optional">
+                    <button type="button" class="knx-show-password"><i class="fa fa-eye"></i></button>
+                </div>
+                <div class="form-row">
+                    <label for="node-input-mqttBaseTopic"><i class="fa fa-tasks"></i> <span data-i18n="knxUltimateIoTBridge.ha.base_topic"></span></label>
+                    <input type="text" id="node-input-mqttBaseTopic" placeholder="knx-ultimate">
+                </div>
+                <h4><span data-i18n="knxUltimateIoTBridge.ui.section_discovery"></span></h4>
+                <div class="form-row form-row-checkbox">
+                    <input type="checkbox" id="node-input-mqttDiscovery">
+                    <label for="node-input-mqttDiscovery"><span data-i18n="knxUltimateIoTBridge.ha.discovery"></span></label>
+                </div>
+                <div class="form-row">
+                    <label for="node-input-mqttDiscoveryPrefix"><i class="fa fa-search"></i> <span data-i18n="knxUltimateIoTBridge.ha.discovery_prefix"></span></label>
+                    <input type="text" id="node-input-mqttDiscoveryPrefix" placeholder="homeassistant">
+                </div>
+                <div class="form-row" data-help="ha.name_format_hint">
+                    <label for="node-input-mqttNameFormat"><i class="fa fa-font"></i> <span data-i18n="knxUltimateIoTBridge.ha.name_format"></span></label>
+                    <select id="node-input-mqttNameFormat">
+                        <option value="full" data-i18n="knxUltimateIoTBridge.ha.name_format_full"></option>
+                        <option value="name-first" data-i18n="knxUltimateIoTBridge.ha.name_format_name_first"></option>
+                        <option value="name-only" data-i18n="knxUltimateIoTBridge.ha.name_format_name_only"></option>
+                        <option value="name-ga" data-i18n="knxUltimateIoTBridge.ha.name_format_name_ga"></option>
+                    </select>
+                </div>
+            </div>
+            <div id="knx-iot-tab-ga">
+                <p class="knx-description" data-i18n="knxUltimateIoTBridge.ha.exposed_gas_hint"></p>
+                <div class="form-row">
+                    <input type="text" id="mqtt-ga-filter" data-i18n="[placeholder]knxUltimateIoTBridge.ha.filter_placeholder">
+                    <button type="button" id="mqtt-ga-all" class="red-ui-button red-ui-button-small" data-i18n="knxUltimateIoTBridge.ha.select_all"></button>
+                    <button type="button" id="mqtt-ga-none" class="red-ui-button red-ui-button-small" data-i18n="knxUltimateIoTBridge.ha.select_none"></button>
+                    <button type="button" id="mqtt-ga-ro-all" class="red-ui-button red-ui-button-small" data-i18n="[title]knxUltimateIoTBridge.ha.read_only_bulk;knxUltimateIoTBridge.ha.read_only_all"></button>
+                    <button type="button" id="mqtt-ga-ro-none" class="red-ui-button red-ui-button-small" data-i18n="[title]knxUltimateIoTBridge.ha.read_only_bulk;knxUltimateIoTBridge.ha.read_only_none"></button>
+                </div>
+                <div id="mqtt-ga-count" class="knx-description"></div>
+                <div id="mqtt-ga-list"></div>
+            </div>
+            <div id="knx-iot-tab-entities">
+                <p class="knx-description" data-i18n="knxUltimateIoTBridge.ha.custom_entities_hint"></p>
+                <ol id="node-input-mqttentities-container"></ol>
+            </div>
         </div>
-        <div id="mqtt-ga-count" style="font-size:11px; color:#666; margin:2px 0;"></div>
-        <div id="mqtt-ga-list" style="max-height:220px; overflow:auto; border:1px solid #ccc; padding:6px; border-radius:4px; background:#fff;"></div>
     </div>
-    <div class="form-row ha-mode-row node-input-mqttentities-container-row">
-        <label style="width:auto; font-weight:600;" data-i18n="knxUltimateIoTBridge.ha.custom_entities"></label>
-        <ol id="node-input-mqttentities-container"></ol>
-    </div>
-    <br/><br/><br/><br/>
+</div>
 </script>
 
 <script type="text/markdown" data-help-name="knxUltimateIoTBridge">

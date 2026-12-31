@@ -24,6 +24,8 @@ Le nœud dispose d'un sélecteur **Mode** :
 ## Mode MQTT / Home Assistant
 Prérequis : un broker MQTT accessible à la fois par Node-RED et Home Assistant, avec l'intégration MQTT activée dans HA. Toutes les entités sont regroupées sous un seul appareil HA portant le nom du nœud.
 
+Dans ce mode, les réglages sont dans trois onglets : **MQTT** (broker et entités), **Adresses de groupe** et **Volets et thermostats**.
+
 | Champ | Rôle |
 | -- | -- |
 | **Connexion au bus KNX** | *Autonome* (par défaut) : le nœud communique directement avec la passerelle KNX et n'affiche pas de broches d'entrée/sortie. *Messages de flux* : le nœud expose une broche d'entrée et une de sortie — reliez la sortie d'un nœud KNXUltimate en mode **Universel** à la broche d'entrée (bus KNX → MQTT) et la broche de sortie à l'entrée d'un autre nœud KNXUltimate en mode **Universel** (MQTT → bus KNX). |

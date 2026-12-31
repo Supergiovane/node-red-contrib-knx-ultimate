@@ -1,5 +1,15 @@
 {
   "knxUltimateSceneController": {
+    "ui": {
+      "section_commands": "Commandes de la scène",
+      "section_message": "Message de sortie",
+      "list_description": "Chaque ligne est un appareil : adresse de groupe, point de données, valeur et nom. Avec <code>1/1/1, 1/4/1</code>, la seconde adresse est l'état, lu quand la scène est enregistrée. Pour une pause, saisissez <code>wait</code> et la durée comme valeur, par exemple <code>2000</code> ou <code>12s</code>.",
+      "ph_ga": "1/1/1 ou wait",
+      "ph_value": "Valeur",
+      "ph_name": "Nom de l'appareil",
+      "help_recall": "Quand cette adresse reçoit la valeur de déclenchement, le nœud envoie les valeurs de la scène.",
+      "help_save": "Quand cette adresse reçoit la valeur de déclenchement, le nœud enregistre les valeurs actuelles des appareils comme nouvelle scène."
+    },
     "paletteLabel": "Contrôleur de scène KNX",
     "title": "Contrôleur de scène",
     "properties": {

@@ -1,5 +1,9 @@
 {
   "knxUltimateLogger": {
+    "ui": {
+      "help_rows": "When the limit is reached, the oldest rows are removed.",
+      "download": "Download the file"
+    },
     "paletteLabel": "KNX Logger",
     "title": "KNX logger for ETS",
     "properties": {

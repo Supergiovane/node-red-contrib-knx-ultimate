@@ -20,9 +20,29 @@
     #receiveMsgFromKNXCode-editor .monaco-editor .editor-scrollable {
         background-color: #fffde7 !important;
     }
+
+    #dptDetailsContainer {
+        margin-bottom: 9px;
+    }
+
+    #example-editor {
+        height: 110px;
+    }
+
+    #sendMsgToKNXCode-editor,
+    #receiveMsgFromKNXCode-editor {
+        height: 200px;
+        margin-bottom: 9px;
+    }
+
+    #node-input-setTopicType {
+        flex: 0 1 130px !important;
+    }
 </style>
 
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/htmlUtils.js"></script>
+<script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxEditorUI.js"></script>
+<link rel="stylesheet" href="resources/node-red-contrib-knx-ultimate/knxEditorUI.css">
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/KNXSendSnippets.js"></script>
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/KNXReceiveSnippets.js"></script>
 <script type="text/javascript" src="resources/node-red-contrib-knx-ultimate/knxFunctionAutocomplete.js"></script>
@@ -191,11 +211,6 @@
                 }
                 $buttonToggleRow.toggle(enabled && !rawMode && mode === 'toggle');
                 $buttonValueRow.toggle(enabled && mode === 'value');
-
-                node.buttonEnabled = enabled;
-                node.buttonMode = mode;
-                node.buttonToggleInitial = $buttonToggleInitial.val();
-                node.buttonStaticValue = $buttonStaticValue.val();
             };
 
             const refreshRawModeUI = () => {
@@ -246,10 +261,6 @@
 
             $buttonEnabled.on('change', refreshButtonOptions);
             $buttonMode.on('change', refreshButtonOptions);
-            $buttonToggleInitial.on('change', refreshButtonOptions);
-            $buttonStaticValue.on('change keyup', function () {
-                node.buttonStaticValue = $(this).val();
-            });
 
             refreshButtonOptions();
             // Secure GA cache from keyring
@@ -268,6 +279,7 @@
                 } catch (error) { secureGAs = new Set(); }
             }
             $("#tabs").tabs();
+            window.KNXUltimateEditorUI.init($(".knx-ui"), key => node._('knxUltimate.' + key));
 
             // 15/09/2020 Supergiovane, set the help sample based on Datapoint
             const knxFunctionHelperItems = [
@@ -675,7 +687,7 @@ return msg;`
                     knxFunctionHelperDefaultPlaceholder = RED._("node-red-contrib-knx-ultimate/knxUltimate:knxUltimate.placeholder.search") || '';
                 } catch (error) { }
             }
-            const knxFunctionHelperNoEtsPlaceholder = 'To enable the search, IMPORT THE ETS FILE';
+            const knxFunctionHelperNoEtsPlaceholder = node._('knxUltimate.ui.import_ets');
             const refreshKnxFunctionHelperState = (hasEtsCsv) => {
                 $("#divknxFunctionHelperGAList").show();
                 $knxFunctionHelperInput.prop('disabled', !hasEtsCsv);
@@ -827,10 +839,10 @@ return msg;`
                                     .attr("value", dpt.value)
                                     .text(dpt.text))
                             });
-                            if (node.dpt === undefined || node.dpt === '') node.dpt = '1.001'
-                            $("#node-input-dpt").val(node.dpt);
+                            const dpt = node.dpt || '1.001';
+                            $("#node-input-dpt").val(dpt);
                             // Load help sample
-                            knxUltimateDptsGetHelp(node.dpt, true);
+                            knxUltimateDptsGetHelp(dpt, true);
                             refreshRawModeUI();
                         })
                     }
@@ -919,7 +931,7 @@ return msg;`
                         } catch (error) {
                         }
                         if ($("#node-input-setTopicType").val() === 'str') {
-                            $("#node-input-topic").prop('placeholder', 'Select your GA');
+                            $("#node-input-topic").prop('placeholder', node._('knxUltimate.ui.select_ga'));
                             // Autocomplete suggestion with ETS csv File
                             $("#node-input-topic").autocomplete({
                                 minLength: 0,
@@ -1052,7 +1064,7 @@ return msg;`
             // If KNX Function is populated, set focus on the KNX Function tab.
             if (this.sendMsgToKNXCodeEditor.getValue() !== '' || this.receiveMsgFromKNXCodeEditor.getValue()) {
                 $("#tabs").tabs(
-                    { active: 1 }
+                    { active: $("#tabs-function").index() - 1 } // The first child is the list of the tabs
                 );
             }
 
@@ -1155,138 +1167,51 @@ return msg;`
 </script>
 
 <script type="text/html" data-template-name="knxUltimate">
-  <div class="form-row" style="margin-bottom:10px;">
-    <span style="color:#ff0000"><i class="fa fa-youtube"></i></span>&nbsp;<a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E"><b>KNX-Ultimate video tutorials (YouTube playlist)</b></a>
-  </div>
-
-    <!-- Setted by oneditprepare and used in oneditsave to warn user if no CSV file has been loaded -->
-<input id="isETSFileLoaded" name="isETSFileLoaded" type="hidden" value="false" />
-<input id="node-input-gaSecure" name="node-input-gaSecure" type="hidden" value="false" />
-
-<div class="form-row">
-    <label for="node-input-server">
-        <i class="fa fa-circle-o"></i> <span data-i18n="knxUltimate.properties.node-input-server"></span>
-    </label>
-    <input type="text" id="node-input-server" />
-</div>
-
-<div id="divMain">
-
-    <div class="form-row">
-        <label for="node-input-topic">
-            <img
-                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAB7CAAAewgFu0HU+AAAF6WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDggNzkuMTY0MDM2LCAyMDE5LzA4LzEzLTAxOjA2OjU3ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjEuMSAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjAtMDMtMjNUMTY6MjE6MDkrMDE6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDIwLTAzLTIzVDE2OjI4OjI3KzAxOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIwLTAzLTIzVDE2OjI4OjI3KzAxOjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjc4M2I5OWIxLTkwMjYtNGQ2OC05N2FmLTRkM2E2ZWY4Zjk2OCIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDo4N2E3YTg0NS0xMDljLTRkMTMtOGEzOS04OWVhOTMyMDQ0ZWMiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo4N2E3YTg0NS0xMDljLTRkMTMtOGEzOS04OWVhOTMyMDQ0ZWMiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjg3YTdhODQ1LTEwOWMtNGQxMy04YTM5LTg5ZWE5MzIwNDRlYyIgc3RFdnQ6d2hlbj0iMjAyMC0wMy0yM1QxNjoyMTowOSswMTowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIxLjEgKE1hY2ludG9zaCkiLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249InNhdmVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOjc4M2I5OWIxLTkwMjYtNGQ2OC05N2FmLTRkM2E2ZWY4Zjk2OCIgc3RFdnQ6d2hlbj0iMjAyMC0wMy0yM1QxNjoyODoyNyswMTowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIxLjEgKE1hY2ludG9zaCkiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPC9yZGY6U2VxPiA8L3htcE1NOkhpc3Rvcnk+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+DGyPFQAAAE9JREFUKJG1UEEOACAIgub/v2yHalnJVoe4uIEKSgccJ9jroVmjA0+ujZtWku3DgZmgBiT4egN9CmmEAAfA/5HUW0OQu7dKmOCzmM3k9YYKZv8ZEZ/YgNsAAAAASUVORK5CYII="></img>
-            <span data-i18n="knxUltimate.properties.node-input-topic"></span></label>
-        <select id="node-input-setTopicType" style="width:120px">
-            <option value="str" data-i18n="knxUltimate.selectlists.SetTopic_str"></option>
-            <option value="listenAllGA" data-i18n="knxUltimate.selectlists.SetTopic_listenAllGA"></option>
-            <option value="flow" data-i18n="knxUltimate.selectlists.SetTopic_flow"></option>
-            <option value="global" data-i18n="knxUltimate.selectlists.SetTopic_global"></option>
-            <option value="env" data-i18n="knxUltimate.selectlists.SetTopic_env"></option>
-        </select>
-         <input type="text" id="node-input-topic" data-i18n="[placeholder]knxUltimate.placeholder.search"
-            style="width:180px" />
-        <span id="gaSecureShield" title="Data Secure" style="display:none;color:green;margin-left:6px;"><i
-                class="fa fa-shield"></i></span>
-        <input style="flex:1 1 240px; min-width:240px; max-width:240px;" type="text" id="node-input-name"
-            data-i18n="[placeholder]knxUltimate.properties.node-input-name" />
+<div class="knx-ui">
+    <div class="knx-video"><i class="fa fa-youtube-play knx-youtube"></i> <a target="_blank" href="https://www.youtube.com/playlist?list=PL9Yh1bjbLAYrU8PsVhW4xzEug2WtVFv3E">KNX-Ultimate video tutorials (YouTube playlist)</a></div>
+    <!-- Set by oneditprepare and used in oneditsave to warn the user if no ETS file has been loaded -->
+    <input id="isETSFileLoaded" name="isETSFileLoaded" type="hidden" value="false">
+    <input id="node-input-gaSecure" name="node-input-gaSecure" type="hidden" value="false">
+    <div class="form-row knx-gateway-row">
+        <label for="node-input-server"><i class="fa fa-server"></i> <span data-i18n="knxUltimate.properties.node-input-server"></span></label>
+        <input type="text" id="node-input-server">
     </div>
-
-    <div class="form-row" id="divDatapointSelection">
-        <label for="node-input-dpt">
-            <img
-                src="data:image/png;base64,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"></img>
-            <span data-i18n="knxUltimate.properties.node-input-dpt"></span>
-        </label>
-        <select id="node-input-dpt"></select>
-        <a href="#" id="toggleDptDetails" class="dpt-details-toggle" style="margin-left:10px;">
-            <i class="fa fa-info-circle"></i>&nbsp;<span data-i18n="knxUltimate.dptDetails.toggle"></span>
-        </a>
-    </div>
-    <div class="form-row">
-        <span id="dptDetailsContainer" style="display:none;width:100%;">
-            <!-- <div id="sampleCodeEditor" class="dpt-details-helplink" style="color:red;margin-bottom:4px;"></div> -->
-            <div class="node-text-editor" id="example-editor" style="height:110px;padding:0px;"></div>
-        </span>
-    </div>
-    <div id="tabs">
-        <ul>
-            <li><a href="#tabs-1"><i class="fa fa-braille"></i> Advanced options</a></li>
-            <li><a href="#tabs-2"><i class="fa fa-code"></i> KNX Function</a></li>
-        </ul>
-        <div id="tabs-1">
-            <div class="form-row" style="padding:10px">
-                <div class="form-row">
-                    <dt>
-                        <i class="fa fa-desktop"></i> General properties
-                    </dt>
-                </div>
-                <div class="form-row" id="divTopic">
-                    <label style="width:180px" for="node-input-outputtopic">
-                        <i class="fa fa-tasks"></i>
-                        <span data-i18n="knxUltimate.properties.node-input-outputtopic"></span>
-                    </label>
-                    <input style="width:220px;" type="text" id="node-input-outputtopic"
-                        data-i18n="[placeholder]knxUltimate.placeholder.leaveempty" />
-                </div>
-                <div class="form-row">
-                    <label style="width:180px" for="node-input-passthrough">
-                        <i class="fa fa-long-arrow-right"></i> <span
-                            data-i18n="knxUltimate.properties.node-input-passthrough"></span>
-                    </label>
-                    <select id="node-input-passthrough">
-                        <option value="no" data-i18n="knxUltimate.selectlists.passthrough_No"></option>
-                        <option value="yes" data-i18n="knxUltimate.selectlists.passthrough_Leave"></option>
-                        <option value="yesownprop" data-i18n="knxUltimate.selectlists.passthrough_OwnProp"></option>
-                    </select>
-                </div>
-                <div class="form-row">
-                    <input type="checkbox" id="node-input-buttonEnabled"
-                        style="display:inline-block; width:auto; vertical-align:top;" />
-                    <label style="width:85%" for="node-input-buttonEnabled">
-                        <i class="fa fa-mouse-pointer"></i> <span
-                            data-i18n="knxUltimate.button.enable"></span>
-                    </label>
-                </div>
-                <div id="knx-button-options" style="display:none">
-                    <div class="form-row">
-                        <label style="width:180px" for="node-input-buttonMode">
-                            <i class="fa fa-bolt"></i> <span data-i18n="knxUltimate.button.mode"></span>
-                        </label>
-                        <select id="node-input-buttonMode" style="width:220px;">
-                            <option value="toggle" data-i18n="knxUltimate.button.mode_toggle"></option>
-                            <option value="read" data-i18n="knxUltimate.button.mode_read"></option>
-                            <option value="value" data-i18n="knxUltimate.button.mode_value"></option>
-                        </select>
-                    </div>
-                    <div class="form-row knx-button-toggle-row">
-                        <label style="width:180px" for="node-input-buttonToggleInitial">
-                            <i class="fa fa-refresh"></i> <span data-i18n="knxUltimate.button.toggleInitial"></span>
-                        </label>
-                        <select id="node-input-buttonToggleInitial" style="width:220px;">
-                            <option value="true" data-i18n="knxUltimate.button.toggleInitial_true"></option>
-                            <option value="false" data-i18n="knxUltimate.button.toggleInitial_false"></option>
-                        </select>
-                    </div>
-                    <div class="form-row knx-button-value-row">
-                        <label style="width:180px" for="node-input-buttonStaticValue">
-                            <i class="fa fa-pencil"></i> <span data-i18n="knxUltimate.button.value"></span>
-                        </label>
-                        <input type="text" id="node-input-buttonStaticValue" style="width:220px;"
-                            placeholder="42, true, {\"red\":255}" />
-                    </div>
-                </div>
-                <hr>
-                <div class="form-row">
-                    <dt>
-                        <i class="fa fa-arrow-right"></i>| <span
-                            data-i18n="knxUltimate.headings.from_input_to_bus"></span>
-                    </dt>
-                </div>
-                <div class="form-row">
-                    <label style="width:180px" for="node-input-outputtype">
-                        <i class="fa fa-paper-plane-o"></i> Telegram type
-                    </label>
+    <div id="divMain">
+        <div class="form-row" data-help="ui.help_ga">
+            <label for="node-input-topic"><i class="fa fa-sitemap"></i> <span data-i18n="knxUltimate.properties.node-input-topic"></span></label>
+            <select id="node-input-setTopicType">
+                <option value="str" data-i18n="knxUltimate.selectlists.SetTopic_str"></option>
+                <option value="listenAllGA" data-i18n="knxUltimate.selectlists.SetTopic_listenAllGA"></option>
+                <option value="flow" data-i18n="knxUltimate.selectlists.SetTopic_flow"></option>
+                <option value="global" data-i18n="knxUltimate.selectlists.SetTopic_global"></option>
+                <option value="env" data-i18n="knxUltimate.selectlists.SetTopic_env"></option>
+            </select>
+            <input type="text" id="node-input-topic" data-i18n="[placeholder]knxUltimate.placeholder.search">
+            <span id="gaSecureShield" class="knx-shield" title="Data Secure" style="display:none"><i class="fa fa-shield"></i></span>
+        </div>
+        <div class="form-row" id="divDatapointSelection">
+            <label for="node-input-dpt"><i class="fa fa-microchip"></i> <span data-i18n="knxUltimate.properties.node-input-dpt"></span></label>
+            <select id="node-input-dpt"></select>
+            <a href="#" id="toggleDptDetails"><i class="fa fa-info-circle"></i> <span data-i18n="knxUltimate.dptDetails.toggle"></span></a>
+        </div>
+        <div id="dptDetailsContainer" style="display:none">
+            <div class="node-text-editor" id="example-editor"></div>
+        </div>
+        <div class="form-row">
+            <label for="node-input-name"><i class="fa fa-tag"></i> <span data-i18n="knxUltimate.properties.node-input-name"></span></label>
+            <input type="text" id="node-input-name" data-i18n="[placeholder]knxUltimate.properties.node-input-name">
+        </div>
+        <div id="tabs">
+            <ul>
+                <li><a href="#tabs-send"><i class="fa fa-sign-in"></i> <span data-i18n="knxUltimate.ui.tab_send"></span></a></li>
+                <li><a href="#tabs-receive"><i class="fa fa-sign-out"></i> <span data-i18n="knxUltimate.ui.tab_receive"></span></a></li>
+                <li><a href="#tabs-general"><i class="fa fa-sliders"></i> <span data-i18n="knxUltimate.ui.tab_general"></span></a></li>
+                <li><a href="#tabs-function"><i class="fa fa-code"></i> <span data-i18n="knxUltimate.ui.tab_function"></span></a></li>
+            </ul>
+            <div id="tabs-send">
+                <p class="knx-description" data-i18n="knxUltimate.headings.from_input_to_bus"></p>
+                <div class="form-row" data-help="ui.help_outputtype">
+                    <label for="node-input-outputtype"><i class="fa fa-paper-plane-o"></i> <span data-i18n="knxUltimate.properties.node-input-outputtype"></span></label>
                     <select id="node-input-outputtype">
                         <option value="write" data-i18n="knxUltimate.selectlists.Output_write"></option>
                         <option value="response" data-i18n="knxUltimate.selectlists.Output_response"></option>
@@ -1295,141 +1220,89 @@ return msg;`
                     </select>
                 </div>
                 <div class="form-row" id="divOutputRBE">
-                    <label style="width:180px" for="node-input-outputRBE">
-                        <i class="fa fa-filter"></i> <span data-i18n="knxUltimate.properties.rbe_filter"></span>
-                    </label>
+                    <label for="node-input-outputRBE"><i class="fa fa-filter"></i> <span data-i18n="knxUltimate.properties.rbe_filter"></span></label>
                     <select id="node-input-outputRBE">
                         <option value="true" data-i18n="knxUltimate.selectlists.RBE_out_enable"></option>
                         <option value="false" data-i18n="knxUltimate.selectlists.RBE_out_disable"></option>
                     </select>
                 </div>
-                <div class="form-row" id="divPeriodicSend">
-                    <input type="checkbox" id="node-input-periodicSend"
-                        style="display:inline-block; width:auto; vertical-align:top;" />
-                    <label style="width:85%" for="node-input-periodicSend">
-                        <i class="fa fa-repeat"></i> <span data-i18n="knxUltimate.properties.node-input-periodicSend"></span>
-                    </label>
+                <div class="form-row form-row-checkbox" id="divPeriodicSend" data-help="ui.help_periodic">
+                    <input type="checkbox" id="node-input-periodicSend">
+                    <label for="node-input-periodicSend"><span data-i18n="knxUltimate.properties.node-input-periodicSend"></span></label>
                 </div>
                 <div class="form-row" id="divPeriodicSendInterval">
-                    <label style="width:180px" for="node-input-periodicSendInterval">
-                        <i class="fa fa-clock-o"></i> <span data-i18n="knxUltimate.properties.node-input-periodicSendInterval"></span>
-                    </label>
-                    <input type="number" id="node-input-periodicSendInterval" style="width:120px" min="1">
+                    <label for="node-input-periodicSendInterval"><i class="fa fa-clock-o"></i> <span data-i18n="knxUltimate.properties.node-input-periodicSendInterval"></span></label>
+                    <input type="number" id="node-input-periodicSendInterval" class="knx-short" min="1">
                 </div>
-                <hr>
-                <div class="form-row">
-                    <dt>
-                        |<i class="fa fa-arrow-right"></i> <span |
-                            data-i18n="knxUltimate.headings.from_bus_to_output"></span>
-                    </dt>
-                </div>
+            </div>
+            <div id="tabs-receive">
+                <p class="knx-description" data-i18n="knxUltimate.headings.from_bus_to_output"></p>
                 <div class="form-row" id="divNode-input-initialread">
-                    <label style="width:180px" for="node-input-initialread">
-                        <i class="fa fa-question-circle-o"></i> <span
-                            data-i18n="knxUltimate.properties.node-input-initialread"></span>
-                    </label>
+                    <label for="node-input-initialread"><i class="fa fa-question-circle-o"></i> <span data-i18n="knxUltimate.properties.node-input-initialread"></span></label>
                     <select id="node-input-initialread">
-                        <option value=0 data-i18n="knxUltimate.properties.node-input-initialread0"></option>
-                        <option value=1 data-i18n="knxUltimate.properties.node-input-initialread1"></option>
-                        <option value=2 data-i18n="knxUltimate.properties.node-input-initialread2"></option>
-                        <option value=3 data-i18n="knxUltimate.properties.node-input-initialread3"></option>
+                        <option value="0" data-i18n="knxUltimate.properties.node-input-initialread0"></option>
+                        <option value="1" data-i18n="knxUltimate.properties.node-input-initialread1"></option>
+                        <option value="2" data-i18n="knxUltimate.properties.node-input-initialread2"></option>
+                        <option value="3" data-i18n="knxUltimate.properties.node-input-initialread3"></option>
                     </select>
-                    <div class="form-tips" id="knxUltimate-file-cache-tip" style="display:none; margin-top:6px;"></div>
-
+                    <div class="form-tips knx-help-text" id="knxUltimate-file-cache-tip" style="display:none"></div>
                 </div>
                 <div class="form-row" id="divInputRBE">
-                    <label style="width:180px" for="node-input-inputRBE">
-                        <i class="fa fa-filter"></i> <span data-i18n="knxUltimate.properties.rbe_filter"></span>
-                    </label>
+                    <label for="node-input-inputRBE"><i class="fa fa-filter"></i> <span data-i18n="knxUltimate.properties.rbe_filter"></span></label>
                     <select id="node-input-inputRBE">
                         <option value="true" data-i18n="knxUltimate.selectlists.RBE_in_enable"></option>
                         <option value="false" data-i18n="knxUltimate.selectlists.RBE_in_disable"></option>
                     </select>
                 </div>
-                <div class="form-row">
-                    <input type="checkbox" id="node-input-notifywrite"
-                        style="display:inline-block; width:auto; vertical-align:top;" />
-                    <label style="width:85%" for="node-input-notifywrite">
-                        <i class="fa fa-sign-in"></i> <span
-                            data-i18n="knxUltimate.properties.node-input-notifywrite"></span>
-                    </label>
+                <h4><span data-i18n="knxUltimate.ui.section_telegrams"></span></h4>
+                <div class="form-row form-row-checkbox">
+                    <input type="checkbox" id="node-input-notifywrite">
+                    <label for="node-input-notifywrite"><span data-i18n="knxUltimate.properties.node-input-notifywrite"></span></label>
                 </div>
-                <div class="form-row">
-                    <input type="checkbox" id="node-input-notifyresponse"
-                        style="display:inline-block; width:auto; vertical-align:top;" />
-                    <label style="width:85%" for="node-input-notifyresponse">
-                        <i class="fa fa-sign-in"></i> <span
-                            data-i18n="knxUltimate.properties.node-input-notifyresponse"></span>
-                    </label>
+                <div class="form-row form-row-checkbox" data-help="ui.help_response">
+                    <input type="checkbox" id="node-input-notifyresponse">
+                    <label for="node-input-notifyresponse"><span data-i18n="knxUltimate.properties.node-input-notifyresponse"></span></label>
                 </div>
-                <div class="form-row">
-                    <input type="checkbox" id="node-input-notifyreadrequest"
-                        style="display:inline-block; width:auto; vertical-align:top;" />
-                    <label style="width:85%" for="node-input-notifyreadrequest">
-                        <i class="fa fa-sign-in"></i> <span
-                            data-i18n="knxUltimate.properties.node-input-notifyreadrequest"></span>
-                    </label>
+                <div class="form-row form-row-checkbox" data-help="ui.help_read">
+                    <input type="checkbox" id="node-input-notifyreadrequest">
+                    <label for="node-input-notifyreadrequest"><span data-i18n="knxUltimate.properties.node-input-notifyreadrequest"></span></label>
                 </div>
-                <div id="divnotifyreadrequestautoreact">
-                    <dd>
-                        <div class="form-row">
-                            <input type="checkbox" id="node-input-notifyreadrequestalsorespondtobus"
-                                style="display:inline-block; width:auto; vertical-align:top;" />
-                            <label style="width:85%" for="node-input-notifyreadrequestalsorespondtobus">
-                                <span
-                                    data-i18n="knxUltimate.properties.node-input-notifyreadrequestalsorespondtobus"></span>
-                            </label>
-                        </div>
-                        <div class="form-row">
-                            &nbsp;<label style="width:auto">
-                                <span
-                                    data-i18n="knxUltimate.properties.node-input-notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized"></span>
-                            </label>
-                            <input style="width:auto" type="text"
-                                id="node-input-notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized"
-                                data-i18n="[placeholder]knxUltimate.placeholder.notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized" />
-                        </div>
-                    </dd>
+                <div id="divnotifyreadrequestautoreact" class="knx-indent">
+                    <div class="form-row form-row-checkbox">
+                        <input type="checkbox" id="node-input-notifyreadrequestalsorespondtobus">
+                        <label for="node-input-notifyreadrequestalsorespondtobus"><span data-i18n="knxUltimate.properties.node-input-notifyreadrequestalsorespondtobus"></span></label>
+                    </div>
+                    <div class="form-row">
+                        <label for="node-input-notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized"><i class="fa fa-reply"></i> <span data-i18n="knxUltimate.properties.node-input-notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized"></span></label>
+                        <input type="text" id="node-input-notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized" data-i18n="[placeholder]knxUltimate.placeholder.notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized">
+                    </div>
                 </div>
-                <div class="form-row" id="divFormatSectionHeader">
-                    <dt>
-                        <i class="fa fa-sort-numeric-asc"></i> Format numeric values coming from the KNX BUS
-                    </dt>
-                </div>
+                <h4 id="divFormatSectionHeader"><span data-i18n="knxUltimate.ui.section_format"></span></h4>
                 <div class="form-row" id="divFormatMultiply">
-                    <label style="width:180px" for="node-input-formatmultiplyvalue">
-                        <i class="fa fa-calculator"></i>
-                        <span data-i18n="knxUltimate.properties.node-input-formatmultiplyvalue"></span>
-                    </label>
+                    <label for="node-input-formatmultiplyvalue"><i class="fa fa-calculator"></i> <span data-i18n="knxUltimate.properties.node-input-formatmultiplyvalue"></span></label>
                     <select id="node-input-formatmultiplyvalue">
-                        <option value=1 data-i18n="knxUltimate.selectlists.Multiply_leave"></option>
-                        <option value=0.001 data-i18n="knxUltimate.selectlists.Multiply_divide1000"></option>
-                        <option value=0.01 data-i18n="knxUltimate.selectlists.Multiply_divide100"></option>
-                        <option value=0.1 data-i18n="knxUltimate.selectlists.Multiply_divide10"></option>
-                        <option value=10 data-i18n="knxUltimate.selectlists.Multiply_multiply10"></option>
-                        <option value=100 data-i18n="knxUltimate.selectlists.Multiply_multiply100"></option>
-                        <option value=1000 data-i18n="knxUltimate.selectlists.Multiply_multiply1000"></option>
+                        <option value="1" data-i18n="knxUltimate.selectlists.Multiply_leave"></option>
+                        <option value="0.001" data-i18n="knxUltimate.selectlists.Multiply_divide1000"></option>
+                        <option value="0.01" data-i18n="knxUltimate.selectlists.Multiply_divide100"></option>
+                        <option value="0.1" data-i18n="knxUltimate.selectlists.Multiply_divide10"></option>
+                        <option value="10" data-i18n="knxUltimate.selectlists.Multiply_multiply10"></option>
+                        <option value="100" data-i18n="knxUltimate.selectlists.Multiply_multiply100"></option>
+                        <option value="1000" data-i18n="knxUltimate.selectlists.Multiply_multiply1000"></option>
                     </select>
                 </div>
                 <div class="form-row" id="divFormatDecimals">
-                    <label style="width:180px" for="node-input-formatdecimalsvalue">
-                        <i class="fa fa-expand"></i>
-                        <span data-i18n="knxUltimate.properties.node-input-formatdecimalsvalue"></span>
-                    </label>
+                    <label for="node-input-formatdecimalsvalue"><i class="fa fa-expand"></i> <span data-i18n="knxUltimate.properties.node-input-formatdecimalsvalue"></span></label>
                     <select id="node-input-formatdecimalsvalue">
-                        <option value=999 data-i18n="knxUltimate.selectlists.Decimals_leave"></option>
-                        <option value=0 data-i18n="knxUltimate.selectlists.Decimals_roundint"></option>
-                        <option value=1 data-i18n="knxUltimate.selectlists.Decimals_round1"></option>
-                        <option value=2 data-i18n="knxUltimate.selectlists.Decimals_round2"></option>
-                        <option value=3 data-i18n="knxUltimate.selectlists.Decimals_round3"></option>
-                        <option value=4 data-i18n="knxUltimate.selectlists.Decimals_round4"></option>
+                        <option value="999" data-i18n="knxUltimate.selectlists.Decimals_leave"></option>
+                        <option value="0" data-i18n="knxUltimate.selectlists.Decimals_roundint"></option>
+                        <option value="1" data-i18n="knxUltimate.selectlists.Decimals_round1"></option>
+                        <option value="2" data-i18n="knxUltimate.selectlists.Decimals_round2"></option>
+                        <option value="3" data-i18n="knxUltimate.selectlists.Decimals_round3"></option>
+                        <option value="4" data-i18n="knxUltimate.selectlists.Decimals_round4"></option>
                     </select>
                 </div>
                 <div class="form-row" id="divFormatNegative">
-                    <label style="width:180px" for="node-input-formatnegativevalue">
-                        <i class="fa fa-minus-circle"></i>
-                        <span data-i18n="knxUltimate.properties.node-input-formatnegativevalue"></span>
-                    </label>
+                    <label for="node-input-formatnegativevalue"><i class="fa fa-minus-circle"></i> <span data-i18n="knxUltimate.properties.node-input-formatnegativevalue"></span></label>
                     <select id="node-input-formatnegativevalue">
                         <option value="leave" data-i18n="knxUltimate.selectlists.Negatives_leave"></option>
                         <option value="zero" data-i18n="knxUltimate.selectlists.Negatives_zero"></option>
@@ -1437,70 +1310,71 @@ return msg;`
                     </select>
                 </div>
             </div>
-        </div>
-
-        <div id="tabs-2">
-            <div class="form-row" style="padding:10px">
-
-                <div class="form-row" id="divknxFunctionHelperGAList">
-                    <label for="node-input-knxFunctionHelperGAList">
-                        <i class="fa fa-search"></i> <span data-i18n="knxUltimate.snippets.searchGA"></span>
-                    </label>
-                    <input type="text" id="node-input-knxFunctionHelperGAList"
-                        data-i18n="[placeholder]knxUltimate.placeholder.search" style="max-width:260px;" />
-                    <button type="button" class="red-ui-button" id="btn-insert-knxFunctionGA" title="Insert"
-                        style="margin-left:4px;">
-                        <i class="fa fa-level-down"></i>
-                    </button>
+            <div id="tabs-general">
+                <h4><span data-i18n="knxUltimate.ui.section_message"></span></h4>
+                <div class="form-row" id="divTopic">
+                    <label for="node-input-outputtopic"><i class="fa fa-tasks"></i> <span data-i18n="knxUltimate.properties.node-input-outputtopic"></span></label>
+                    <input type="text" id="node-input-outputtopic" data-i18n="[placeholder]knxUltimate.placeholder.leaveempty">
                 </div>
-
-
                 <div class="form-row">
-                    <dt>
-                        <i class="fa fa-arrow-right"></i>&nbsp;<span
-                            data-i18n="knxUltimate.headings.from_input_to_bus"></span>
-                    </dt>
+                    <label for="node-input-passthrough"><i class="fa fa-long-arrow-right"></i> <span data-i18n="knxUltimate.properties.node-input-passthrough"></span></label>
+                    <select id="node-input-passthrough">
+                        <option value="no" data-i18n="knxUltimate.selectlists.passthrough_No"></option>
+                        <option value="yes" data-i18n="knxUltimate.selectlists.passthrough_Leave"></option>
+                        <option value="yesownprop" data-i18n="knxUltimate.selectlists.passthrough_OwnProp"></option>
+                    </select>
                 </div>
-                <div style="height:200px;min-height:150px;padding:0px;">
-                    <div style="height:100%;width:100%;padding:0px;" class="node-text-editor"
-                        id="sendMsgToKNXCode-editor"></div>
+                <h4><span data-i18n="knxUltimate.ui.section_button"></span></h4>
+                <div class="form-row form-row-checkbox" data-help="ui.help_button">
+                    <input type="checkbox" id="node-input-buttonEnabled">
+                    <label for="node-input-buttonEnabled"><span data-i18n="knxUltimate.button.enable"></span></label>
                 </div>
-                <div class="snippet-picker">
-                    <i class="fa fa-code"></i> <span data-i18n="knxUltimate.snippets.select"></span><br />
-                    <input type="text" id="sendSnippetPicker" class="snippet-picker-input" list="sendSnippetOptions"
-                        style="width:100%;max-width:420px;margin-top:4px;"
-                        data-i18n="[placeholder]knxUltimate.snippets.searchPlaceholder;[data-placeholder]knxUltimate.snippets.searchPlaceholder;[data-empty]knxUltimate.snippets.emptyPlaceholder" />
+                <div id="knx-button-options" style="display:none">
+                    <div class="form-row">
+                        <label for="node-input-buttonMode"><i class="fa fa-bolt"></i> <span data-i18n="knxUltimate.button.mode"></span></label>
+                        <select id="node-input-buttonMode">
+                            <option value="toggle" data-i18n="knxUltimate.button.mode_toggle"></option>
+                            <option value="read" data-i18n="knxUltimate.button.mode_read"></option>
+                            <option value="value" data-i18n="knxUltimate.button.mode_value"></option>
+                        </select>
+                    </div>
+                    <div class="form-row knx-button-toggle-row">
+                        <label for="node-input-buttonToggleInitial"><i class="fa fa-refresh"></i> <span data-i18n="knxUltimate.button.toggleInitial"></span></label>
+                        <select id="node-input-buttonToggleInitial">
+                            <option value="true" data-i18n="knxUltimate.button.toggleInitial_true"></option>
+                            <option value="false" data-i18n="knxUltimate.button.toggleInitial_false"></option>
+                        </select>
+                    </div>
+                    <div class="form-row knx-button-value-row">
+                        <label for="node-input-buttonStaticValue"><i class="fa fa-pencil"></i> <span data-i18n="knxUltimate.button.value"></span></label>
+                        <input type="text" id="node-input-buttonStaticValue" placeholder='42, true, {"red":255}'>
+                    </div>
+                </div>
+            </div>
+            <div id="tabs-function">
+                <p class="knx-description" data-i18n="knxUltimate.ui.function_description"></p>
+                <div class="form-row" id="divknxFunctionHelperGAList">
+                    <label for="node-input-knxFunctionHelperGAList"><i class="fa fa-search"></i> <span data-i18n="knxUltimate.snippets.searchGA"></span></label>
+                    <input type="text" id="node-input-knxFunctionHelperGAList" data-i18n="[placeholder]knxUltimate.placeholder.search">
+                    <button type="button" class="red-ui-button" id="btn-insert-knxFunctionGA" data-i18n="[title]knxUltimate.ui.insert"><i class="fa fa-level-down"></i></button>
+                </div>
+                <h4><span data-i18n="knxUltimate.headings.from_input_to_bus"></span></h4>
+                <div class="node-text-editor knx-code" id="sendMsgToKNXCode-editor"></div>
+                <div class="form-row">
+                    <label for="sendSnippetPicker"><i class="fa fa-code"></i> <span data-i18n="knxUltimate.snippets.select"></span></label>
+                    <input type="text" id="sendSnippetPicker" class="snippet-picker-input" list="sendSnippetOptions" data-i18n="[placeholder]knxUltimate.snippets.searchPlaceholder;[data-placeholder]knxUltimate.snippets.searchPlaceholder;[data-empty]knxUltimate.snippets.emptyPlaceholder">
                     <datalist id="sendSnippetOptions"></datalist>
                 </div>
-                <hr>
+                <h4><span data-i18n="knxUltimate.headings.from_bus_to_output"></span></h4>
+                <div class="node-text-editor knx-code" id="receiveMsgFromKNXCode-editor"></div>
                 <div class="form-row">
-                    <dt>
-                        <i class="fa fa-arrow-right"></i>&nbsp;<span
-                            data-i18n="knxUltimate.headings.from_bus_to_output"></span>
-                    </dt>
-                </div>
-                <div style="height:200px;min-height:150px;padding:0px;">
-                    <div style="height:100%;width:100%;padding:0px;" class="node-text-editor"
-                        id="receiveMsgFromKNXCode-editor"></div>
-                </div>
-                <div class="snippet-picker">
-                    <i class="fa fa-code"></i> <span data-i18n="knxUltimate.snippets.select"></span><br />
-                    <input type="text" id="receiveSnippetPicker" class="snippet-picker-input"
-                        list="receiveSnippetOptions" style="width:100%;max-width:420px;margin-top:4px;"
-                        data-i18n="[placeholder]knxUltimate.snippets.searchPlaceholder;[data-placeholder]knxUltimate.snippets.searchPlaceholder;[data-empty]knxUltimate.snippets.emptyPlaceholder" />
+                    <label for="receiveSnippetPicker"><i class="fa fa-code"></i> <span data-i18n="knxUltimate.snippets.select"></span></label>
+                    <input type="text" id="receiveSnippetPicker" class="snippet-picker-input" list="receiveSnippetOptions" data-i18n="[placeholder]knxUltimate.snippets.searchPlaceholder;[data-placeholder]knxUltimate.snippets.searchPlaceholder;[data-empty]knxUltimate.snippets.emptyPlaceholder">
                     <datalist id="receiveSnippetOptions"></datalist>
                 </div>
-
             </div>
         </div>
-
     </div>
+    <div id="divDeployFirst" class="form-tips" data-i18n="knxUltimate.deployfirst"></div>
 </div>
-
-<div id="divDeployFirst">
-    <div class="form-tips" style="margin-top:11px">
-        <span data-i18n="knxUltimate.deployfirst"></span>
-    </div>
-</div>
-<br /><br />
 </script>

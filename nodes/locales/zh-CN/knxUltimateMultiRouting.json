@@ -1,25 +1,33 @@
 {
   "knxUltimateMultiRouting": {
+    "ui": {
+      "section_loops": "路由选项",
+      "help_mode": "<b>网关</b>：节点接收并发送某个 KNX 网关的报文。<b>服务器</b>：节点本身就是一个 KNX/IP 接口，供其他程序连接。",
+      "help_drop": "将多个网关相互连接时，防止报文循环转发。",
+      "help_respect": "每条 KNX 报文都带有剩余可经过路由器数的计数器。为 0 时不再转发。",
+      "help_decrement": "节点像 KNX 路由器一样将计数器减一。到 0 时丢弃报文。",
+      "help_advertise": "客户端向此服务器发送数据时应使用的 IP 地址。如果客户端已连接但收不到报文（例如使用 Docker、虚拟机或多块网卡），请填写。"
+    },
     "title": "KNX Multi Routing",
     "properties": {
-      "mode": "Mode",
-      "modeGateway": "Gateway / Routing",
-      "modeServer": "Server KNX/IP",
+      "mode": "模式",
+      "modeGateway": "网关 / 路由",
+      "modeServer": "KNX/IP 服务器",
       "server": "Gateway",
       "name": "Name",
-      "outputtopic": "Output topic",
-      "dropIfSameGateway": "Drop messages already tagged for this gateway",
-      "respectRoutingCounter": "Respect routing counter (drop if 0)",
-      "decrementRoutingCounter": "Decrement routing counter when routing",
-      "tunnelTitle": "KNX/IP Server",
-      "tunnelListenHost": "Listen host",
-      "tunnelListenPort": "Listen port",
-      "tunnelAdvertiseHost": "Advertise host",
-      "tunnelAdvertiseHostPlaceholder": "(optional) Host/IP to advertise to clients",
-      "tunnelAssignedIndividualAddress": "Assigned individual address",
-      "tunnelGatewayId": "Gateway id (tag)",
-      "tunnelGatewayIdPlaceholder": "(auto) Used as knxMultiRouting.gateway.id",
-      "tunnelMaxSessions": "Max sessions"
+      "outputtopic": "输出主题",
+      "dropIfSameGateway": "丢弃已标记为此网关的消息",
+      "respectRoutingCounter": "遵守路由计数器（为 0 时丢弃）",
+      "decrementRoutingCounter": "转发时递减路由计数器",
+      "tunnelTitle": "KNX/IP 服务器",
+      "tunnelListenHost": "监听地址",
+      "tunnelListenPort": "监听端口",
+      "tunnelAdvertiseHost": "公布地址",
+      "tunnelAdvertiseHostPlaceholder": "（可选）向客户端公布的主机/IP",
+      "tunnelAssignedIndividualAddress": "分配的个人地址",
+      "tunnelGatewayId": "网关 ID（标签）",
+      "tunnelGatewayIdPlaceholder": "（自动）用作 knxMultiRouting.gateway.id",
+      "tunnelMaxSessions": "最大会话数"
     },
     "outputs": {
       "raw": "RAW telegrams"

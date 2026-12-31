@@ -37,6 +37,8 @@ Home Assistant Translator tiene una entrada y una salida y no necesita una pasar
 
 Cambiar la función en el editor muestra una vista previa de sus ajustes. **Cancelar** conserva la configuración guardada. Los enlaces de la tabla abren los ajustes y ejemplos de cada función; las páginas anteriores siguen disponibles como referencia de los nodos dedicados.
 
+Los ajustes de cada función están agrupados en secciones con título, siempre visibles. El botón **?** junto a una opción abre su explicación; en el control de cargas, cada carga tiene su propio recuadro.
+
 ## Actualizar a la versión 8
 
 La migración guiada convierte los antiguos nodos separados al actualizar a la versión 8. La conversión conserva ID, ajustes y conexiones y descarga una copia de los flujos antes de cambiar nada.

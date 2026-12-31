@@ -1,5 +1,8 @@
 {
   "knxUltimateAutoResponder": {
+    "ui": {
+      "help_respond": "此节点负责应答的地址，使用 JSON 格式。示例：<code>[{\"ga\":\"3/1/1..22\",\"dpt\":\"1.001\",\"default\":false}]</code>。如果网关中已有 ETS 地址，dpt 可省略；default 是在获得真实值之前发送的值。"
+    },
     "paletteLabel": "KNX 自动应答",
     "respondTo": "响应地址"
   }

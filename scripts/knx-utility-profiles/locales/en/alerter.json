@@ -1,5 +1,12 @@
 {
     "knxUltimateAlerter": {
+        "ui": {
+            "section_cycle": "Alert cycle",
+            "list_description": "Each row is a device: group address (or a name, to use it with input messages), short name and long name.",
+            "ph_ga": "1/1/1 or name",
+            "ph_name": "Name (max 14 characters)",
+            "ph_long": "Long name"
+        },
         "paletteLabel": "KNX Alerter",
         "title": "Alerter node",
       

@@ -1,5 +1,8 @@
 {
   "knxUltimateStaircase": {
+    "ui": {
+      "section_timer": "Temporizador"
+    },
     "title": "Escalera temporizada",
     "paletteLabel": "Escalera",
     "node-input-server": "Gateway KNX",

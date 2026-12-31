@@ -1,5 +1,12 @@
 {
     "knxUltimateAlerter": {
+        "ui": {
+            "section_cycle": "Meldezyklus",
+            "list_description": "Jede Zeile ist ein Gerät: Gruppenadresse (oder ein Name, für Eingangsnachrichten), kurzer Name und langer Name.",
+            "ph_ga": "1/1/1 oder Name",
+            "ph_name": "Name (max. 14 Zeichen)",
+            "ph_long": "Langer Name"
+        },
         "paletteLabel": "KNX Alarmierer",
         "title": "Alerter Knot",
       

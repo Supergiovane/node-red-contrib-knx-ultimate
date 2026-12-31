@@ -1,186 +1,125 @@
-<div class="form-row">
-    <i class="fa fa-sliders"></i>
-    <label style="width:100px" for="node-input-controlMode">
-            <span data-i18n="knxUltimateLoadControl.properties.node-input-controlMode"></span>
-    </label>
-    <select style="width:40%" id="node-input-controlMode">
+<div class="form-row" data-help="knxUltimateLoadControl.ui.help_mode">
+    <label><i class="fa fa-sliders"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-controlMode"></span></label>
+    <span class="knx-yes-no knx-choice" id="knx-lc-mode-buttons" role="group"><button type="button" value="auto"><span data-i18n="knxUltimateLoadControl.selectlists.controlModeAuto"></span></button><button type="button" value="msg"><span data-i18n="knxUltimateLoadControl.selectlists.controlModeMsg"></span></button></span>
+    <select id="node-input-controlMode" style="display:none">
         <option value="auto" data-i18n="knxUltimateLoadControl.selectlists.controlModeAuto"></option>
         <option value="msg" data-i18n="knxUltimateLoadControl.selectlists.controlModeMsg"></option>
     </select>
 </div>
-
-<div class="form-row knx-lc-auto-only">
-    <i class="fa fa-battery-full"></i>
-    <label style="width:100px" for="node-input-topic">
-            <span data-i18n="knxUltimateLoadControl.properties.node-input-topic"></span>
-    </label>
-    <input style="width:15%" type="text" id="node-input-topic" placeholder="Ex: 1/1/1" />
-    <select style="width:15%" id="node-input-dpt"></select>
+<div class="knx-lc-auto-only">
+    <h4><span data-i18n="knxUltimateLoadControl.ui.section_consumption"></span></h4>
+    <div class="form-row" data-help="knxUltimateLoadControl.ui.help_monitor">
+        <label for="node-input-topic"><i class="fa fa-bolt"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-topic"></span></label>
+        <input type="text" id="node-input-topic" placeholder="1/1/1">
+        <select id="node-input-dpt" class="knx-medium"></select>
+    </div>
+    <div class="form-row" data-help="knxUltimateLoadControl.ui.help_limit">
+        <label for="node-input-wattLimit"><i class="fa fa-exclamation"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-wattLimit"></span></label>
+        <input type="text" id="node-input-wattLimit" class="knx-short" placeholder="3000">
+    </div>
+    <div class="form-row">
+        <label for="node-input-sheddingCheckInterval"><i class="fa fa-toggle-off"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-sheddingCheckInterval"></span></label>
+        <input type="text" id="node-input-sheddingCheckInterval" class="knx-short">
+    </div>
+    <div class="form-row">
+        <label for="node-input-sheddingRestoreDelay"><i class="fa fa-toggle-on"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-sheddingRestoreDelay"></span></label>
+        <input type="text" id="node-input-sheddingRestoreDelay" class="knx-short">
+    </div>
 </div>
-
-<div class="form-row knx-lc-auto-only">
-    <i class="fa fa-exclamation"></i>
-    <label style="width:125px" for="node-input-wattLimit">
-            <span data-i18n="knxUltimateLoadControl.properties.node-input-wattLimit"></span>
-    </label>
-    <input style="width:40%" type="text" id="node-input-wattLimit" placeholder="Ex. 3000">      
+<h4><span data-i18n="knxUltimateLoadControl.ui.section_loads"></span></h4>
+<p class="knx-description" data-i18n="knxUltimateLoadControl.ui.loads_description"></p>
+<div class="knx-card">
+    <p class="knx-card-title"><span data-i18n="knxUltimateLoadControl.properties.node-input-controlGA"></span> 1 <span class="knx-unit" data-i18n="knxUltimateLoadControl.primoaldistacco"></span></p>
+    <div class="form-row">
+        <label for="node-input-GA1"><i class="fa fa-power-off"></i> <span data-i18n="knxUltimateLoadControl.ui.command"></span></label>
+        <input type="text" id="node-input-GA1" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-DPT1" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-Name1" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row" data-help="knxUltimateLoadControl.ui.help_inuse">
+        <label for="node-input-MonitorGA1"><i class="fa fa-battery-half"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-monitorGA"></span></label>
+        <input type="text" id="node-input-MonitorGA1" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-MonitorDPT1" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-MonitorName1" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-autoRestore1">
+        <label for="node-input-autoRestore1"><span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span></label>
+    </div>
 </div>
-
-<div class="form-row knx-lc-auto-only">
-    <i class="fa fa-toggle-off"></i>
-    <label style="width:125px" for="node-input-sheddingCheckInterval">
-            <span data-i18n="knxUltimateLoadControl.properties.node-input-sheddingCheckInterval"></span>
-    </label>
-    <input style="width:40%" type="text" id="node-input-sheddingCheckInterval" placeholder="">      
+<div class="knx-card">
+    <p class="knx-card-title"><span data-i18n="knxUltimateLoadControl.properties.node-input-controlGA"></span> 2</p>
+    <div class="form-row">
+        <label for="node-input-GA2"><i class="fa fa-power-off"></i> <span data-i18n="knxUltimateLoadControl.ui.command"></span></label>
+        <input type="text" id="node-input-GA2" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-DPT2" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-Name2" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-MonitorGA2"><i class="fa fa-battery-half"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-monitorGA"></span></label>
+        <input type="text" id="node-input-MonitorGA2" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-MonitorDPT2" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-MonitorName2" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-autoRestore2">
+        <label for="node-input-autoRestore2"><span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span></label>
+    </div>
 </div>
-
-<div class="form-row knx-lc-auto-only">
-    <i class="fa fa-toggle-on"></i>
-    <label style="width:125px" for="node-input-sheddingRestoreDelay">
-            <span data-i18n="knxUltimateLoadControl.properties.node-input-sheddingRestoreDelay"></span>
-    </label>
-    <input style="width:40%" type="text" id="node-input-sheddingRestoreDelay" placeholder="">      
+<div class="knx-card">
+    <p class="knx-card-title"><span data-i18n="knxUltimateLoadControl.properties.node-input-controlGA"></span> 3</p>
+    <div class="form-row">
+        <label for="node-input-GA3"><i class="fa fa-power-off"></i> <span data-i18n="knxUltimateLoadControl.ui.command"></span></label>
+        <input type="text" id="node-input-GA3" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-DPT3" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-Name3" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-MonitorGA3"><i class="fa fa-battery-half"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-monitorGA"></span></label>
+        <input type="text" id="node-input-MonitorGA3" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-MonitorDPT3" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-MonitorName3" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-autoRestore3">
+        <label for="node-input-autoRestore3"><span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span></label>
+    </div>
 </div>
-
-
-
-<!-- LOAD CONTROL -->
-<hr>
-<b><span data-i18n="knxUltimateLoadControl.title"></span> 1</b>&nbsp;<span data-i18n="knxUltimateLoadControl.primoaldistacco"></span> <br/><br/>
-
-
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-power-off"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-GA1" placeholder="Ex: 1/1/1" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-DPT1"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-Name1" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
+<div class="knx-card">
+    <p class="knx-card-title"><span data-i18n="knxUltimateLoadControl.properties.node-input-controlGA"></span> 4</p>
+    <div class="form-row">
+        <label for="node-input-GA4"><i class="fa fa-power-off"></i> <span data-i18n="knxUltimateLoadControl.ui.command"></span></label>
+        <input type="text" id="node-input-GA4" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-DPT4" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-Name4" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-MonitorGA4"><i class="fa fa-battery-half"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-monitorGA"></span></label>
+        <input type="text" id="node-input-MonitorGA4" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-MonitorDPT4" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-MonitorName4" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-autoRestore4">
+        <label for="node-input-autoRestore4"><span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span></label>
+    </div>
 </div>
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-battery-half"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-MonitorGA1" placeholder="Optional" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-MonitorDPT1"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-MonitorName1" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
+<div class="knx-card">
+    <p class="knx-card-title"><span data-i18n="knxUltimateLoadControl.properties.node-input-controlGA"></span> 5</p>
+    <div class="form-row">
+        <label for="node-input-GA5"><i class="fa fa-power-off"></i> <span data-i18n="knxUltimateLoadControl.ui.command"></span></label>
+        <input type="text" id="node-input-GA5" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-DPT5" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-Name5" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-MonitorGA5"><i class="fa fa-battery-half"></i> <span data-i18n="knxUltimateLoadControl.properties.node-input-monitorGA"></span></label>
+        <input type="text" id="node-input-MonitorGA5" class="knx-ga" placeholder="1/1/1">
+        <select id="node-input-MonitorDPT5" class="knx-dpt-select"></select>
+        <input type="text" id="node-input-MonitorName5" data-i18n="[placeholder]knxUltimateLoadControl.ui.ph_name">
+    </div>
+    <div class="form-row form-row-checkbox">
+        <input type="checkbox" id="node-input-autoRestore5">
+        <label for="node-input-autoRestore5"><span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span></label>
+    </div>
 </div>
-<div class="form-row">
-    <input type="checkbox" id="node-input-autoRestore1" style="display:inline-block; width:auto; vertical-align:top;">
-    &nbsp;
-    <label style="width:85%" for="node-input-autoRestore1">
-        <i class="fa fa-toggle-on"></i>
-        <span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span>
-    </label>
-</div>
-
-<hr>
-<b><span data-i18n="knxUltimateLoadControl.title"></span> 2</b><br/><br/>
-
-
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-power-off"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-GA2" placeholder="Control GA" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-DPT2"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-Name2" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
-</div>
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-battery-half"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-MonitorGA2" placeholder="Optional" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-MonitorDPT2"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-MonitorName2" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
-</div>
-<div class="form-row">
-    <input type="checkbox" id="node-input-autoRestore2" style="display:inline-block; width:auto; vertical-align:top;">
-    &nbsp;
-    <label style="width:85%" for="node-input-autoRestore2">
-        <i class="fa fa-toggle-on"></i>
-        <span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span>
-    </label>
-</div>
-
-<hr>
-<b><span data-i18n="knxUltimateLoadControl.title"></span> 3</b><br/><br/>
-
-
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-power-off"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-GA3" placeholder="Control GA" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-DPT3"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-Name3" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
-</div>
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-battery-half"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-MonitorGA3" placeholder="Optional" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-MonitorDPT3"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-MonitorName3" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
-</div>
-<div class="form-row">
-    <input type="checkbox" id="node-input-autoRestore3" style="display:inline-block; width:auto; vertical-align:top;">
-    &nbsp;
-    <label style="width:85%" for="node-input-autoRestore3">
-        <i class="fa fa-toggle-on"></i>
-        <span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span>
-    </label>
-</div>
-
-<hr>
-<b><span data-i18n="knxUltimateLoadControl.title"></span> 4</b><br/><br/>
-
-
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-power-off"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-GA4" placeholder="Control GA" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-DPT4"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-Name4" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
-</div>
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-battery-half"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-MonitorGA4" placeholder="Optional" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-MonitorDPT4"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-MonitorName4" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
-</div>
-<div class="form-row">
-    <input type="checkbox" id="node-input-autoRestore4" style="display:inline-block; width:auto; vertical-align:top;">
-    &nbsp;
-    <label style="width:85%" for="node-input-autoRestore4">
-        <i class="fa fa-toggle-on"></i>
-        <span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span>
-    </label>
-</div>
-
-<hr>
-<b><span data-i18n="knxUltimateLoadControl.title"></span> 5</b><br/><br/>
-
-
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-power-off"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-GA5" placeholder="Control GA" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-DPT5"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-Name5" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
-</div>
-<div class="form-row" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-    <i class="fa fa-battery-half"></i>
-    
-    <input style="width:95px; flex:0 0 95px; min-width:0" type="text" id="node-input-MonitorGA5" placeholder="Optional" />
-    <select style="width:105px; flex:0 0 105px; min-width:0" id="node-input-MonitorDPT5"></select>
-    <input style="flex:1 1 120px; min-width:90px" type="text" id="node-input-MonitorName5" data-i18n="[placeholder]knxUltimateLoadControl.properties.node-input-name">
-</div>
-<div class="form-row">
-    <input type="checkbox" id="node-input-autoRestore5" style="display:inline-block; width:auto; vertical-align:top;">
-    &nbsp;
-    <label style="width:85%" for="node-input-autoRestore5">
-        <i class="fa fa-toggle-on"></i>
-        <span data-i18n="knxUltimateLoadControl.properties.node-input-autoRestore"></span>
-    </label>
-</div>
-
-</br>
-</br>
-</br>
-</br>

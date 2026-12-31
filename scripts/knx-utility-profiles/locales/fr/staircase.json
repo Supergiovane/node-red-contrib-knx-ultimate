@@ -1,5 +1,8 @@
 {
   "knxUltimateStaircase": {
+    "ui": {
+      "section_timer": "Minuterie"
+    },
     "title": "Minuterie d'escalier",
     "paletteLabel": "Escalier",
     "node-input-server": "Passerelle KNX",

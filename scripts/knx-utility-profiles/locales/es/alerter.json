@@ -1,5 +1,12 @@
 {
   "knxUltimateAlerter": {
+    "ui": {
+      "section_cycle": "Ciclo de avisos",
+      "list_description": "Cada fila es un dispositivo: dirección de grupo (o un nombre, para usarlo con los mensajes de entrada), nombre corto y nombre largo.",
+      "ph_ga": "1/1/1 o nombre",
+      "ph_name": "Nombre (máx. 14 caracteres)",
+      "ph_long": "Nombre largo"
+    },
     "paletteLabel": "Knx alerter",
     "title": "Nodo de alerter",
     "properties": {

@@ -292,7 +292,7 @@ RED.nodes.registerType('knxUltimateSceneController', {
 
     // Scene configuration
     function resizeRule (rule) { }
-    $('#node-input-rule-container').css('min-height', '150px').css('min-width', '450px').editableList({
+    $('#node-input-rule-container').css('min-height', '180px').editableList({
       addItem: function (container, i, opt) { // row, index, data
         // opt.r is: { topic: rowRuleTopic, devicename: rowRuleDeviceName, dpt:rowRuleDPT, send: rowRuleSend}
 
@@ -309,14 +309,13 @@ RED.nodes.registerType('knxUltimateSceneController', {
         })
 
         const row = $('<div class="form-row"/>').appendTo(container)
-        const row2 = $('<div class="form-row"/>', { style: 'padding-top: 5px; padding-left: 5px;' }).appendTo(container)
+        const row2 = $('<div class="form-row"/>').appendTo(container)
 
-        const oTopicField = $('<input/>', { class: 'rowRuleTopic', type: 'text', placeholder: '1/1/1, 1/4/1 (status) or wait', style: 'width:170px; margin-left: 5px; text-align: left;' }).appendTo(row)
-        const oDPTField = $('<select/>', { class: 'rowRuleDPT', type: 'text', style: 'width:160px; margin-left: 5px; text-align: left;' }).appendTo(row)
-        const finalspan = $('<span/>', { style: '' }).appendTo(row)
-        finalspan.append(' &#8594; <span class="node-input-rule-index"></span> ')
-        const oSendField = $('<input/>', { class: 'rowRuleSend', type: 'text', placeholder: 'Value', style: 'width:150px; margin-left: 5px; text-align: left;' }).appendTo(row)
-        const orowRuleDeviceName = $('<input/>', { class: 'rowRuleDeviceName', type: 'text', style: 'width:95%; margin-left: 0px; text-align: left;font-style: italic;', placeholder: 'Device Name' }).appendTo(row2)
+        const oTopicField = $('<input/>', { class: 'rowRuleTopic', type: 'text', placeholder: node._('knxUltimateSceneController.ui.ph_ga') }).appendTo(row)
+        const oDPTField = $('<select/>', { class: 'rowRuleDPT' }).appendTo(row)
+        $('<span class="knx-unit">&#8594;</span>').appendTo(row)
+        const oSendField = $('<input/>', { class: 'rowRuleSend knx-short', type: 'text', placeholder: node._('knxUltimateSceneController.ui.ph_value') }).appendTo(row)
+        const orowRuleDeviceName = $('<input/>', { class: 'rowRuleDeviceName', type: 'text', placeholder: node._('knxUltimateSceneController.ui.ph_name') }).appendTo(row2)
 
         oTopicField.on('change.knxUtilityProfile', function () {
           resizeRule(container)

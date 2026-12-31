@@ -51,7 +51,7 @@ Ideal zum Signalisieren von Fehlern/Verbindungsproblemen (E-Mail, automatisches 
 
 <img src="https://raw.githubusercontent.com/Supergiovane/node-red-contrib-knx-ultimate/master/img/wiki/WatchDogEthernetKNXTPLevel.png" width="90%">
 
-## Erweiterte Optionen
+## Verbindungsprüfung
 
 | Property | Beschreibung |
 |--|--|

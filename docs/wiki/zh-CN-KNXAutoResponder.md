@@ -10,7 +10,7 @@ translation_key: "KNXAutoResponder"
 >
 > [KNX Utility]({{ '/wiki/zh-CN-KNX-Utility' | relative_url }}) · [升级到第 8 版]({{ '/wiki/zh-CN-Migration-8' | relative_url }})
 
-> 💾 已存储的值何时写入磁盘由 KNX 网关的**文件缓存控制**决定。选择**禁用写入**时，这些数据仅保存在内存中，每次重启 Node-RED 都会丢失。 参见 [网关配置]({{ '/wiki/zh-CN-Gateway-configuration' | relative_url }})。
+> 💾 已存储的值何时写入磁盘由 KNX 网关决定（“高级”选项卡，**磁盘写入**）。选择**禁用写入**时，这些数据仅保存在内存中，每次重启 Node-RED 都会丢失。 参见 [网关配置]({{ '/wiki/zh-CN-Gateway-configuration' | relative_url }})。
 
 
 此节点将响应KNX总线的读取请求。

@@ -7,6 +7,8 @@ Le bouton de conversion transforme les onze types de nœuds anciens compatibles 
 
 Après confirmation et avant toute modification des nœuds, le navigateur démarre automatiquement le téléchargement d’une sauvegarde JSON datée de tous les flux actuellement dans l’éditeur, y compris les onglets, sous-flux, nœuds de configuration, groupes et connexions. Le fichier utilise le format d’export standard de Node-RED et peut être réimporté. Les identifiants déclarés par les nœuds sont exclus, comme dans l’export standard. Le navigateur peut demander où enregistrer le fichier. Si la sauvegarde ne peut pas être préparée ou son téléchargement ne peut pas démarrer, aucun nœud n’est converti.
 
+Les réglages de chaque fonction sont regroupés en sections avec un titre, toujours visibles. Le bouton **?** à côté d'une option ouvre son explication ; dans le contrôle des charges, chaque charge a son propre cadre.
+
 <a id="knx-utility-help-alerter"></a>
 
 ## Alerter
@@ -158,7 +160,7 @@ msg = {
 
 ## ÉCHANTILLON
 
-<a href = "https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleAlerter"> Cliquez ici pour l'exemple </a>
+<a href = "https://www.maxsupervibe.com/docs/knx-ultimate/samplealerter/"> Cliquez ici pour l'exemple </a>
 
 <br/>
 <br/>
@@ -168,7 +170,7 @@ msg = {
 
 ## AutoResponder
 
-> 💾 Le moment où les valeurs mémorisées sont écrits sur le disque dépend du **contrôle du cache fichiers** de la passerelle KNX. Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED. Voir l'onglet **Contrôle du cache fichiers** de la passerelle KNX.
+> 💾 Le moment où les valeurs mémorisées sont écrits sur le disque dépend de la passerelle KNX (onglet Avancé, **Écriture sur disque**). Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED.
 
  Ce nœud répondra aux demandes de lecture du bus KNX.
 
@@ -314,7 +316,7 @@ La connexion de la paire tordue est opérationnelle.
 
 width = "90%"> <br />
 
-#### Options avancées
+#### Contrôle de la connexion
 
 |Propriété |Description |
 |-------- |----------- |
@@ -323,7 +325,7 @@ width = "90%"> <br />
 
 ### Sortie du message du chien de garde
 
-Le WatchDog émet toujours ses propres messages de contrôle du bus et de commande. Lorsque **Écouter les erreurs des nœuds KNX-Ultimate** est activé, il émet aussi les erreurs signalées par les nœuds KNX-Ultimate, y compris KNX Device, associés à la passerelle sélectionnée. <Br /> ** En cas de problème de connexion auto à surveillance** <a href = "https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/WatchDog-Configuration"
+Le WatchDog émet toujours ses propres messages de contrôle du bus et de commande. Lorsque **Écouter les erreurs des nœuds KNX-Ultimate** est activé, il émet aussi les erreurs signalées par les nœuds KNX-Ultimate, y compris KNX Device, associés à la passerelle sélectionnée. <Br /> ** En cas de problème de connexion auto à surveillance** <a href = "https://www.maxsupervibe.com/fr/docs/knx-ultimate/watchdog-configuration/"
 Target = "_ Blank"> Veuillez voir ici. </a>
 
 ```javascript
@@ -482,7 +484,7 @@ return msg;
 
 #### Voir aussi
 
-[Exemple de chien de garde](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---WatchDog)
+[Exemple de chien de garde](https://www.maxsupervibe.com/docs/knx-ultimate/sample-watchdog/)
 
 <a id="knx-utility-help-globalcontext"></a>
 
@@ -597,13 +599,13 @@ global.set("KNXContextBanana_WRITE",GroupAddressesSend);
 
 ### ÉCHANTILLON
 
-<a href = "https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleGlobalContextNode" Target = "_ Blank"> <i class="fa fa-info-circle"> </i> Voir cet échantillon </a>
+<a href = "https://www.maxsupervibe.com/docs/knx-ultimate/sampleglobalcontextnode/" Target = "_ Blank"> <i class="fa fa-info-circle"> </i> Voir cet échantillon </a>
 
 <a id="knx-utility-help-logger"></a>
 
 ## Logger
 
-> 💾 Le moment où les données du fichier XML de **Envoyer le payload et enregistrer dans un fichier** sont écrits sur le disque dépend du **contrôle du cache fichiers** de la passerelle KNX. Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED. Voir l'onglet **Contrôle du cache fichiers** de la passerelle KNX.
+> 💾 Le moment où les données du fichier XML de **Envoyer le payload et enregistrer dans un fichier** sont écrits sur le disque dépend de la passerelle KNX (onglet Avancé, **Écriture sur disque**). Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED.
 
 ### Enregistreur
 
@@ -612,7 +614,7 @@ global.set("KNXContextBanana_WRITE",GroupAddressesSend);
 Vous pouvez enregistrer le fichier sur le disque ou l'envoyer à un serveur FTP, par exemple.Le fichier peut ensuite être lu par votre ETS, par exemple pour le diagnostic ou pour une rediffusion des télégrammes.
 <br/>
 Le nœud peut également compter les télégrammes par seconde (ou tout intervalle que vous souhaitez).
-<br/> <a href = "https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample" Target = "_ Blank"> Les exemples sont ici. </a>
+<br/> <a href = "https://www.maxsupervibe.com/fr/docs/knx-ultimate/logger-sample/" Target = "_ Blank"> Les exemples sont ici. </a>
 
 <br/>
 
@@ -752,7 +754,7 @@ return msg;
 #### Voir aussi
 
 - _Sample_
-- [Exemple d'enregistreur](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Logger-Sample)
+- [Exemple d'enregistreur](https://www.maxsupervibe.com/fr/docs/knx-ultimate/logger-sample/)
 
 <a id="knx-utility-help-staircase"></a>
 
@@ -898,7 +900,7 @@ return msg;
 
 ## Contrôleur de scènes
 
-> 💾 Le moment où les scènes enregistrées sont écrits sur le disque dépend du **contrôle du cache fichiers** de la passerelle KNX. Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED. Voir l'onglet **Contrôle du cache fichiers** de la passerelle KNX.
+> 💾 Le moment où les scènes enregistrées sont écrits sur le disque dépend de la passerelle KNX (onglet Avancé, **Écriture sur disque**). Avec **Désactiver l'écriture**, ils restent uniquement en mémoire et sont perdus à chaque redémarrage de Node-RED.
 
 <p> Le nœud de contrôle de la scène, se comporte exactement comme un périphérique de contrôleur de scène.Il est capable d'économiser et de rappeler une scène. </p>
 
@@ -1007,7 +1009,7 @@ return msg;
 
 #### Voir aussi
 
-[Exemple de contrôleur de scène](https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/Sample-Scene-Node)
+[Exemple de contrôleur de scène](https://www.maxsupervibe.com/docs/knx-ultimate/sample-scene-node/)
 
 <a id="knx-utility-help-loadcontrol"></a>
 
@@ -1074,7 +1076,7 @@ msg = {
 
 ### Échantillon
 
-<a href = "https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/SampleLoadControl"> Cliquez ici pour l'exemple </a>
+<a href = "https://www.maxsupervibe.com/docs/knx-ultimate/sampleloadcontrol/"> Cliquez ici pour l'exemple </a>
 
 <br/>
 

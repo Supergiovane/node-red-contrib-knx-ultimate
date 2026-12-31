@@ -17,9 +17,11 @@ Filtra i telegrammi RAW (tipicamente prodotti dal nodo **KNX Multi Routing**) pr
 - Avanzato: `re:<regex>` per usare una regex.
 
 ## Modalità (GA / Source)
-- **Off**: nessun filtro
-- **Consenti solo match**: passa solo ciò che matcha i pattern
-- **Blocca i match**: scarta ciò che matcha i pattern
+- **Disabilitato**: nessun filtro
+- **Consenti solo le corrispondenze**: passa solo ciò che matcha i pattern
+- **Blocca le corrispondenze**: scarta ciò che matcha i pattern
+
+I pattern si vedono solo se il filtro non è su **Disabilitato**.
 
 ## Output
 1. **Passati** (da inoltrare)

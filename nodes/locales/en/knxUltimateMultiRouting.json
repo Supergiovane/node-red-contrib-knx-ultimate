@@ -1,5 +1,13 @@
 {
   "knxUltimateMultiRouting": {
+    "ui": {
+      "section_loops": "Routing options",
+      "help_mode": "<b>Gateway</b>: the node receives and sends the telegrams of a KNX gateway. <b>Server</b>: the node is itself a KNX/IP interface, to which other programs connect.",
+      "help_drop": "Prevents a telegram from going round in circles when you connect more gateways together.",
+      "help_respect": "Every KNX telegram has a counter of the routers it can still cross. At 0 the telegram is not forwarded.",
+      "help_decrement": "The node lowers the counter by one, as a KNX router does. When it reaches 0, the telegram is dropped.",
+      "help_advertise": "The IP address that the clients must use to send data to this server. Fill it in if a client is connected but no telegram arrives, for example with Docker, a virtual machine or more network cards."
+    },
     "title": "KNX Multi Routing",
     "properties": {
       "mode": "Mode",

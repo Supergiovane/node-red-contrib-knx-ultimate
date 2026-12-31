@@ -22,7 +22,7 @@ Servono Node.js 20.18.1 o successivo e Node-RED 3.1.1 o successivo.
 
 4. Collega un nodo **Inject** con `msg.payload` booleano (`true` o `false`) a KNX Device. Collega l’uscita di KNX Device a **Debug** per vedere i telegrammi ricevuti.
 
-5. Controlla l’indirizzo scelto e premi **Deploy**. Usa Inject per inviare il comando. Abilita **Reagisci all’evento Risposta** per vedere le risposte alle richieste di lettura.
+5. Controlla l’indirizzo scelto e premi **Deploy**. Usa Inject per inviare il comando. Abilita **Reagisci all'evento Risposta (Response)** (scheda Ricezione) per vedere le risposte alle richieste di lettura.
 
 ## Il primo flow, passo per passo
 
@@ -39,7 +39,7 @@ Quando il nodo mostra **Connected. On duty.**, ogni telegramma inviato a `1/1/0`
 
 ## Leggere un valore dal bus
 
-Abilita il pulsante manuale di KNX Device. Le azioni sono **Alterna valore booleano**, **Invia KNX Read** (seconda voce) e **Scrivi valore personalizzato**. Scegli Read e premi il pulsante per leggere l’indirizzo configurato. Questa azione non è disponibile in modalità universale. Dal flow puoi anche inviare `msg.readstatus = true`.
+Abilita il pulsante manuale di KNX Device (scheda Generale). Le azioni sono **Alterna valore booleano**, **Invia KNX Read** (seconda voce) e **Scrivi valore personalizzato**. Scegli Read e premi il pulsante per leggere l’indirizzo configurato. Questa azione non è disponibile in modalità universale. Dal flow puoi anche inviare `msg.readstatus = true`.
 
 [KNX Device]({{ '/wiki/it-Device' | relative_url }}) · [KNX Gateway]({{ '/wiki/it-Gateway-configuration' | relative_url }}) · [Esempi]({{ '/wiki/it--SamplesHome' | relative_url }})
 

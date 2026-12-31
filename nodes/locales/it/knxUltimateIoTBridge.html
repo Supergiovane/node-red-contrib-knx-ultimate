@@ -11,6 +11,8 @@ Crea collegamenti bidirezionali tra indirizzi di gruppo KNX e canali IoT (topic 
 
 Un bridge MQTT nativo con discovery di Home Assistant. Richiede un broker MQTT raggiungibile sia da Node-RED che da Home Assistant, con l'integrazione MQTT attiva in HA. Tutte le entità compaiono sotto un unico dispositivo con il nome di questo nodo.
 
+In questa modalità le impostazioni sono in tre schede: **MQTT** (broker ed entità), **Indirizzi di gruppo** e **Tapparelle e Termostati**.
+
 - **Connessione al bus KNX** — come il nodo scambia telegrammi con KNX:
     - *Stand-alone* (predefinito) — il nodo parla direttamente col gateway KNX e non ha PIN di ingresso/uscita.
     - *Messaggi di flow* — il nodo mostra un PIN di ingresso e uno di uscita. Collega l'uscita di un nodo KNXUltimate in modalità **Universale** al PIN di ingresso (bus KNX → MQTT) e il PIN di uscita all'ingresso di un altro nodo KNXUltimate in modalità **Universale** (MQTT → bus KNX).

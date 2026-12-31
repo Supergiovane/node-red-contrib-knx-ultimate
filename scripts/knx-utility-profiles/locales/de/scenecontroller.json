@@ -1,5 +1,15 @@
 {
     "knxUltimateSceneController": {
+        "ui": {
+            "section_commands": "Szenenbefehle",
+            "section_message": "Ausgangsnachricht",
+            "list_description": "Jede Zeile ist ein Gerät: Gruppenadresse, Datenpunkt, Wert und Name. Bei <code>1/1/1, 1/4/1</code> ist die zweite Adresse der Status, der beim Speichern der Szene gelesen wird. Für eine Pause <code>wait</code> und die Zeit als Wert eingeben, zum Beispiel <code>2000</code> oder <code>12s</code>.",
+            "ph_ga": "1/1/1 oder wait",
+            "ph_value": "Wert",
+            "ph_name": "Gerätename",
+            "help_recall": "Empfängt diese Adresse den Auslösewert, sendet der Knoten die Werte der Szene.",
+            "help_save": "Empfängt diese Adresse den Auslösewert, speichert der Knoten die aktuellen Werte der Geräte als neue Szene."
+        },
         "paletteLabel": "KNX Szenensteuerung",
         "title": "Szene Kontroller",
         "properties": {
@@ -20,10 +30,10 @@
             "add": "Drücken Sie Hinzufuegen, um ein Gerät zur Szene hinzuzufügen"
         },
         "advanced": {
-            "notify-DPT3007": "Du haßt ein relatives DIM ausgewählt. Bitte <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---Dimming'>klicke hier, um dieses Beispiel anzuzeigen</a> und lernen, wie den Payload handeln.",
-            "notify-DPT18001": "Du haßt Szene DPT ausgewählt. Bitte <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---Control-a-scene-actuator'>klicke hier, um dieses Beispiel anzuzeigen</a> und lernen, wie den Payload handeln."
-            ,"notify-DPT232600": "Du haßt einen RGB DPT ausgewählt. Bitte <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---RGB-Color'>klicke hier, um dieses Beispiel anzuzeigen</a> und lernen, wie den Payload handeln."
-            ,"notify-DPT251600":"Du haßt einen RGBW DPT ausgewählt. Bitte <a target='_blank' href='https://supergiovane.github.io/node-red-contrib-knx-ultimate/wiki/-Sample---RGBW-Color-plus-White'>klicke hier, um dieses Beispiel anzuzeigen</a> und lernen, wie den Payload handeln."
+            "notify-DPT3007": "Du hast ein relatives DIM ausgewählt. Bitte <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-dimming/'>klicke hier, um dieses Beispiel anzuzeigen</a> und lernen, wie den Payload handeln.",
+            "notify-DPT18001": "Du hast Szene DPT ausgewählt. Bitte <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-control-a-scene-actuator/'>klicke hier, um dieses Beispiel anzuzeigen</a> und lernen, wie den Payload handeln."
+            ,"notify-DPT232600": "Du hast einen RGB DPT ausgewählt. Bitte <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-rgb-color/'>klicke hier, um dieses Beispiel anzuzeigen</a> und lernen, wie den Payload handeln."
+            ,"notify-DPT251600":"Du hast einen RGBW DPT ausgewählt. Bitte <a target='_blank' href='https://www.maxsupervibe.com/docs/knx-ultimate/sample-rgbw-color-plus-white/'>klicke hier, um dieses Beispiel anzuzeigen</a> und lernen, wie den Payload handeln."
            
         }
     }

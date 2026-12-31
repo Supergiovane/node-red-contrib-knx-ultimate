@@ -18,8 +18,10 @@ Filtra objetos de telegramas RAW (normalmente producidos por **KNX Multi Routing
 
 ## Modo (GA / Source)
 - **Off**: sin filtro
-- **Allow only matching**: permite solo lo que coincida
-- **Block matching**: bloquea lo que coincida
+- **Permitir solo las coincidencias**: permite solo lo que coincida
+- **Bloquear las coincidencias**: bloquea lo que coincida
+
+Los patrones solo se muestran si el filtro no está en **Off**.
 
 ## Salidas
 1. **Pasados** (para reenviar)

@@ -60,7 +60,7 @@ La conexión de par de pares retorcidos está en funcionamiento.
 <img src = "https://raw.githubusercontent.com/supergiovane/node-red-contrib-knx-ultimate/master/img/wiki/WatchDogEthernetKNXTPLevel.png"
 width = "90%"> 
 
-## Opciones avanzadas
+## Control de la conexión
 
 |Propiedad |Descripción |
 |-------- |----------- |
