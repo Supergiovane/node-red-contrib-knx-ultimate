@@ -71,8 +71,8 @@
 
 |属性|说明|
 |--|--|
-| 抑制总线 ACK 请求 | 总线 ACK。勾选后，发送到 KNX 总线的报文（Tunnel UDP、Multicast 和 Serial FT1.2）不再要求接收设备确认。在 Tunnel UDP 且“等待隧道 ACK”为“自动”时，节点也不再等待接口的确认。仅在接口需要时启用，例如某些旧的或 Weinzierl KNX/IP 接口、eibPORT 和 Loxone。默认：不勾选。 |
-| 等待隧道 ACK | 接口 ACK。使用 Tunnel UDP 时，节点等待 KNX/IP 接口确认每条报文：未被确认的报文会再发送一次，然后关闭并重新建立连接。“自动”仅在未勾选“抑制总线 ACK 请求”时等待，与以前的版本相同。“是”始终等待，“否”从不等待。eibPORT 和 Loxone 网关需要同时勾选“抑制总线 ACK 请求”并选择“是”。 |
+| 抑制总线 ACK 请求 | 总线 ACK。选择“是”后，发送到 KNX 总线的报文（Tunnel UDP、Multicast 和 Serial FT1.2）不再要求接收设备确认。在 Tunnel UDP 且“等待隧道 ACK”为“自动”时，节点也不再等待接口的确认。仅在接口需要时启用，例如某些旧的或 Weinzierl KNX/IP 接口、eibPORT 和 Loxone。默认：不勾选。 |
+| 等待隧道 ACK | 接口 ACK。使用 Tunnel UDP 时，节点等待 KNX/IP 接口确认每条报文：未被确认的报文会再发送一次，然后关闭并重新建立连接。“自动”仅在“抑制总线 ACK 请求”为“否”时等待，与以前的版本相同。“是”始终等待，“否”从不等待。eibPORT 和 Loxone 网关需要将“抑制总线 ACK 请求”和此选项都设为“是”。 |
 
 **磁盘写入**
 

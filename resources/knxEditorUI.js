@@ -1,7 +1,7 @@
 // Behaviour shared by the editors of the KNX Ultimate nodes. The look is in knxEditorUI.css.
 (function (scope) {
-  const COMMON = 'node-red-contrib-knx-ultimate/knxUltimate-config:knxUltimate-config.ui.'
-  const common = key => RED._(COMMON + key)
+  const CONFIG = 'node-red-contrib-knx-ultimate/knxUltimate-config:knxUltimate-config.'
+  const common = key => RED._(CONFIG + 'ui.' + key)
 
   // "?" button: opens the explanation of the row, taken from the translation named by data-help
   const initHelp = ($root, translate) => {
@@ -37,6 +37,22 @@
     })
   }
 
+  // The checkboxes of the options look like the Yes/No buttons. The checkbox stays under them, with the keyboard
+  // and the label: the style reads its state, so the buttons are right also when the code of a node changes it.
+  const initCheckboxes = $root => {
+    $root.find('.form-row-checkbox, .knx-check-field').children('input[type="checkbox"]').each(function () {
+      const $field = $(this)
+      if ($field.next('.knx-check').length) return
+      const button = value => $('<span></span>').addClass('knx-check-' + value).text(RED._(CONFIG + 'properties.autoReconnect_' + value))
+        .on('click', () => {
+          const checked = value === 'yes'
+          if ($field.prop('disabled') || $field.prop('checked') === checked) return
+          $field.trigger('focus')[0].click()
+        })
+      $('<span class="knx-yes-no knx-check" aria-hidden="true"></span>').append(button('yes'), button('no')).insertAfter($field)
+    })
+  }
+
   // Buttons in place of a checkbox (values yes and no) or of a select. The hidden field keeps the value.
   const bindChoice = ($buttons, $field) => {
     const isCheckbox = $field.is(':checkbox')
@@ -65,7 +81,8 @@
   const init = ($root, translate) => {
     initHelp($root, translate)
     initPasswords($root)
+    initCheckboxes($root)
   }
 
-  scope.KNXUltimateEditorUI = { init, bindChoice }
+  scope.KNXUltimateEditorUI = { init, initCheckboxes, bindChoice }
 })(window)

@@ -38,7 +38,7 @@ Enable *Send pre-warning before timeout* to alert occupants before the light tur
 * *Toggle status GA* – the status address toggles to signal the alert.
 * *Flash output* – the actuator briefly turns off/on for the specified flash duration.
 ## Events output
-Tick *Emit events on node output* to receive structured messages whenever the staircase cycle changes state. Messages contain:
+Set *Emit events on node output* to **Yes** to receive structured messages whenever the staircase cycle changes state. Messages contain:
 ```
 
 {

@@ -103,13 +103,68 @@
     color: #377e00;
 }
 
-:is(#knx-ui, .knx-ui) .form-row.form-row-checkbox input[type="checkbox"] {
-    flex: 0 0 auto;
+:is(#knx-ui, .knx-ui) .knx-check-field,
+:is(#knx-ui, .knx-ui) .form-row.form-row-checkbox {
+    position: relative;
 }
 
-:is(#knx-ui, .knx-ui) .form-row.form-row-checkbox label {
-    flex: 0 1 auto;
-    max-width: calc(100% - 60px);
+:is(#knx-ui, .knx-ui) .form-row.form-row-checkbox>label {
+    flex: 1 1 0;
+}
+
+/* Yes/No in place of the checkbox, which stays under them for the keyboard. Always in the same column: 28px is the "?" */
+:is(#knx-ui, .knx-ui) .knx-check-field>input[type="checkbox"],
+:is(#knx-ui, .knx-ui) .form-row.form-row-checkbox>input[type="checkbox"] {
+    position: absolute;
+    right: 60px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+:is(#knx-ui, .knx-ui) .knx-check {
+    order: 1;
+    margin-right: 28px;
+}
+
+:is(#knx-ui, .knx-ui) .knx-check-field>.knx-check,
+:is(#knx-ui, .knx-ui) .knx-check:has(~ .knx-help-button) {
+    margin-right: 0;
+}
+
+:is(#knx-ui, .knx-ui) .form-row-checkbox>.knx-help-button {
+    order: 2;
+}
+
+:is(#knx-ui, .knx-ui) .form-row-checkbox>.knx-help-text {
+    order: 3;
+}
+
+:is(#knx-ui, .knx-ui) .knx-check>span {
+    box-sizing: border-box;
+    min-width: 52px;
+    padding: 0 14px;
+    line-height: 32px;
+    text-align: center;
+    background: var(--red-ui-form-input-background, #fff);
+    color: var(--red-ui-form-text-color, #333);
+    cursor: pointer;
+}
+
+:is(#knx-ui, .knx-ui) input:checked+.knx-check>.knx-check-yes,
+:is(#knx-ui, .knx-ui) input:not(:checked)+.knx-check>.knx-check-no {
+    background: #377e00;
+    color: #fff;
+}
+
+:is(#knx-ui, .knx-ui) input:focus-visible+.knx-check {
+    outline: 2px solid var(--red-ui-form-input-focus-color, #0d74ce);
+    outline-offset: 1px;
+}
+
+:is(#knx-ui, .knx-ui) input:disabled+.knx-check {
+    opacity: 0.5;
 }
 
 :is(#knx-ui, .knx-ui) h4 {

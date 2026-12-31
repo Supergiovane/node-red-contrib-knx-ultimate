@@ -16,6 +16,7 @@
 - KNX Device: the options are in four tabs: **Send**, **Receive**, **General**, **KNX Function**. Fixed: opening some nodes (Universal mode without a datapoint, raw datapoints) and then pressing Cancel still changed them.
 - IoT Bridge: in the Home Assistant mode the options are in three tabs, and a button shows the MQTT password.
 - Load Control: every load has its own box.
+- All the nodes: the options to turn on or off are now **Yes/No** buttons, like in the gateway. The saved values are the same.
 - All the nodes: with the cursor in a number (for example the interval in the **Send** tab of KNX Device), the mouse wheel now scrolls the window. Before, the window stood still and the number changed. The last option is no longer against the bottom edge.
 - Translations: many texts of the editors that were still in English, or badly translated, are now correct in German, French, Spanish and Chinese.
 - Docs: the pages of the gateway and of all these nodes follow the new windows, in six languages. The links in the help open the [documentation on maxsupervibe.com](https://www.maxsupervibe.com/docs/knx-ultimate/).

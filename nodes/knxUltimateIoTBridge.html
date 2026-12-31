@@ -257,9 +257,11 @@
                     const midRow = $('<div/>').addClass('form-row').css({ display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }).appendTo(block);
                     const bottomRow = $('<div/>').addClass('form-row').css({ display: 'flex', alignItems: 'flex-end', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }).appendTo(block);
 
-                    const checkboxWrapper = $('<label/>', { class: 'bridge-enabled-wrapper', style: 'flex:0 0 auto; display:flex; align-items:center; gap:6px; padding:4px 8px 4px 6px; border:1px solid var(--red-ui-form-input-border-color, #ced4da); border-radius:4px; cursor:pointer;' }).appendTo(topRow);
-                    const enabled = $('<input/>', { type: 'checkbox', class: 'bridge-enabled', style: 'margin:0;' }).appendTo(checkboxWrapper);
-                    $('<span/>', { text: node._('knxUltimateIoTBridge.mapping.enabled'), style: 'font-size:12px; font-weight:500;' }).appendTo(checkboxWrapper);
+                    const enabledId = 'bridge-enabled-' + RED.nodes.id();
+                    const enabledField = $('<div/>', { class: 'knx-check-field' }).appendTo(topRow);
+                    $('<label/>', { for: enabledId, text: node._('knxUltimateIoTBridge.mapping.enabled'), style: 'display:block; width:auto; margin-bottom:4px; font-size:12px;' }).appendTo(enabledField);
+                    const enabled = $('<input/>', { type: 'checkbox', id: enabledId, class: 'bridge-enabled' }).appendTo(enabledField);
+                    window.KNXUltimateEditorUI.initCheckboxes(topRow);
                     enabled.prop('checked', mapping.enabled !== false);
 
                     const labelInput = createLabeledField(topRow, 'label', $('<input/>', {
@@ -755,10 +757,11 @@
 
                         const coverBox = $('<div/>', { class: 'ce-cover-box' }).appendTo(block);
                         coverFields.forEach((f) => gaRow(coverBox, f, e[f]));
-                        const invRow = $('<div/>').addClass('form-row').appendTo(coverBox);
-                        const invLabel = $('<label/>', { style: 'flex:1; width:auto; display:flex; align-items:center; gap:6px; cursor:pointer;' }).appendTo(invRow);
-                        const inv = $('<input/>', { type: 'checkbox', class: 'ce-invertPosition', style: 'margin:0; width:auto;' }).appendTo(invLabel);
-                        $('<span/>').text(T('ce_invertPosition')).appendTo(invLabel);
+                        const invRow = $('<div/>').addClass('form-row form-row-checkbox').appendTo(coverBox);
+                        const invId = 'ce-invert-' + RED.nodes.id();
+                        const inv = $('<input/>', { type: 'checkbox', id: invId, class: 'ce-invertPosition' }).appendTo(invRow);
+                        $('<label/>', { for: invId, text: T('ce_invertPosition') }).appendTo(invRow);
+                        window.KNXUltimateEditorUI.initCheckboxes(coverBox);
                         inv.prop('checked', e.invertPosition !== false);
 
                         const climateBox = $('<div/>', { class: 'ce-climate-box' }).appendTo(block);
