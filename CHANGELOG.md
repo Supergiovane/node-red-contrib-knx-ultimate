@@ -6,6 +6,11 @@
 
 # CHANGELOG
 
+**Version 8.7.1** - January 2027
+
+- Examples: two new flows for the virtual KNX device, the KNX Device node that answers the read requests from the bus. **Virtual Device - Bridge a non-KNX light** gives a command and a status address to a light that is not KNX; **Virtual Device - Sensors that answer reads** answers with the last known value, or with a value obtained at the moment of the read.
+- Docs: the [Virtual Device page](https://www.maxsupervibe.com/docs/knx-ultimate/sample-virtual-device/) explains the options to set and the new examples.
+
 **Version 8.7.0** - January 2027
 
 - Gateway: new, clearer configuration window, with four tabs: **Connection**, **ETS addresses**, **Nodes and status**, **Advanced**. A line under the name sums up the main choices. The saved options are the same: nothing to change in the existing gateways.

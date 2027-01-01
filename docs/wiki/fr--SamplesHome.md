@@ -33,4 +33,6 @@ Ces fichiers proviennent du dossier examples du package. Les exemples Utility ut
 - [Universal Mode Read and Write]({{ '/examples/Universal%20Mode%20Read%20and%20Write.json' | relative_url }})
 - [Viewer GA Dashboard]({{ '/examples/Viewer%20GA%20Dashboard.json' | relative_url }})
 - [Virtual Device]({{ '/examples/Virtual%20Device.json' | relative_url }})
+- [Virtual Device - Bridge a non-KNX light]({{ '/examples/Virtual%20Device%20-%20Bridge%20a%20non-KNX%20light.json' | relative_url }})
+- [Virtual Device - Sensors that answer reads]({{ '/examples/Virtual%20Device%20-%20Sensors%20that%20answer%20reads.json' | relative_url }})
 - [WatchDog Connect Disconnect]({{ '/examples/WatchDog%20Connect%20Disconnect.json' | relative_url }})

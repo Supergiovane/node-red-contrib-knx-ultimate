@@ -1,0 +1,361 @@
+[
+  {
+    "id": "vdl_tab",
+    "type": "tab",
+    "label": "KNX Virtual Device - Light",
+    "disabled": false,
+    "info": "A light that is not KNX (MQTT, HTTP, Zigbee...) becomes a KNX device: it obeys a command address, and answers read requests on a status address.\n\nBefore Deploy: select your gateway and replace the group addresses with FREE ones of your ETS project. No real KNX device may answer on the status addresses, otherwise every read gets two responses."
+  },
+  {
+    "id": "vdl_cfg",
+    "type": "knxUltimate-config",
+    "z": "",
+    "name": "KNX Gateway",
+    "host": "224.0.23.12",
+    "port": "3671",
+    "physAddr": "15.15.220",
+    "suppressACKRequest": false,
+    "csv": "",
+    "KNXEthInterface": "Auto",
+    "KNXEthInterfaceManuallyInput": "",
+    "autoReconnect": "yes"
+  },
+  {
+    "id": "vdl_c0",
+    "type": "comment",
+    "z": "vdl_tab",
+    "name": "VIRTUAL KNX DEVICE: bridge a non-KNX light to KNX (open me)",
+    "info": "Before Deploy: select your gateway and replace the group addresses with FREE ones of your ETS project. No real KNX device may answer on the status addresses, otherwise every read gets two responses.",
+    "x": 320,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "vdl_c1",
+    "type": "comment",
+    "z": "vdl_tab",
+    "name": "1 - The virtual device",
+    "info": "Command 5/1/1: receives the writes from the bus.\nStatus 5/1/2: \"React to read telegrams\" and \"Auto send node value as response to the BUS\" are on, so the node answers the reads with its last value.",
+    "x": 160,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "vdl_cmd",
+    "type": "knxUltimate",
+    "z": "vdl_tab",
+    "name": "Light command",
+    "server": "vdl_cfg",
+    "topic": "5/1/1",
+    "setTopicType": "str",
+    "outputtopic": "",
+    "dpt": "1.001",
+    "initialread": 0,
+    "notifyreadrequest": false,
+    "notifyresponse": false,
+    "notifywrite": true,
+    "notifyreadrequestalsorespondtobus": false,
+    "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "0",
+    "outputtype": "write",
+    "outputRBE": "false",
+    "inputRBE": "false",
+    "formatmultiplyvalue": 1,
+    "formatnegativevalue": "leave",
+    "formatdecimalsvalue": 999,
+    "passthrough": "no",
+    "sendMsgToKNXCode": "",
+    "receiveMsgFromKNXCode": "",
+    "listenallga": false,
+    "buttonEnabled": false,
+    "x": 150,
+    "y": 160,
+    "wires": [
+      [
+        "vdl_lamp"
+      ]
+    ]
+  },
+  {
+    "id": "vdl_lamp",
+    "type": "function",
+    "z": "vdl_tab",
+    "name": "Your non-KNX light",
+    "func": "// Replace this node with the nodes that drive your light (MQTT, HTTP, Zigbee...).\n// It must output the REAL state of the light: true or false.\nreturn { payload: msg.payload };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 160,
+    "wires": [
+      [
+        "vdl_status"
+      ]
+    ]
+  },
+  {
+    "id": "vdl_status",
+    "type": "knxUltimate",
+    "z": "vdl_tab",
+    "name": "Light status",
+    "server": "vdl_cfg",
+    "topic": "5/1/2",
+    "setTopicType": "str",
+    "outputtopic": "",
+    "dpt": "1.001",
+    "initialread": 0,
+    "notifyreadrequest": true,
+    "notifyresponse": false,
+    "notifywrite": false,
+    "notifyreadrequestalsorespondtobus": true,
+    "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "false",
+    "outputtype": "write",
+    "outputRBE": "true",
+    "inputRBE": "false",
+    "formatmultiplyvalue": 1,
+    "formatnegativevalue": "leave",
+    "formatdecimalsvalue": 999,
+    "passthrough": "no",
+    "sendMsgToKNXCode": "",
+    "receiveMsgFromKNXCode": "",
+    "listenallga": false,
+    "buttonEnabled": false,
+    "x": 630,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "vdl_c2",
+    "type": "comment",
+    "z": "vdl_tab",
+    "name": "2 - The light changes by itself (wall switch, app): KNX is informed",
+    "info": "",
+    "x": 300,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "vdl_locOn",
+    "type": "inject",
+    "z": "vdl_tab",
+    "name": "Switched on locally",
+    "props": [
+      {
+        "p": "payload",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 170,
+    "y": 260,
+    "wires": [
+      [
+        "vdl_status"
+      ]
+    ]
+  },
+  {
+    "id": "vdl_locOff",
+    "type": "inject",
+    "z": "vdl_tab",
+    "name": "Switched off locally",
+    "props": [
+      {
+        "p": "payload",
+        "v": "false",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 170,
+    "y": 300,
+    "wires": [
+      [
+        "vdl_status"
+      ]
+    ]
+  },
+  {
+    "id": "vdl_c3",
+    "type": "comment",
+    "z": "vdl_tab",
+    "name": "3 - Test: simulates a KNX push button and a visualization",
+    "info": "Not part of the device: delete these nodes when you are done.",
+    "x": 270,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "vdl_on",
+    "type": "inject",
+    "z": "vdl_tab",
+    "name": "ON",
+    "props": [
+      {
+        "p": "payload",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 110,
+    "y": 420,
+    "wires": [
+      [
+        "vdl_btn"
+      ]
+    ]
+  },
+  {
+    "id": "vdl_off",
+    "type": "inject",
+    "z": "vdl_tab",
+    "name": "OFF",
+    "props": [
+      {
+        "p": "payload",
+        "v": "false",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 110,
+    "y": 460,
+    "wires": [
+      [
+        "vdl_btn"
+      ]
+    ]
+  },
+  {
+    "id": "vdl_btn",
+    "type": "knxUltimate",
+    "z": "vdl_tab",
+    "name": "KNX push button",
+    "server": "vdl_cfg",
+    "topic": "5/1/1",
+    "setTopicType": "str",
+    "outputtopic": "",
+    "dpt": "1.001",
+    "initialread": 0,
+    "notifyreadrequest": false,
+    "notifyresponse": false,
+    "notifywrite": false,
+    "notifyreadrequestalsorespondtobus": false,
+    "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "0",
+    "outputtype": "write",
+    "outputRBE": "false",
+    "inputRBE": "false",
+    "formatmultiplyvalue": 1,
+    "formatnegativevalue": "leave",
+    "formatdecimalsvalue": 999,
+    "passthrough": "no",
+    "sendMsgToKNXCode": "",
+    "receiveMsgFromKNXCode": "",
+    "listenallga": false,
+    "buttonEnabled": false,
+    "x": 350,
+    "y": 440,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "vdl_read",
+    "type": "inject",
+    "z": "vdl_tab",
+    "name": "Read the status",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 520,
+    "wires": [
+      [
+        "vdl_reader"
+      ]
+    ]
+  },
+  {
+    "id": "vdl_reader",
+    "type": "knxUltimate",
+    "z": "vdl_tab",
+    "name": "KNX visualization",
+    "server": "vdl_cfg",
+    "topic": "5/1/2",
+    "setTopicType": "str",
+    "outputtopic": "",
+    "dpt": "1.001",
+    "initialread": 0,
+    "notifyreadrequest": false,
+    "notifyresponse": true,
+    "notifywrite": false,
+    "notifyreadrequestalsorespondtobus": false,
+    "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "0",
+    "outputtype": "read",
+    "outputRBE": "false",
+    "inputRBE": "false",
+    "formatmultiplyvalue": 1,
+    "formatnegativevalue": "leave",
+    "formatdecimalsvalue": 999,
+    "passthrough": "no",
+    "sendMsgToKNXCode": "",
+    "receiveMsgFromKNXCode": "",
+    "listenallga": false,
+    "buttonEnabled": false,
+    "x": 350,
+    "y": 520,
+    "wires": [
+      [
+        "vdl_dbg"
+      ]
+    ]
+  },
+  {
+    "id": "vdl_dbg",
+    "type": "debug",
+    "z": "vdl_tab",
+    "name": "Response from the virtual device",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 620,
+    "y": 520,
+    "wires": []
+  }
+]

@@ -1,0 +1,366 @@
+[
+  {
+    "id": "vds_tab",
+    "type": "tab",
+    "label": "KNX Virtual Device - Sensor",
+    "disabled": false,
+    "info": "Values that do not come from KNX (weather service, Modbus, MQTT...) become KNX sensors that can be read from the bus, in two ways: A) answer with the last known value; B) get the value at the moment of the read.\n\nBefore Deploy: select your gateway and replace the group addresses with FREE ones of your ETS project. No real KNX device may answer on the status addresses, otherwise every read gets two responses."
+  },
+  {
+    "id": "vds_cfg",
+    "type": "knxUltimate-config",
+    "z": "",
+    "name": "KNX Gateway",
+    "host": "224.0.23.12",
+    "port": "3671",
+    "physAddr": "15.15.221",
+    "suppressACKRequest": false,
+    "csv": "",
+    "KNXEthInterface": "Auto",
+    "KNXEthInterfaceManuallyInput": "",
+    "autoReconnect": "yes"
+  },
+  {
+    "id": "vds_c0",
+    "type": "comment",
+    "z": "vds_tab",
+    "name": "VIRTUAL KNX DEVICE: sensors that answer read requests (open me)",
+    "info": "Before Deploy: select your gateway and replace the group addresses with FREE ones of your ETS project. No real KNX device may answer on the status addresses, otherwise every read gets two responses.",
+    "x": 320,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "vds_c1",
+    "type": "comment",
+    "z": "vds_tab",
+    "name": "A - Answer with the last known value (automatic response)",
+    "info": "\"React to read telegrams\" and \"Auto send node value as response to the BUS\" are on. The node writes to the bus when the value changes, and answers the reads by itself.\n\nUntil the first value arrives, it answers with the value of \"If value is undefined, send\" (here 20).",
+    "x": 270,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "vds_tick",
+    "type": "inject",
+    "z": "vds_tab",
+    "name": "Every minute",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "60",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "20",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 140,
+    "wires": [
+      [
+        "vds_temp"
+      ]
+    ]
+  },
+  {
+    "id": "vds_temp",
+    "type": "function",
+    "z": "vds_tab",
+    "name": "Your temperature source",
+    "func": "// Replace this node with your source (weather service, MQTT, Modbus...).\n// Here: a simulated temperature, from 15.0 to 25.0.\nreturn { payload: Math.round((15 + Math.random() * 10) * 10) / 10 };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 140,
+    "wires": [
+      [
+        "vds_tempGA"
+      ]
+    ]
+  },
+  {
+    "id": "vds_tempGA",
+    "type": "knxUltimate",
+    "z": "vds_tab",
+    "name": "Outdoor temperature",
+    "server": "vds_cfg",
+    "topic": "5/2/1",
+    "setTopicType": "str",
+    "outputtopic": "",
+    "dpt": "9.001",
+    "initialread": 0,
+    "notifyreadrequest": true,
+    "notifyresponse": false,
+    "notifywrite": false,
+    "notifyreadrequestalsorespondtobus": true,
+    "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "20",
+    "outputtype": "write",
+    "outputRBE": "true",
+    "inputRBE": "false",
+    "formatmultiplyvalue": 1,
+    "formatnegativevalue": "leave",
+    "formatdecimalsvalue": 999,
+    "passthrough": "no",
+    "sendMsgToKNXCode": "",
+    "receiveMsgFromKNXCode": "",
+    "listenallga": false,
+    "buttonEnabled": false,
+    "x": 640,
+    "y": 140,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "vds_c2",
+    "type": "comment",
+    "z": "vds_tab",
+    "name": "B - Get the value when somebody asks for it (response from the flow)",
+    "info": "The first node has \"React to read telegrams\" on and the automatic response OFF: the read request comes out as a message (msg.knx.event = \"GroupValue_Read\"). The flow gets the value, and the last node sends it with the telegram type \"Response\".\n\nUse it only with sources that answer quickly: who asked does not wait for long.",
+    "x": 300,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "vds_powerRead",
+    "type": "knxUltimate",
+    "z": "vds_tab",
+    "name": "Solar power: read request",
+    "server": "vds_cfg",
+    "topic": "5/2/2",
+    "setTopicType": "str",
+    "outputtopic": "",
+    "dpt": "14.056",
+    "initialread": 0,
+    "notifyreadrequest": true,
+    "notifyresponse": false,
+    "notifywrite": false,
+    "notifyreadrequestalsorespondtobus": false,
+    "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "0",
+    "outputtype": "write",
+    "outputRBE": "false",
+    "inputRBE": "false",
+    "formatmultiplyvalue": 1,
+    "formatnegativevalue": "leave",
+    "formatdecimalsvalue": 999,
+    "passthrough": "no",
+    "sendMsgToKNXCode": "",
+    "receiveMsgFromKNXCode": "",
+    "listenallga": false,
+    "buttonEnabled": false,
+    "x": 170,
+    "y": 260,
+    "wires": [
+      [
+        "vds_power"
+      ]
+    ]
+  },
+  {
+    "id": "vds_power",
+    "type": "function",
+    "z": "vds_tab",
+    "name": "Get the value now",
+    "func": "// Replace this node with your request (HTTP, Modbus, database...).\n// Here: a simulated power in W, ready after 200 ms.\nsetTimeout(() => {\n    node.send({ payload: Math.round(Math.random() * 6000) });\n    node.done();\n}, 200);",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 260,
+    "wires": [
+      [
+        "vds_powerResp"
+      ]
+    ]
+  },
+  {
+    "id": "vds_powerResp",
+    "type": "knxUltimate",
+    "z": "vds_tab",
+    "name": "Solar power: response",
+    "server": "vds_cfg",
+    "topic": "5/2/2",
+    "setTopicType": "str",
+    "outputtopic": "",
+    "dpt": "14.056",
+    "initialread": 0,
+    "notifyreadrequest": false,
+    "notifyresponse": false,
+    "notifywrite": false,
+    "notifyreadrequestalsorespondtobus": false,
+    "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "0",
+    "outputtype": "response",
+    "outputRBE": "false",
+    "inputRBE": "false",
+    "formatmultiplyvalue": 1,
+    "formatnegativevalue": "leave",
+    "formatdecimalsvalue": 999,
+    "passthrough": "no",
+    "sendMsgToKNXCode": "",
+    "receiveMsgFromKNXCode": "",
+    "listenallga": false,
+    "buttonEnabled": false,
+    "x": 640,
+    "y": 260,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "vds_c3",
+    "type": "comment",
+    "z": "vds_tab",
+    "name": "Test: simulates a KNX device that reads the two sensors",
+    "info": "Not part of the device: delete these nodes when you are done.",
+    "x": 260,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "vds_r1",
+    "type": "inject",
+    "z": "vds_tab",
+    "name": "Read temperature",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 400,
+    "wires": [
+      [
+        "vds_t1"
+      ]
+    ]
+  },
+  {
+    "id": "vds_t1",
+    "type": "knxUltimate",
+    "z": "vds_tab",
+    "name": "KNX display: temperature",
+    "server": "vds_cfg",
+    "topic": "5/2/1",
+    "setTopicType": "str",
+    "outputtopic": "",
+    "dpt": "9.001",
+    "initialread": 0,
+    "notifyreadrequest": false,
+    "notifyresponse": true,
+    "notifywrite": false,
+    "notifyreadrequestalsorespondtobus": false,
+    "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "0",
+    "outputtype": "read",
+    "outputRBE": "false",
+    "inputRBE": "false",
+    "formatmultiplyvalue": 1,
+    "formatnegativevalue": "leave",
+    "formatdecimalsvalue": 999,
+    "passthrough": "no",
+    "sendMsgToKNXCode": "",
+    "receiveMsgFromKNXCode": "",
+    "listenallga": false,
+    "buttonEnabled": false,
+    "x": 390,
+    "y": 400,
+    "wires": [
+      [
+        "vds_dbg"
+      ]
+    ]
+  },
+  {
+    "id": "vds_r2",
+    "type": "inject",
+    "z": "vds_tab",
+    "name": "Read power",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 460,
+    "wires": [
+      [
+        "vds_t2"
+      ]
+    ]
+  },
+  {
+    "id": "vds_t2",
+    "type": "knxUltimate",
+    "z": "vds_tab",
+    "name": "KNX display: power",
+    "server": "vds_cfg",
+    "topic": "5/2/2",
+    "setTopicType": "str",
+    "outputtopic": "",
+    "dpt": "14.056",
+    "initialread": 0,
+    "notifyreadrequest": false,
+    "notifyresponse": true,
+    "notifywrite": false,
+    "notifyreadrequestalsorespondtobus": false,
+    "notifyreadrequestalsorespondtobusdefaultvalueifnotinitialized": "0",
+    "outputtype": "read",
+    "outputRBE": "false",
+    "inputRBE": "false",
+    "formatmultiplyvalue": 1,
+    "formatnegativevalue": "leave",
+    "formatdecimalsvalue": 999,
+    "passthrough": "no",
+    "sendMsgToKNXCode": "",
+    "receiveMsgFromKNXCode": "",
+    "listenallga": false,
+    "buttonEnabled": false,
+    "x": 390,
+    "y": 460,
+    "wires": [
+      [
+        "vds_dbg"
+      ]
+    ]
+  },
+  {
+    "id": "vds_dbg",
+    "type": "debug",
+    "z": "vds_tab",
+    "name": "Response from the virtual device",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 680,
+    "y": 430,
+    "wires": []
+  }
+]

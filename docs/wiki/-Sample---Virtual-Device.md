@@ -7,9 +7,43 @@ translation_key: "-Sample---Virtual-Device"
 ---
 # VIRTUAL DEVICE
 
-A Virtual device node is a knx-ultimate node acting as a real KNX device. <br/>
-It can react to a read requests from bus and respond with the current node's status. It's very powerful. Let's see how to implement it.<br/>
-I'ts important that the group address, doesn't belong to any real KNX device in your installation, otherwise you may interfere with that.<br/>
+A **virtual device** is a KNX Device node that behaves like a real KNX device: it holds a value, and answers when somebody on the bus reads its group address. Use it to bring to KNX something that is not KNX: a light controlled by MQTT, the temperature of a weather service, the power of an inverter read by Modbus.
+
+To turn a KNX Device node into a virtual device, set these options:
+
+| Option | Value |
+|---|---|
+| **React to read telegrams** | Yes |
+| **Auto send node value as response to the BUS** | Yes: the node answers by itself with its last value. No: the read request goes to the flow, and the flow answers |
+| **If value is undefined, send** | The answer to give until the node receives its first value |
+
+> The group address that answers must not belong to a real KNX device that answers too, otherwise every read gets two responses. Create the address in ETS anyway: if the telegrams pass through a line coupler, its filter table must let the address through.
+
+## Example 1: bridge a non-KNX light
+
+[Virtual Device - Bridge a non-KNX light]({{ '/examples/Virtual%20Device%20-%20Bridge%20a%20non-KNX%20light.json' | relative_url }})
+
+The light becomes a KNX actuator with two group addresses:
+
+- **Command** (5/1/1): the node receives the writes of the KNX push buttons and passes them to your light.
+- **Status** (5/1/2): the virtual device. It writes the state to the bus when it changes, also when the light is switched from its own app, and answers the reads.
+
+Replace the function **Your non-KNX light** with the nodes that drive your light. It must output the real state, `true` or `false`.
+
+## Example 2: sensors that answer read requests
+
+[Virtual Device - Sensors that answer reads]({{ '/examples/Virtual%20Device%20-%20Sensors%20that%20answer%20reads.json' | relative_url }})
+
+The flow shows the two ways to answer:
+
+- **A - With the last known value.** The automatic response is on. The node receives the temperature every minute, writes it to the bus when it changes, and answers the reads by itself. It is the right choice in most cases.
+- **B - With a value obtained at that moment.** The automatic response is off. The read request comes out of the node as a message, with `msg.knx.event = "GroupValue_Read"`. The flow gets the value, and a second node with the same group address and telegram type **Response** sends it. Use it only with sources that answer quickly.
+
+Both flows have a **Test** section that plays the part of the KNX device that reads: press its Inject nodes and look at the Debug node. Delete it when you are done.
+
+## Example 3: update the value without writing to the bus
+
+This flow shows how to change only the value held by the virtual device, with the telegram type **Update** or with `msg.event = "Update_NoWrite"`. Nothing is sent to the bus until somebody reads the address.
 
 **Diagram ** <img src="https://raw.githubusercontent.com/Supergiovane/node-red-contrib-knx-ultimate/master/img/virtualdevice/01.png" width="90%"><br/>**Copy this code and paste it into your flow**
 
